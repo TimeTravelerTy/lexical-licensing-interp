@@ -68,6 +68,8 @@ def run(a):
     P = [(i, f"{s} {aux} {p}") for i, p in enumerate(V.part) for s, aux in SUBJECTS]
     vi = np.array([i for i, _ in P])
     prompts = [q for _, q in P]
+    if a.umd_dir:  # u_md refit on v2's pool (reports/umd_v2pool_rules.md); scaled on the same stored items as v2
+        cfg = {**cfg, "umd": a.umd_dir}
     train = {k: pd.read_csv(Path(cfg[k]) / "items.csv") for k in ("v2", "umd")}
     folds = {k: pd.read_csv(Path(cfg[k]) / "pairs_folds.csv").set_index("pair_id") for k in ("v2", "umd")}
 
@@ -124,6 +126,7 @@ if __name__ == "__main__":
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--max-verbs", type=int, default=0)
+    ap.add_argument("--umd-dir", default="", help="u_md site dir override (default: the stored 29-pair u_md)")
     ap.add_argument("--verbs", default="", help="alternating-verb list (data/alternators/verbs.csv) instead of GC's")
     ap.add_argument("--bos", action=argparse.BooleanOptionalAction, default=None)
     ap.add_argument("--fp32-unembed", action=argparse.BooleanOptionalAction, default=None)

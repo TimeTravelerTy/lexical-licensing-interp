@@ -55,10 +55,10 @@ def load_bases(d, folds_csv, torch, dev):
     return out, sha(d / "bases.pt"), dev_norm
 
 
-def instruments(model, site, first):
+def instruments(model, site, first, umd_root=""):
     r = {"v2": f"results/{model}/das_v2/final_strict_site{site}",
          "shuffled": f"results/{model}/das_v2/c1_controls/bases/shuffled_site{site}",
-         "umd": f"results/{model}/expanded_eval/umd_bases/umd_site{site}"}
+         "umd": f"{umd_root or f'results/{model}/expanded_eval/umd_bases'}/umd_site{site}"}
     if first:
         r.update({f"random_{j}": f"results/{model}/das_v2/c1_controls/bases/random_{j}_site{site}" for j in range(3)})
     return r
@@ -146,7 +146,7 @@ def run(a):
         log("zero-basis reference done")
         for si, site in enumerate(sites):
             Su = S[Uix, si]
-            for name, dpath in instruments(a.model_name, site, si == 0).items():
+            for name, dpath in instruments(a.model_name, site, si == 0, a.umd_root).items():
                 B, h, dn = load_bases(dpath, cfg["folds"], torch, dev)
                 checks["sha256"][f"{name}_site{site}"] = h
                 checks["unit_norm_max_dev"][f"{name}_site{site}"] = dn
@@ -198,6 +198,8 @@ if __name__ == "__main__":
     ap.add_argument("--model", required=True, choices=list(CFG))
     ap.add_argument("--out-dir", required=True)
     ap.add_argument("--frozen", default="data/das_v2/expanded_eval_pairs.csv")
+    ap.add_argument("--umd-root", default="", help="dir holding umd_site{s}/ (default: the stored 29-pair u_md; "
+                    "results/{m}/das_v2/umd_v2 for the refit, reports/umd_v2pool_rules.md)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--batch", type=int, default=1024)
