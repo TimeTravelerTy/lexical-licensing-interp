@@ -76,3 +76,43 @@ PAST is the past form, PART the participle (they differ for 12 irregular verbs).
 
 One short paragraph in §3, after the graded check. The alternating verbs are drawn on the verb-position figure (grey,
 by type) if AM1 holds in at least two models; otherwise the paragraph only.
+
+## Result (Nov 30; positions at 961b422, `reports/alternators.md`)
+
+**Every declared prediction holds in all three models (15 of 15).**
+
+Checks:
+- all 2,768 counts were fetched, none approximate;
+- the 20 rerun GC verbs reproduce their positions (max |Δz| 1e-7);
+- scale and bases are identical to GC.
+
+| model | median I | CI | UO | T | alt − I | T − alt | z ~ OB \| (PS, F, type) | z ~ PS \| (OB, F, type) |
+|---|---|---|---|---|---|---|---|---|
+| Pythia 8 | 0.13 | 0.73 | 0.71 | 0.90 | +0.59 [0.53, 0.64] | +0.19 [0.14, 0.24] | **+0.58** [0.47, 0.67] | +0.20 [0.05, 0.34] |
+| Gemma 5 | 0.16 | 0.59 | 0.65 | 0.78 | +0.45 [0.40, 0.51] | +0.16 [0.11, 0.22] | **+0.43** [0.30, 0.54] | +0.21 [0.06, 0.35] |
+| OLMo 9 | 0.12 | 0.77 | 0.73 | 0.96 | +0.62 [0.57, 0.67] | +0.21 [0.16, 0.26] | **+0.65** [0.54, 0.73] | +0.22 [0.07, 0.36] |
+
+- **Between the classes, much nearer the transitives.** Alternating verbs sit about three quarters of the way from
+  I to T in every model. This is consistent with verbs that mostly take an object in use.
+- **The two types land in the same place** (CI − UO median −0.06 to +0.04, CIs include 0). The coordinate does not
+  separate causative/inchoative from unspecified-object alternation.
+- **Ordered by object bias, strongly.**
+  - Within the alternating verbs, the partial ρ with OB is 0.43–0.65. That is about 2–3× the within-T association
+    in GC (0.19–0.20).
+  - It holds within each type in every model (descriptive, 0.41–0.68).
+  - Passive share adds a smaller, consistent association (0.20–0.22).
+  - So among verbs whose object-taking actually varies, the coordinate tracks how often they take one. Among
+    alternators, OB rather than PS is the stronger predictor, the reverse of GC's within-class ordering.
+- **u_md (descriptive):**
+  - In Pythia and OLMo it gives the same picture.
+  - In Gemma the alternators sit above the T median along u_md (T − alt −0.28 [−0.49, −0.09]), and OB does not order
+    them (+0.09, ns).
+  - The DAS coordinate carries the graded object-taking information that the class-mean direction does not. This
+    is the same pattern as GC, where u_md did not track OB within T.
+- **Caveat stated:** OB for CI verbs is measured with pronoun subjects (*he melted the* vs *he melted.*), which favours
+  the causative use. The ordering holds within CI anyway.
+- **Paper:**
+  - one paragraph in §3 after the graded check;
+  - the alternators are drawn on the verb-position figure (AM1 holds in 3 of 3) as grey diamonds, filled for CI and
+    hollow for UO;
+  - the draft figure is busy, so a separate alternator strip per panel is an option.
