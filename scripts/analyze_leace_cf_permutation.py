@@ -40,20 +40,34 @@ def one(m, d, stored_dir, classes, pairs_meta):
         diags.append(pd.read_csv(p / "fit_diagnostics.csv"))
     P = frames[0]
     nat_diff = 0.0
+    keys = ("model", "n_folds", "split_seed", "batch_size", "seed_base", "extra_pairs", "scores", "v2_pairs")
+    cfg = {k: metas[0]["args"].get(k) for k in keys}
+    if any({k: mt["args"].get(k) for k in keys} != cfg for mt in metas):
+        bad.append("parts differ in fitting settings")
+    names = [n for mt in metas for n in mt["labelsets"]]
+    if len(names) != len(set(names)):
+        bad.append("a labelset appears in more than one part")
     for F_ in frames[1:]:
         assert (F_.prompt.to_numpy() == P.prompt.to_numpy()).all()
+        if not (F_.fold.to_numpy() == P.fold.to_numpy()).all():
+            bad.append("fold assignment differs across parts")
         nat_diff = max(nat_diff, float(np.abs(F_.lp_by__natural.to_numpy() - P.lp_by__natural.to_numpy()).max()))
         P = pd.concat([P, F_[[c for c in F_.columns if c.startswith(("lp_by__p", "kl__p"))]]], axis=1)
     chk["natural_across_parts_max_abs"] = nat_diff
     if nat_diff > 1e-3:
         bad.append(f"natural differs across parts ({nat_diff:.2e})")
     perms = sorted({c[len("lp_by__"):] for c in P.columns if c.startswith("lp_by__p")}, key=lambda x: int(x[1:]))
-    if len(perms) != 20 or len(set(perms)) != 20:
+    if len(perms) != 20:
         bad.append(f"{len(perms)} permutations")
     if any(mt["args"].get("max_pairs") or mt["args"].get("max_contexts") for mt in metas):
         bad.append("smoke run")
     if any(mt["scrub_top"] != K for mt in metas):
         bad.append("scrub top differs from the declared K")
+    lab = pd.concat([pd.read_csv(p / "labels.csv") for p in parts if (p / "labels.csv").stat().st_size > 20])
+    vecs = {k: tuple(g.sort_values("verb").label) for k, g in lab.groupby("perm")}
+    chk["distinct_labelings"] = len(set(vecs.values()))
+    if len(set(vecs.values())) != len(perms) or set(vecs) != set(perms):
+        bad.append(f"{len(set(vecs.values()))} distinct labelings for {len(perms)} permutations")
     diag = pd.concat(diags, ignore_index=True)
     ranks = sorted(diag.erased_rank.unique().tolist())
     chk["eraser_ranks"] = ranks

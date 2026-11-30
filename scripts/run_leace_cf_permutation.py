@@ -42,7 +42,7 @@ def run(args):
     pas, P, pairs = load_items(args, M.R.tok)
     N, F = len(P), args.n_folds
     fold_np = P.fold.to_numpy()
-    fold_t = torch.as_tensor(fold_np, device=dev)
+    fold_t = torch.as_tensor(fold_np.copy(), device=dev)
     order = np.argsort(P.n_tokens.to_numpy(), kind="stable")
     batches = [order[i:i + args.batch_size] for i in range(0, N, args.batch_size)]
     prompts = P.prompt.tolist()

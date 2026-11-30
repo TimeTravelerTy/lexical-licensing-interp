@@ -21,8 +21,8 @@ cross-fitted headline.
   fold's erasers 0..L−1 applied.
 - **Permuted labels:** for permutation j (j = 0..19, seed 1000 + j), exactly half of the 268 T verbs and half of the
   268 I verbs are flipped at random; every prompt takes its verb's permuted label. This is the stored control's
-  scheme. The label is balanced and uncorrelated with class over prompts (|r| < 0.05 required; it is 0 by
-  construction). Labels are permuted over all verbs, then the cross-fitting runs as usual, so each fold's eraser sees
+  scheme. The label is balanced and uncorrelated with class over prompts (|r| < 0.05 required; about 6e-4,
+  not exactly 0, because original verbs have 125 contexts and new verbs 126). Labels are permuted over all verbs, then the cross-fitting runs as usual, so each fold's eraser sees
   only its training verbs' permuted labels.
 - **True labels** are run through the same code once (part 0) as a reproduction check.
 - **Measured on the true items:**
@@ -68,3 +68,15 @@ cross-fitted number is reported as not distinguishable from erasing a random ver
 The in-sample LEACE comparison leaves the main text whatever this shows. With the mean ablation (MA, FG-MA) leading §4
 as the coordinate's own dependence number, it no longer carries anything. The in-sample result moves to the appendix,
 labelled as the 126-pair run. The learning curve is dropped, since it only served to read the in-sample advantage.
+
+## Amendments before the full run (Nov 30, after the smoke runs and a Codex pre-run review)
+
+1. Wording: the label correlation is about 6e-4, not 0 (125 vs 126 contexts per verb).
+2. Added checks: all parts share fitting settings (model, folds, split seed, batch size, seed base, inputs) and fold
+   assignment; every labelset appears in exactly one part; the 20 permutations are 20 distinct labelings (read from
+   labels.csv, not their names).
+3. Limit, recorded for the readings: P1 shows the true-label eraser removes more than erasing an arbitrary verb
+   partition. It does not show selectivity: a class eraser could remove a transferable direction that co-varies with
+   class (morphology, semantics). KL is reported but does not rule this out. Per-fold training correlation of the
+   permuted labels with class reaches about 0.07, which makes the null conservative (it can pick up a little class
+   signal).
