@@ -55,7 +55,7 @@ def main(a):
         if n == "v2":
             ok = checks["sha256"][k] == v2meta["bases_sha256"][s]
         elif n == "umd":
-            um = json.loads(Path(f"results/{a.model}/expanded_eval/passive_umd/run_meta.json").read_text())
+            um = json.loads(Path(a.umd_meta or f"results/{a.model}/expanded_eval/passive_umd/run_meta.json").read_text())
             ok = checks["sha256"][k] == um["bases_sha256"][s]
         else:
             cm = json.loads(Path(f"results/{a.model}/das_v2/c1_controls/bases/{n}_site{s}/control_meta.json").read_text())
@@ -170,6 +170,8 @@ if __name__ == "__main__":
     ap.add_argument("--report", required=True)
     ap.add_argument("--frozen", default="data/das_v2/expanded_eval_pairs.csv")
     ap.add_argument("--old-eval", default="data/verb_expansion/eval_pairs.csv")
+    ap.add_argument("--umd-meta", default="", help="run_meta.json whose bases_sha256 the umd rows must match "
+                    "(default: the stored u_md passive run; u_md^v2: results/{m}/das_v2/umd_v2/passive/run_meta.json)")
     ap.add_argument("--n-boot", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=17)
     main(ap.parse_args())
