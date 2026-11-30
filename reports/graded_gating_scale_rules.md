@@ -239,3 +239,10 @@ for the DP clamp check. The analysis had written INVALID and no decision, so no 
 closed for OLMo, whose v2 bases point the other way: (μ_T − μ_I) / sd ≈ −8 to −11. The basis sign is arbitrary (DP
 found OLMo's Δc negative), and z = (h·u − μ_I) / (μ_T − μ_I) absorbs it. The check guards against tiny separations,
 so it is now |(μ_T − μ_I) / sd| ≥ 0.5.
+
+## Extension (Nov 30, after FG was read): FG-MA in Gemma and OLMo
+The per-construction mean ablation is extended to Gemma (site 5) and OLMo (site 9), with the same rule and wording
+as FG-MA. `run_construction_ablation.py` uses the direct-path keys' natural rows (all eval plain pairs), and the Pythia
+rerun must reproduce FG's readouts (1e-4). Declared per model and frame: lo95(g) > 0, lo95(S_v2) > 0, and
+lo95(S_v2 − S_random_j) > 0 for each j. Pythia's FG-MA result was seen before this extension; Gemma's and OLMo's were
+not.
