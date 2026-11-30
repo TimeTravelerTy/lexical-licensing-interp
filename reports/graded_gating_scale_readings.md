@@ -91,3 +91,28 @@ S_4 sets, selected on half A:
    - passives are the exception in one direction only;
    - attention 23's contribution is one head reading the participle's own position.
    This answers review objection 3 better than the neuron story did.
+
+## SC. The transfer and the dependence replicate at 6.9B and 12B
+
+The site is Pythia-1.4B's site 8 at the same relative depth. The v2 recipe and 1.4B site 8's settings are used. Eval
+plain (89), passive *by*, the C1 / MA joint draws.
+
+| model, site | DAS D / G | shuffled D / G | DAS − shuffled (nats) | u_md D / G | random D / G | mean ablation S: DAS / shuffled / u_md / random | held-out IIA: DAS / shuffled / u_md |
+|---|---|---|---|---|---|---|---|
+| 1.4B, 8 (C1, MA) | 1.05 | 0.71 | +0.26 [0.21, 0.31] | 0.86 | 0.00 | 0.38 / 0.25 / 0.25 / 0.00 | (0.80 pc_frac) |
+| 6.9B, 11 | **0.85** [0.59, 1.54] | 0.57 | **+0.16** [0.13, 0.19] | 0.73 | 0.00 | **0.24** [0.16, 0.44] / 0.15 / 0.20 / 0.00 | 0.61 / 0.19 / 0.15 |
+| 12B, 12 | **0.96** [0.65, 1.77] | 0.69 | **+0.14** [0.11, 0.18] | 0.79 | 0.00 | **0.34** [0.23, 0.63] / 0.21 / 0.26 / 0.00 | 0.51 / 0.18 / 0.09 |
+
+- **Every declared check holds in both models:** SC0, SC1 and SC2 for DAS and u_md, and SC-A1 (DAS above its
+  shuffled comparator).
+  - Natural gaps: 0.58 (6.9B) and 0.53 (12B).
+  - 71 of 73 training pairs pass the behaviour filter (28 of the 29 stored pairs).
+- **The same pattern as 1.4B.**
+  - Transfer: DAS about the size of the natural gap, the comparator below it (and the gap between them narrows a
+    little with scale: +0.26 → +0.16 → +0.14 nats), u_md close to DAS, random 0.
+  - Mean ablation: removes 0.24–0.34 of the natural gap against 0 for random directions.
+  - |cos| of DAS with the comparator: 0.79 / 0.80; with u_md: 0.83 / 0.82.
+- **Descriptive:** the 1.4B u_md D / G on the same population is 0.86 [0.63, 1.31]. Scale and fit inventory both
+  differ, so nothing is read from the trend.
+- **Not run at scale:** the other constructions, LEACE and the mechanism. Wording: "the passive transfer and its
+  dependence replicate in Pythia-6.9B and 12B at the same relative depth".

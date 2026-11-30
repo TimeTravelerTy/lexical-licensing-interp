@@ -1,0 +1,79 @@
+{
+  "args": {
+    "model": "EleutherAI/pythia-12b",
+    "out_dir": "results/pythia_12b/scale_umd",
+    "pairs": "data/das_v2/train_pairs_v2.csv",
+    "folds": "results/das_round2/final_strict/pairs_folds.csv",
+    "frozen": "data/das_v2/expanded_eval_pairs.csv",
+    "ref_final": "results/pythia/das_v2/final_strict_site8/final_meta.json",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "batch": 256,
+    "max_pairs": 0,
+    "max_ctx": 8,
+    "bos": null,
+    "fp32_unembed": null,
+    "model_name": "12b"
+  },
+  "runner_settings": {
+    "model_type": "gpt_neox",
+    "bos": false,
+    "fp32_unembed": false,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 226.4375
+  },
+  "checks": {
+    "site": 12,
+    "layers": 36,
+    "pairs": 73,
+    "kept": 71,
+    "stored_kept": 28,
+    "stored": 29,
+    "self_patch_max_abs_dM": {
+      "das": 0.0,
+      "shuffled": 0.0,
+      "umd": 0.0,
+      "random_0": 0.0,
+      "random_1": 0.0,
+      "random_2": 0.0
+    },
+    "identity_max_abs": {
+      "das": 0.0,
+      "shuffled": 0.0,
+      "umd": 0.0,
+      "random_0": 0.0,
+      "random_1": 0.0,
+      "random_2": 0.0
+    },
+    "achieved_mu": {
+      "das": {
+        "mean_bias_sd": -0.0009903436293825507,
+        "max_abs_dev_sd": 0.00807161908596754
+      },
+      "shuffled": {
+        "mean_bias_sd": 0.00038805961958132684,
+        "max_abs_dev_sd": 0.009474300779402256
+      },
+      "umd": {
+        "mean_bias_sd": -0.0010253324871882796,
+        "max_abs_dev_sd": 0.006794389337301254
+      },
+      "random_0": {
+        "mean_bias_sd": -0.004041260574012995,
+        "max_abs_dev_sd": 0.04395526275038719
+      },
+      "random_1": {
+        "mean_bias_sd": 0.0013921096688136458,
+        "max_abs_dev_sd": 0.041123297065496445
+      },
+      "random_2": {
+        "mean_bias_sd": 0.004864388145506382,
+        "max_abs_dev_sd": 0.038345448672771454
+      }
+    },
+    "finite": true
+  },
+  "items": 11133,
+  "pairs_eval": 89,
+  "minutes": 40.3
+}
