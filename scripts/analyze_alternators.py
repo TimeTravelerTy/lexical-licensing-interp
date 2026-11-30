@@ -53,13 +53,14 @@ def main(a):
     count_checks = {"queries": len(Q), "fetched": int(R["count"].notna().sum()), "approx": int(R.approx.fillna(False).astype(bool).sum())}
     dec, rows = {}, []
     for m in MODELS:
-        d = Path(f"results/{m}/das_v2/alternators")
+        d = Path(a.alt_dir.format(m=m))
         if not (d / "verbs.csv").exists():
             dec[m] = {"INVALID": ["no run"]}
             continue
         V = pd.read_csv(d / "verbs.csv")
-        G = pd.read_csv(f"results/{m}/das_v2/graded_check/verbs.csv")
-        mt, mg = json.loads((d / "meta.json").read_text()), json.loads(Path(f"results/{m}/das_v2/graded_check/meta.json").read_text())
+        gd = Path(a.gc_dir.format(m=m))
+        G = pd.read_csv(gd / "verbs.csv")
+        mt, mg = json.loads((d / "meta.json").read_text()), json.loads((gd / "meta.json").read_text())
         bad, chk = [], {}
         gc = V[V.subtype.str.startswith("gc_check")].merge(G[["part", "z_v2", "z_umd"]], on="part", suffixes=("", "_gc"))
         chk["gc_rerun_max_abs_dz"] = float(max((gc.z_v2 - gc.z_v2_gc).abs().max(), (gc.z_umd - gc.z_umd_gc).abs().max()))
@@ -146,6 +147,8 @@ def main(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--counts", default="data/alternators/counts/pile_counts.csv")
+    ap.add_argument("--alt-dir", default="results/{m}/das_v2/alternators", help="run dir template ({m} = model)")
+    ap.add_argument("--gc-dir", default="results/{m}/das_v2/graded_check", help="graded-check run dir template")
     ap.add_argument("--out-dir", default="results/alternators")
     ap.add_argument("--report", default="reports/alternators.md")
     ap.add_argument("--n-boot", type=int, default=2000)

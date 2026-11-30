@@ -1,0 +1,67 @@
+{
+ "pythia": {
+  "GC_OB": {
+   "T": true,
+   "I": true
+  },
+  "GC_PS": {
+   "T": true,
+   "I": true
+  },
+  "reading": "both",
+  "excluded_by_subtype": {
+   "T": 10,
+   "prep_object": 4,
+   "plain": 3
+  }
+ },
+ "gemma": {
+  "GC_OB": {
+   "T": false,
+   "I": false
+  },
+  "GC_PS": {
+   "T": true,
+   "I": true
+  },
+  "reading": "tracks passivizability",
+  "excluded_by_subtype": {
+   "T": 10,
+   "prep_object": 4,
+   "plain": 3
+  }
+ },
+ "olmo": {
+  "GC_OB": {
+   "T": true,
+   "I": true
+  },
+  "GC_PS": {
+   "T": true,
+   "I": true
+  },
+  "reading": "both",
+  "excluded_by_subtype": {
+   "T": 10,
+   "prep_object": 4,
+   "plain": 3
+  }
+ },
+ "paper": {
+  "OB": {
+   "models_both_classes": [
+    "pythia",
+    "olmo"
+   ],
+   "stated": true
+  },
+  "PS": {
+   "models_both_classes": [
+    "pythia",
+    "gemma",
+    "olmo"
+   ],
+   "stated": true
+  }
+ }
+}

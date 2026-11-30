@@ -1,0 +1,14 @@
+{
+ "INVALID": [],
+ "checks": {
+  "natural_v2_site5": 0.0,
+  "natural_umd_v2_site5": 0.0,
+  "natural_umd_29_site5": 0.0,
+  "umd_v2_sha_site5": true,
+  "natural_v2_site8": 0.0,
+  "natural_umd_v2_site8": 0.0,
+  "natural_umd_29_site8": 0.0,
+  "umd_v2_sha_site8": true,
+  "v2_matches_stored_transfer_max_abs": 5.551115123125783e-17
+ }
+}

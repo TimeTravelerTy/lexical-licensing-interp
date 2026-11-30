@@ -35,7 +35,7 @@ v2-phase stages (each rules file has the declaration, its amendments and, where 
 | Per-construction mean ablation (3 models) | `graded_gating_scale_rules.md` (FG-MA extension) | `construction_ablation.md` |
 | Cross-fitted LEACE permutation control | `leace_cf_permutation_rules.md` (Result inside) | `leace_cf_permutation.md` |
 | Alternating verbs | `alternators_rules.md` (Result inside) | `alternators.md`, `figures/verb_positions_v2.png` |
-| u_md refit on v2's training pool | `umd_v2pool_rules.md` (declared Nov 30, not yet run) | `umd_v2pool.md` (pending) |
+| u_md refit on v2's training pool | `umd_v2pool_rules.md` (declared Nov 30) | `umd_v2pool.md` (Nov 30) |
 
 `results_index.md` lists every experiment of rounds 1–7 with its key number, declared
 outcome, report and figure, tagged main / appendix / drop (suggestions for the paper).

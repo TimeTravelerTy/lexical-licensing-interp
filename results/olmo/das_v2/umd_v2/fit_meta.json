@@ -1,0 +1,139 @@
+{
+  "sites": [
+    9,
+    11
+  ],
+  "pairs_sha256": "bfd5631c49c2e5b2b28990aee598c031c5f9c06e8721a99e8587d6d57df922ae",
+  "runner_settings": {
+    "model_type": "olmo2",
+    "bos": false,
+    "fp32_unembed": true,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 45.875
+  },
+  "n_stored_pairs": 29,
+  "n_new_pairs": 42,
+  "dropped_stored": [],
+  "disjoint": {
+    "data/olmo/transfer/passive_test/items.csv": [],
+    "data/olmo/transfer/constructions/items.csv": [],
+    "data/olmo/transfer/fillergap/items.csv": [],
+    "data/olmo/nonce/nonce_passive/prompts.csv": [],
+    "data/olmo/nonce/nonce_cues/prompts.csv": []
+  },
+  "site9": {
+    "v2_site_dir": "results/olmo/das_v2/final_strict_site9",
+    "new_pairs_file": "new_pairs_trained_5_7_8_9.csv",
+    "n_keys": 15,
+    "train_pairs_min_max": [
+      65,
+      66
+    ],
+    "reproduce_abs_cos_min": 0.9999999975287777,
+    "pool_stored_subset_vs_setup_abs_cos_min": 0.9999999999999997,
+    "abs_cos_umdv2_v2_min_med_max": [
+      0.8487619480613313,
+      0.8567471595959174,
+      0.8628450423745067
+    ],
+    "abs_cos_umdv2_umd29_min_med_max": [
+      0.8607125596977789,
+      0.867577944032834,
+      0.8802771322460715
+    ],
+    "abs_cos_v2_umd29_min_med_max": [
+      0.7384601401765605,
+      0.7515203019965219,
+      0.7639565224278856
+    ],
+    "iia_cross_mean": 0.4444497354497355,
+    "pc_frac_median_mean": 0.5671970844679634,
+    "delta_v2_recomputed": {
+      "active_d_O": 2.7062959094733356,
+      "ci95": [
+        2.337182326685895,
+        3.07332063780803
+      ],
+      "n_pairs": 29,
+      "delta": 0.5412591818946672,
+      "delta_hi95": 0.614664127561606
+    },
+    "delta_v2_frozen": 0.5413,
+    "delta_umd_v2": {
+      "active_d_O": 2.069908162729624,
+      "ci95": [
+        1.7801145945612562,
+        2.3588603481107153
+      ],
+      "n_pairs": 29,
+      "delta": 0.4139816325459248,
+      "delta_hi95": 0.4717720696221431
+    },
+    "bases_sha256": "64616fabffdf043f25aa4378d1b3db40d0d20ba9eae16393920c503518d4a2b0"
+  },
+  "site11": {
+    "v2_site_dir": "results/olmo/das_v2/final_strict_site11",
+    "new_pairs_file": "new_pairs_trained_11.csv",
+    "n_keys": 15,
+    "train_pairs_min_max": [
+      65,
+      66
+    ],
+    "reproduce_abs_cos_min": 0.999999995582904,
+    "pool_stored_subset_vs_setup_abs_cos_min": 0.9999999999999998,
+    "abs_cos_umdv2_v2_min_med_max": [
+      0.8266918681666953,
+      0.8329729170368647,
+      0.8406946437677723
+    ],
+    "abs_cos_umdv2_umd29_min_med_max": [
+      0.8946535668047968,
+      0.9014597980727524,
+      0.911698893274087
+    ],
+    "abs_cos_v2_umd29_min_med_max": [
+      0.7412027073129029,
+      0.7531927429460356,
+      0.7667319596560509
+    ],
+    "iia_cross_mean": 0.604867724867725,
+    "pc_frac_median_mean": 0.6529479318419416,
+    "delta_v2_recomputed": {
+      "active_d_O": 2.9278678469670996,
+      "ci95": [
+        2.5399549381419524,
+        3.3041437386447012
+      ],
+      "n_pairs": 29,
+      "delta": 0.58557356939342,
+      "delta_hi95": 0.6608287477289403
+    },
+    "delta_v2_frozen": 0.5856,
+    "delta_umd_v2": {
+      "active_d_O": 2.314346453986275,
+      "ci95": [
+        2.000754511345588,
+        2.6252279941902406
+      ],
+      "n_pairs": 29,
+      "delta": 0.462869290797255,
+      "delta_hi95": 0.5250455988380481
+    },
+    "bases_sha256": "f1590595d3b425841cd8489c0fe65de42856bd2e8631867681594e6f82006d63"
+  },
+  "npz_sha256": "71bd9b29e63e1f44d1c93a72bc66e9103b0afa6d1443cb0f03fcf18287542050",
+  "args": {
+    "m": "olmo",
+    "sites": "",
+    "eval_files": "data/olmo/transfer/passive_test/items.csv,data/olmo/transfer/constructions/items.csv,data/olmo/transfer/fillergap/items.csv,data/olmo/nonce/nonce_passive/prompts.csv,data/olmo/nonce/nonce_cues/prompts.csv",
+    "v2_root": "",
+    "old_umd": "",
+    "out_root": "",
+    "pairs": "data/das_v2/train_pairs_v2.csv",
+    "stored_pairs": "data/das_round2/train_pairs.csv",
+    "device": "cuda",
+    "smoke": false,
+    "overwrite": false
+  },
+  "minutes": 1.2822042981783548
+}

@@ -133,6 +133,10 @@ From here the claims, numbers and wording live in `docs/paper_outline.md`; each 
     - 75 causative/inchoative and 98 unspecified-object verbs (FreqBLiMP curated lists) sit between the classes, about 3/4 of the way to T.
     - They are ordered by object bias (partial ρ 0.43–0.65). All 15 declared cells hold, and the two types land alike.
     - Shown on `reports/figures/verb_positions_v2.png`.
+30. **u_md refit on v2's pool (Nov 30; `reports/umd_v2pool_rules.md`, `reports/umd_v2pool.md`).** v2 vs u_md now differs only in the fit.
+    - Passive *by*: 0.89–1.09 of v2's D at the first rule sites. Frozen set: U1, U2, M1 and M2 hold (0.64 / 0.15 / 0.22).
+    - OR is licensing-like under u_md at all six rule-site cells, so v2's object overshoot comes with the DAS fit. Filler-gap: v2's licensing-like cells plus three more.
+    - The GC and AM sentences stand (u_md has no within-T OB association; it does not order the alternators in Gemma). MA 0.31 / 0.26 / 0.16.
 
 ## Work, ordered by risk
 

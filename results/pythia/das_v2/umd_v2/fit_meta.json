@@ -1,0 +1,142 @@
+{
+  "sites": [
+    8,
+    12
+  ],
+  "pairs_sha256": "bfd5631c49c2e5b2b28990aee598c031c5f9c06e8721a99e8587d6d57df922ae",
+  "runner_settings": {
+    "model_type": "gpt_neox",
+    "bos": false,
+    "fp32_unembed": false,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 77.1875
+  },
+  "n_stored_pairs": 29,
+  "n_new_pairs": 43,
+  "dropped_stored": [],
+  "disjoint": {
+    "data/das_round2/passive_test/items.csv": [],
+    "data/constructions/items.csv": [],
+    "data/round4/fillergap/items.csv": [],
+    "data/nonce_passive/prompts.csv": [],
+    "data/round4/nonce_cues/prompts.csv": [],
+    "data/round5/restore/head_singletons.csv": [],
+    "data/round6/classify/extra_z.csv": [],
+    "data/round6/classify/manifest.csv": []
+  },
+  "site8": {
+    "v2_site_dir": "results/pythia/das_v2/final_strict_site8",
+    "new_pairs_file": "new_pairs_trained_8_9_10_11.csv",
+    "n_keys": 15,
+    "train_pairs_min_max": [
+      66,
+      67
+    ],
+    "reproduce_abs_cos_min": 0.9999999980534113,
+    "pool_stored_subset_vs_setup_abs_cos_min": 0.9999996511343402,
+    "abs_cos_umdv2_v2_min_med_max": [
+      0.8355179053253278,
+      0.8397728999788543,
+      0.8464142235378367
+    ],
+    "abs_cos_umdv2_umd29_min_med_max": [
+      0.8558622595145083,
+      0.8638060331280831,
+      0.8715520428140547
+    ],
+    "abs_cos_v2_umd29_min_med_max": [
+      0.7214498511036254,
+      0.7304485679729119,
+      0.7442273082597881
+    ],
+    "iia_cross_mean": 0.3751111111111111,
+    "pc_frac_median_mean": 0.5111401527657905,
+    "delta_v2_recomputed": {
+      "active_d_O": 2.499062443227041,
+      "ci95": [
+        2.157952270031776,
+        2.836926605011346
+      ],
+      "n_pairs": 29,
+      "delta": 0.4998124886454083,
+      "delta_hi95": 0.5673853210022692
+    },
+    "delta_v2_frozen": 0.4998,
+    "delta_umd_v2": {
+      "active_d_O": 1.856922925980155,
+      "ci95": [
+        1.5787951669983509,
+        2.144803904467468
+      ],
+      "n_pairs": 29,
+      "delta": 0.371384585196031,
+      "delta_hi95": 0.42896078089349365
+    },
+    "bases_sha256": "78a03faef846c25971be333742d6f47c8a46508c12ce97ec6adf85f41fa2cf38"
+  },
+  "site12": {
+    "v2_site_dir": "results/pythia/das_v2/final_strict_site12",
+    "new_pairs_file": "new_pairs_trained_12.csv",
+    "n_keys": 15,
+    "train_pairs_min_max": [
+      66,
+      67
+    ],
+    "reproduce_abs_cos_min": 0.9999999982439082,
+    "pool_stored_subset_vs_setup_abs_cos_min": 0.9999995355933016,
+    "abs_cos_umdv2_v2_min_med_max": [
+      0.8125447858105719,
+      0.8201351149305646,
+      0.8263039654568856
+    ],
+    "abs_cos_umdv2_umd29_min_med_max": [
+      0.8817668827931602,
+      0.8892479370686983,
+      0.8986579440836437
+    ],
+    "abs_cos_v2_umd29_min_med_max": [
+      0.7337733166108003,
+      0.7392185998963832,
+      0.748526348590483
+    ],
+    "iia_cross_mean": 0.45864021164021174,
+    "pc_frac_median_mean": 0.5537150787835919,
+    "delta_v2_recomputed": {
+      "active_d_O": 2.6911035542977713,
+      "ci95": [
+        2.346706759841088,
+        3.0332337180124336
+      ],
+      "n_pairs": 29,
+      "delta": 0.5382207108595543,
+      "delta_hi95": 0.6066467436024867
+    },
+    "delta_v2_frozen": 0.5382,
+    "delta_umd_v2": {
+      "active_d_O": 1.9763948335240429,
+      "ci95": [
+        1.6850608697269351,
+        2.286033238770126
+      ],
+      "n_pairs": 29,
+      "delta": 0.3952789667048086,
+      "delta_hi95": 0.45720664775402525
+    },
+    "bases_sha256": "c93bd0b5ba8ee42280c2990e4376cce3e04dbd56af1534e367ce26b450e4e947"
+  },
+  "npz_sha256": "7f3ec853d3b675271e97a7556a2730b83ccbaa24050a035c7a43504140174eff",
+  "args": {
+    "m": "pythia",
+    "sites": "",
+    "eval_files": "data/das_round2/passive_test/items.csv,data/constructions/items.csv,data/round4/fillergap/items.csv,data/nonce_passive/prompts.csv,data/round4/nonce_cues/prompts.csv,data/round5/restore/head_singletons.csv,data/round6/classify/extra_z.csv,data/round6/classify/manifest.csv",
+    "v2_root": "",
+    "old_umd": "",
+    "out_root": "",
+    "pairs": "data/das_v2/train_pairs_v2.csv",
+    "stored_pairs": "data/das_round2/train_pairs.csv",
+    "device": "cuda",
+    "smoke": false,
+    "overwrite": false
+  },
+  "minutes": 1.1940990249315897
+}

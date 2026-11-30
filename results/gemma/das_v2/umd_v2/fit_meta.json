@@ -1,0 +1,141 @@
+{
+  "sites": [
+    5,
+    8
+  ],
+  "pairs_sha256": "bfd5631c49c2e5b2b28990aee598c031c5f9c06e8721a99e8587d6d57df922ae",
+  "runner_settings": {
+    "model_type": "gemma3_text",
+    "bos": true,
+    "fp32_unembed": true,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 57855.87109375
+  },
+  "n_stored_pairs": 28,
+  "n_new_pairs": 40,
+  "dropped_stored": [
+    "transplant/ensue"
+  ],
+  "disjoint": {
+    "data/gemma/transfer/passive_test/items.csv": [],
+    "data/gemma/transfer/constructions/items.csv": [],
+    "data/gemma/transfer/fillergap/items.csv": [],
+    "data/gemma/nonce/nonce_passive/prompts.csv": [],
+    "data/gemma/nonce/nonce_cues/prompts.csv": []
+  },
+  "site5": {
+    "v2_site_dir": "results/gemma/das_v2/final_strict_site5",
+    "new_pairs_file": "new_pairs_trained_4_5_6_7.csv",
+    "n_keys": 15,
+    "train_pairs_min_max": [
+      62,
+      63
+    ],
+    "reproduce_abs_cos_min": 0.9999999923253241,
+    "pool_stored_subset_vs_setup_abs_cos_min": 0.9999994725796555,
+    "abs_cos_umdv2_v2_min_med_max": [
+      0.5291299135246452,
+      0.5812013968841032,
+      0.6211895119803276
+    ],
+    "abs_cos_umdv2_umd29_min_med_max": [
+      0.9038155521619481,
+      0.9185269243111945,
+      0.9344491383732227
+    ],
+    "abs_cos_v2_umd29_min_med_max": [
+      0.40221791101174403,
+      0.47655031036378515,
+      0.5301972576857922
+    ],
+    "iia_cross_mean": 0.49937037037037035,
+    "pc_frac_median_mean": 0.5617028437435556,
+    "delta_v2_recomputed": {
+      "active_d_O": 2.8334835249283903,
+      "ci95": [
+        2.5006398714604328,
+        3.1745930796449655
+      ],
+      "n_pairs": 28,
+      "delta": 0.566696704985678,
+      "delta_hi95": 0.6349186159289931
+    },
+    "delta_v2_frozen": 0.5667,
+    "delta_umd_v2": {
+      "active_d_O": 1.7118994840756563,
+      "ci95": [
+        1.3936497749245456,
+        2.06136968855651
+      ],
+      "n_pairs": 28,
+      "delta": 0.34237989681513126,
+      "delta_hi95": 0.41227393771130205
+    },
+    "bases_sha256": "684f4d060f8abcafb5871f3e2f8c1f9ab1ad764ffa33008a6c302857462e7478"
+  },
+  "site8": {
+    "v2_site_dir": "results/gemma/das_v2/final_strict_site8",
+    "new_pairs_file": "new_pairs_trained_8_9_10_11.csv",
+    "n_keys": 15,
+    "train_pairs_min_max": [
+      62,
+      63
+    ],
+    "reproduce_abs_cos_min": 0.9999999942139282,
+    "pool_stored_subset_vs_setup_abs_cos_min": 0.9999994613497799,
+    "abs_cos_umdv2_v2_min_med_max": [
+      0.7960016947680156,
+      0.8026262133236461,
+      0.8150557042560543
+    ],
+    "abs_cos_umdv2_umd29_min_med_max": [
+      0.8703935171037109,
+      0.8839261694508753,
+      0.9069201999845067
+    ],
+    "abs_cos_v2_umd29_min_med_max": [
+      0.6094719597833326,
+      0.6480717734425515,
+      0.6980980642868855
+    ],
+    "iia_cross_mean": 0.6234814814814814,
+    "pc_frac_median_mean": 0.6560611528268161,
+    "delta_v2_recomputed": {
+      "active_d_O": 2.7639982767491333,
+      "ci95": [
+        2.4102399088078656,
+        3.0998390416268884
+      ],
+      "n_pairs": 28,
+      "delta": 0.5527996553498267,
+      "delta_hi95": 0.6199678083253777
+    },
+    "delta_v2_frozen": 0.5528,
+    "delta_umd_v2": {
+      "active_d_O": 2.1439165413193826,
+      "ci95": [
+        1.8602159468793729,
+        2.4242703403976837
+      ],
+      "n_pairs": 28,
+      "delta": 0.42878330826387656,
+      "delta_hi95": 0.4848540680795368
+    },
+    "bases_sha256": "17e3809b8574ea6b96207850c7ca9a5a95d497dab4eedfc4a8a0018139ba3be4"
+  },
+  "npz_sha256": "efff48df4cb39c30b4c1578bc907c8ca6003578f8ea38c539c87956398390506",
+  "args": {
+    "m": "gemma",
+    "sites": "",
+    "eval_files": "data/gemma/transfer/passive_test/items.csv,data/gemma/transfer/constructions/items.csv,data/gemma/transfer/fillergap/items.csv,data/gemma/nonce/nonce_passive/prompts.csv,data/gemma/nonce/nonce_cues/prompts.csv",
+    "v2_root": "",
+    "old_umd": "",
+    "out_root": "",
+    "pairs": "data/das_v2/train_pairs_v2.csv",
+    "stored_pairs": "data/das_round2/train_pairs.csv",
+    "device": "cuda",
+    "smoke": false,
+    "overwrite": false
+  },
+  "minutes": 0.6370969812075297
+}
