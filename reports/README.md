@@ -22,6 +22,19 @@ Paper-level plan (claims, status, priorities, deadlines):
 | OLMo replication | Third model, `allenai/OLMo-2-0425-1B`: behaviour, DAS sweep, finals at sites 0–15, transfer, passive depth curve | `olmo/rules.md`, `olmo/finals_rules.md` | `olmo/behavior.md`, `olmo/das_sweep.md`, `olmo/transfer/`, `olmo/depth_curve/` |
 | Replication criteria | T1–T3 and S1 applied to Pythia, Gemma and OLMo; split edit + u_md readings (R-A1, R-A2, S1/T1 per instrument, FI) | `olmo/finals_rules.md` §3; `split_edit_replication_rules.md` | `replication_criteria.md`; `gemma/split_edit.md`, `olmo/split_edit.md`; `selfscaled_passive_classes.md` (exploratory) |
 | Pythia necessity and direction check | LEACE necessity (in-sample, cross-fitted, permutation control, learning curve); DAS direction v vs u_md, mean ablation | `pythia/leace_learning_curve_rules.md`, `pythia/das_direction_check_plan.md` | `pythia/leace_*.md`, `pythia/das_direction_check.md` |
+| v2 phase (Nov 24–30) | The paper's instrument v2 on the 224 held-out pairs: transfer, controls, mean ablation, LEACE, mechanism, graded positions, scale | `../docs/paper_outline.md` (claims); per-stage rules below | see below |
+
+v2-phase stages (each rules file has the declaration, its amendments and, where it says so, the Result):
+
+| Stage | Rules | Readings / report |
+|---|---|---|
+| v2 on the expanded set | `v2_retrain_rules.md`, `criteria_audit.md` | `v2_expanded_readings.md` |
+| C1 controls (shuffled comparator), C4 phase 1b | `v2_controls_mech_b_rules.md` | `v2_controls_mech_b_readings.md`, `v2_controls/c1_controls_*.md`, `pythia/v2_mech/` |
+| Mean ablation, direct path | `v2_mean_ablation_direct_path_rules.md` | `v2_mean_ablation_direct_path_readings.md`, `v2_controls/{mean_ablation,direct_path}_*.md` |
+| Graded check, readers per construction, scale | `graded_gating_scale_rules.md` | `graded_gating_scale_readings.md`, `graded_check.md`, `pythia/v2_mech/frame_gating.md`, `scale/scale_umd.md` |
+| Per-construction mean ablation (3 models) | `graded_gating_scale_rules.md` (FG-MA extension) | `construction_ablation.md` |
+| Cross-fitted LEACE permutation control | `leace_cf_permutation_rules.md` (Result inside) | `leace_cf_permutation.md` |
+| Alternating verbs | `alternators_rules.md` (Result inside) | `alternators.md`, `figures/verb_positions_v2.png` |
 
 `results_index.md` lists every experiment of rounds 1–7 with its key number, declared
 outcome, report and figure, tagged main / appendix / drop (suggestions for the paper).

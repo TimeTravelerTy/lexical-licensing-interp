@@ -102,6 +102,38 @@ Side splits: committed in `pythia/split_edit.md` §D (Settled 8).
 19. **DAS stability, all rule sites and three models (Nov 23; `reports/das_stability_ext_rules.md` Result).** Retraining v with 61 more plain verbs (P) rotates it below the seed range at every site in every model (cos ≈ 0.90–0.92; Gemma 5: 0.72), reproducibly across P's seeds and not because of longer training (update-matched L stays near the seed range). P's passive *by* transfer is never smaller (1.0–1.2× at the rule sites). **OLMo site 11: P transfers 1.82× v's *by*** (0.27 vs 0.15 nats), where OLMo's T1 failed; report next to T1. Pythia's declared reading is invalid on one seed-band recompute (max 0.66 > 0.5); numbers exploratory.
 20. **Expanded eval set, Gemma and OLMo (Nov 23; `reports/expanded_eval_rules.md` Result, `reports/{gemma,olmo}/expanded_eval_*.md`).** Transfer generalizes to the 74 new plain verbs in 7 of 8 declared readings (new / original 0.74–0.95; the exception is v at OLMo site 11, where v's *by* is already small, 0.15: inconclusive); OR / TC D(O) RISE for new verbs. Cross-fitted LEACE with 268 pairs removes more on the same original items, as in Pythia (paired difference Gemma −0.27 [−0.64, −0.15], OLMo −0.16 [−0.30, −0.08]). Headline removal: Gemma 0.83 [0.61, 1.22] (was 0.76; pooled CI compatible with the stored point), OLMo 0.57 [0.45, 0.74] (was 0.44; lower share remaining). The three-model "one number" is now 0.53 / 0.83 / 0.57.
 
+### Settled, v2 phase (Nov 24–30)
+
+From here the claims, numbers and wording live in `docs/paper_outline.md`; each item below points to its rules and readings.
+
+21. **v2 is the paper's instrument (Nov 25–26; `reports/v2_expanded_readings.md`).** A DAS direction cross-fitted from a 73-pair pool, evaluated on 224 held-out pairs (89 plain primary). Passive *by* D / G at the first rule site: Pythia 1.05, Gemma 1.27, OLMo 0.89.
+22. **C1 controls and C4 phase 1b (Nov 27; `reports/v2_controls_mech_b_readings.md`).**
+    - A shuffled-label DAS comparator transfers too (0.71 / 0.80 / 0.66), with |cos| 0.70–0.76 to v2. It is not a null. v2 exceeds it by +0.26 / +0.18 / +0.12 nats.
+    - Pythia readers: 0.58 of the edit reaches the output directly. The neuron set P mediates 0.19.
+    - The v2-coordinate swap removes 0.14 of the natural gap (restores 0.46). NM1 / NM2 fail.
+23. **Mean ablation and direct path (Nov 30; `reports/v2_mean_ablation_direct_path_readings.md`).**
+    - Mean-ablating the v2 coordinate removes 0.38 / 0.80 / 0.21 of the natural passive *by* gap (random 0; above the comparator in all three).
+    - The direct write is frame-general and not a *by* write; the frame dependence is in the components.
+24. **Graded check (Nov 30; `reports/graded_gating_scale_rules.md` GC, `reports/graded_gating_scale_readings.md`).** Within class, position tracks passive share in all three models, and object bias in Pythia and OLMo.
+25. **Readers per construction, Pythia (Nov 30; same files, FG).**
+    - MLP14 and MLP11 read the coordinate in every construction. The shared set carries 0.21–0.62 of the edit.
+    - The components carry part of the natural contrast in active / OR / TC, not in passives (restoring direction 1.00).
+    - Attention 23's share is one head attending to the participle.
+26. **Scale (Nov 30; same files, SC; `reports/scale/scale_umd.md`).** At Pythia-6.9B and 12B, a v2-recipe DAS direction transfers (D / G 0.85 / 0.96, above its comparator), and its mean ablation removes 0.24 / 0.34. Passive *by* only.
+27. **Per-construction mean ablation, three models (Nov 30; `reports/construction_ablation.md`).** All 12 cells hold.
+    - Removal per construction (passive / active / OR / TC):
+      - Pythia 0.38 / 0.65 / 0.62 / 0.59;
+      - Gemma 0.80 / 0.66 / 0.35 / 0.23;
+      - OLMo 0.20 / 0.66 / 0.38 / 0.33.
+    - This is §4's headline.
+28. **Cross-fitted LEACE permutation control (Nov 30; `reports/leace_cf_permutation_rules.md` Result).**
+    - P1 holds in all three: permuted-label erasers leave 0.96–1.01 of the gap, against true 0.47 / 0.17 / 0.43.
+    - The in-sample comparison moves to the appendix, and the learning curve is dropped.
+29. **Alternating verbs (Nov 30; `reports/alternators_rules.md` Result, `reports/alternators.md`).**
+    - 75 causative/inchoative and 98 unspecified-object verbs (FreqBLiMP curated lists) sit between the classes, about 3/4 of the way to T.
+    - They are ordered by object bias (partial ρ 0.43–0.65). All 15 declared cells hold, and the two types land alike.
+    - Shown on `reports/figures/verb_positions_v2.png`.
+
 ## Work, ordered by risk
 
 Run whatever could break the claim first, then polish.
