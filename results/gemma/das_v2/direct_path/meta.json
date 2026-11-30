@@ -1,0 +1,153 @@
+{
+  "args": {
+    "model": "google/gemma-3-1b-pt",
+    "out_dir": "results/gemma/das_v2/direct_path",
+    "frozen": "data/das_v2/expanded_eval_pairs.csv",
+    "contexts": 8,
+    "clamp_check": 256,
+    "seed": 17,
+    "device": "cuda",
+    "batch": 256,
+    "max_pairs": 0,
+    "bos": null,
+    "fp32_unembed": null,
+    "model_name": "gemma",
+    "dtype": "float32"
+  },
+  "runner_settings": {
+    "model_type": "gemma3_text",
+    "bos": true,
+    "fp32_unembed": true,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 58233.734375
+  },
+  "site": 5,
+  "keys": 15287,
+  "donor_pairs": [
+    "acquit/relapse",
+    "annex/fart",
+    "assassinate/perish",
+    "assess/arise",
+    "baptize/sneeze",
+    "censor/loom",
+    "contradict/recur",
+    "curate/cringe",
+    "deceive/ache",
+    "disqualify/limp",
+    "earn/occur",
+    "host/exist",
+    "impose/emerge",
+    "include/happen",
+    "infer/err",
+    "insure/vanish",
+    "pardon/faint",
+    "probe/reside",
+    "ratify/malfunction",
+    "recite/kneel",
+    "repeal/defect",
+    "sack/reign",
+    "score/remain",
+    "send/die",
+    "shun/tremble",
+    "slaughter/sprint",
+    "snatch/persist",
+    "thank/matter"
+  ],
+  "checks": {
+    "head_max_abs_by": 0.0,
+    "self_patch_max_abs_by": {
+      "passive": 0.0,
+      "OR": 0.0,
+      "TC": 0.0,
+      "active": 0.0
+    },
+    "clamp_max_abs_by": {
+      "passive": 6.67572021484375e-06,
+      "OR": 6.67572021484375e-06,
+      "TC": 5.7220458984375e-06,
+      "active": 6.67572021484375e-06
+    },
+    "nat_vs_stored": {
+      "median_abs": 0.010587453842163086,
+      "max_abs": 0.08347511291503906,
+      "missing": 0
+    },
+    "bases_sha256": "393f29718866a065429d295f778cb925ee4a647a05d7524ac39d2cadd754aeef",
+    "clamp_x_rel_max": {
+      "passive": 1.377123197698893e-07,
+      "OR": 1.3007198162995337e-07,
+      "TC": 1.3478587845838774e-07,
+      "active": 1.414297514656937e-07
+    },
+    "clamp_x_rel_delta_max": {
+      "passive": 0.0016516204923391342,
+      "OR": 0.0010190691100433469,
+      "TC": 0.0016516204923391342,
+      "active": 0.0023022806271910667
+    },
+    "clamp_keys": {
+      "passive": {
+        "n": 256,
+        "ntok": [
+          4,
+          5,
+          6
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "OR": {
+        "n": 256,
+        "ntok": [
+          5,
+          6,
+          7
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "TC": {
+        "n": 256,
+        "ntok": [
+          6,
+          7,
+          8
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "active": {
+        "n": 256,
+        "ntok": [
+          3,
+          4,
+          5
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "finite": true
+  },
+  "minutes": 0.8
+}

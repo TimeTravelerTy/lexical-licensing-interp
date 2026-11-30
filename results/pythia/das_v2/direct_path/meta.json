@@ -1,0 +1,157 @@
+{
+  "args": {
+    "model": "EleutherAI/pythia-1.4b",
+    "out_dir": "results/pythia/das_v2/direct_path",
+    "frozen": "data/das_v2/expanded_eval_pairs.csv",
+    "contexts": 8,
+    "clamp_check": 256,
+    "seed": 17,
+    "device": "cuda",
+    "batch": 256,
+    "max_pairs": 0,
+    "bos": null,
+    "fp32_unembed": null,
+    "model_name": "pythia",
+    "dtype": "float32"
+  },
+  "runner_settings": {
+    "model_type": "gpt_neox",
+    "bos": false,
+    "fp32_unembed": false,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 76.90739440917969
+  },
+  "site": 8,
+  "keys": 15731,
+  "donor_pairs": [
+    "acquit/relapse",
+    "annex/fart",
+    "assassinate/perish",
+    "assess/arise",
+    "baptize/sneeze",
+    "censor/loom",
+    "contradict/recur",
+    "curate/cringe",
+    "deceive/ache",
+    "disqualify/limp",
+    "earn/occur",
+    "host/exist",
+    "impose/emerge",
+    "include/happen",
+    "infer/err",
+    "insure/vanish",
+    "pardon/faint",
+    "probe/reside",
+    "ratify/malfunction",
+    "recite/kneel",
+    "repeal/defect",
+    "sack/reign",
+    "score/remain",
+    "send/die",
+    "shun/tremble",
+    "slaughter/sprint",
+    "snatch/persist",
+    "thank/matter",
+    "transplant/ensue"
+  ],
+  "checks": {
+    "head_max_abs_by": 0.0,
+    "self_patch_max_abs_by": {
+      "passive": 0.0,
+      "OR": 0.0,
+      "TC": 0.0,
+      "active": 0.0
+    },
+    "clamp_max_abs_by": {
+      "passive": 5.7220458984375e-06,
+      "OR": 4.76837158203125e-06,
+      "TC": 7.62939453125e-06,
+      "active": 5.7220458984375e-06
+    },
+    "nat_vs_stored": {
+      "median_abs": 0.04890620708465576,
+      "max_abs": 0.5040450096130371,
+      "missing": 0
+    },
+    "bases_sha256": "a4994801b449c4d5c624b5796946e1753c1b3535ab67c499487d31889ac24eb0",
+    "clamp_x_rel_max": {
+      "passive": 4.440281315964967e-07,
+      "OR": 6.441964046643989e-07,
+      "TC": 5.145489581082074e-07,
+      "active": 3.4636349255379173e-07
+    },
+    "clamp_x_rel_delta_max": {
+      "passive": 6.227282574400306e-05,
+      "OR": 4.536353299045004e-05,
+      "TC": 6.227282574400306e-05,
+      "active": 5.044674617238343e-05
+    },
+    "clamp_keys": {
+      "passive": {
+        "n": 256,
+        "ntok": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "OR": {
+        "n": 256,
+        "ntok": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "TC": {
+        "n": 256,
+        "ntok": [
+          6,
+          7,
+          8
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "active": {
+        "n": 256,
+        "ntok": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "finite": true
+  },
+  "minutes": 1.0
+}

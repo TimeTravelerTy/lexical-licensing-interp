@@ -1,0 +1,157 @@
+{
+  "args": {
+    "model": "allenai/OLMo-2-0425-1B",
+    "out_dir": "results/olmo/das_v2/direct_path",
+    "frozen": "data/das_v2/expanded_eval_pairs.csv",
+    "contexts": 8,
+    "clamp_check": 256,
+    "seed": 17,
+    "device": "cuda",
+    "batch": 256,
+    "max_pairs": 0,
+    "bos": null,
+    "fp32_unembed": null,
+    "model_name": "olmo",
+    "dtype": "float32"
+  },
+  "runner_settings": {
+    "model_type": "olmo2",
+    "bos": false,
+    "fp32_unembed": true,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 46.128028869628906
+  },
+  "site": 9,
+  "keys": 15731,
+  "donor_pairs": [
+    "acquit/relapse",
+    "annex/fart",
+    "assassinate/perish",
+    "assess/arise",
+    "baptize/sneeze",
+    "censor/loom",
+    "contradict/recur",
+    "curate/cringe",
+    "deceive/ache",
+    "disqualify/limp",
+    "earn/occur",
+    "host/exist",
+    "impose/emerge",
+    "include/happen",
+    "infer/err",
+    "insure/vanish",
+    "pardon/faint",
+    "probe/reside",
+    "ratify/malfunction",
+    "recite/kneel",
+    "repeal/defect",
+    "sack/reign",
+    "score/remain",
+    "send/die",
+    "shun/tremble",
+    "slaughter/sprint",
+    "snatch/persist",
+    "thank/matter",
+    "transplant/ensue"
+  ],
+  "checks": {
+    "head_max_abs_by": 0.0,
+    "self_patch_max_abs_by": {
+      "passive": 0.0,
+      "OR": 0.0,
+      "TC": 0.0,
+      "active": 0.0
+    },
+    "clamp_max_abs_by": {
+      "passive": 2.384185791015625e-06,
+      "OR": 1.9073486328125e-06,
+      "TC": 1.9073486328125e-06,
+      "active": 2.86102294921875e-06
+    },
+    "nat_vs_stored": {
+      "median_abs": 0.009893178939819336,
+      "max_abs": 0.07115697860717773,
+      "missing": 0
+    },
+    "bases_sha256": "6e51a626b80859bb83a2aecef9fb243c7c4fda329b35af0fdaed7af455e20430",
+    "clamp_x_rel_max": {
+      "passive": 1.7323166900951037e-07,
+      "OR": 1.2731841536606225e-07,
+      "TC": 1.23924763784089e-07,
+      "active": 1.3583509428372054e-07
+    },
+    "clamp_x_rel_delta_max": {
+      "passive": 1.4011710845807102e-05,
+      "OR": 1.846240229497198e-05,
+      "TC": 1.1403982171032112e-05,
+      "active": 1.68275637406623e-05
+    },
+    "clamp_keys": {
+      "passive": {
+        "n": 256,
+        "ntok": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "OR": {
+        "n": 256,
+        "ntok": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "TC": {
+        "n": 256,
+        "ntok": [
+          6,
+          7,
+          8
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "active": {
+        "n": 256,
+        "ntok": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "folds": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "finite": true
+  },
+  "minutes": 1.0
+}

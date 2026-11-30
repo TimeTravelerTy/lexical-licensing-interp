@@ -1,0 +1,100 @@
+{
+  "args": {
+    "model": "EleutherAI/pythia-1.4b",
+    "out_dir": "results/pythia/das_v2/mean_ablation",
+    "frozen": "data/das_v2/expanded_eval_pairs.csv",
+    "device": "cuda",
+    "dtype": "bfloat16",
+    "batch": 1024,
+    "max_pairs": 0,
+    "max_ctx": 8,
+    "bos": null,
+    "fp32_unembed": null,
+    "model_name": "pythia"
+  },
+  "runner_settings": {
+    "model_type": "gpt_neox",
+    "bos": false,
+    "fp32_unembed": false,
+    "site_check_max_abs_sites_0_to_L-1": 0.0,
+    "site_check_last_site": 77.1875
+  },
+  "pairs": 89,
+  "items": 11133,
+  "rows": 66798,
+  "checks": {
+    "identity_max_abs": {
+      "v2_site8": 0.0,
+      "shuffled_site8": 0.0,
+      "umd_site8": 0.0,
+      "random_0_site8": 0.0,
+      "random_1_site8": 0.0,
+      "random_2_site8": 0.0,
+      "v2_site12": 0.0,
+      "shuffled_site12": 0.0,
+      "umd_site12": 0.0
+    },
+    "unit_norm_max_dev": {
+      "v2_site8": 1.1920928955078125e-07,
+      "shuffled_site8": 1.1920928955078125e-07,
+      "umd_site8": 5.960464477539063e-08,
+      "random_0_site8": 1.1920928955078125e-07,
+      "random_1_site8": 1.1920928955078125e-07,
+      "random_2_site8": 1.1920928955078125e-07,
+      "v2_site12": 1.1920928955078125e-07,
+      "shuffled_site12": 1.7881393432617188e-07,
+      "umd_site12": 5.960464477539063e-08
+    },
+    "sha256": {
+      "v2_site8": "a4994801b449c4d5c624b5796946e1753c1b3535ab67c499487d31889ac24eb0",
+      "shuffled_site8": "f99e044dbd8f5deb8d6382785433df376c0b595f4bf13a6af04f1461e77fc901",
+      "umd_site8": "73ca528323a9c40eb646d2cbfdbadbcd8da2c0f88bd98a5ef6267153eb3c5c5d",
+      "random_0_site8": "dc050a7debfc662f5f2acfbf53c57d2d73a1eb1386d9272e1603ad7026d305d1",
+      "random_1_site8": "a001bda7ab61ea956827e6684efc8877ee5f6541efdf057e499021fa1de7c674",
+      "random_2_site8": "e0eff35847c984bf7c1117096344c48046093d684c76c705b2cba390c85550d2",
+      "v2_site12": "a6f9323cc000d0077dee844381d73484ddb19c9ca8e3a0cecc2e0c82d25cf4d0",
+      "shuffled_site12": "7ef68da4b1b4228781db2b0a290f42a24b4a17186e0051b330d10b5354fa1f3b",
+      "umd_site12": "f27700877d6f6546327c3a09f7ec440b7efe1bd7d2e7aaf2d511a2bc1bfdfac8"
+    },
+    "achieved_mu": {
+      "v2_site8": {
+        "mean_bias_sd": -0.0001790584356058389,
+        "max_abs_dev_sd": 0.00742684118449688
+      },
+      "shuffled_site8": {
+        "mean_bias_sd": -0.0001227567408932373,
+        "max_abs_dev_sd": 0.008188528008759022
+      },
+      "umd_site8": {
+        "mean_bias_sd": 3.1349507480626926e-05,
+        "max_abs_dev_sd": 0.006995843723416328
+      },
+      "random_0_site8": {
+        "mean_bias_sd": 0.00014488068700302392,
+        "max_abs_dev_sd": 0.02427251636981964
+      },
+      "random_1_site8": {
+        "mean_bias_sd": -5.495021105161868e-05,
+        "max_abs_dev_sd": 0.026017816737294197
+      },
+      "random_2_site8": {
+        "mean_bias_sd": -0.00032761861803010106,
+        "max_abs_dev_sd": 0.028964096680283546
+      },
+      "v2_site12": {
+        "mean_bias_sd": -0.000363506464054808,
+        "max_abs_dev_sd": 0.008101952262222767
+      },
+      "shuffled_site12": {
+        "mean_bias_sd": -0.0005848319851793349,
+        "max_abs_dev_sd": 0.011044807732105255
+      },
+      "umd_site12": {
+        "mean_bias_sd": -4.64538206870202e-05,
+        "max_abs_dev_sd": 0.006868372671306133
+      }
+    },
+    "finite": true
+  },
+  "minutes": 1.8
+}
