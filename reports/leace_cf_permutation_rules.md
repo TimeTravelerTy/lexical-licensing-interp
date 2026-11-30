@@ -80,3 +80,22 @@ labelled as the 126-pair run. The learning curve is dropped, since it only serve
    class (morphology, semantics). KL is reported but does not rule this out. Per-fold training correlation of the
    permuted labels with class reaches about 0.07, which makes the null conservative (it can pick up a little class
    signal).
+
+## Result (Nov 30; jobs at 77cf0f2, `reports/leace_cf_permutation.md`)
+
+| model | K | true share remaining | permutations: mean (range) | removed beyond perms | KL true / perm | P1 |
+|---|---|---|---|---|---|---|
+| Pythia-1.4B | 12 | 0.47 [0.33, 0.56] | 0.99 (0.97–1.00) | +0.52 | 0.043 / 0.004 | holds |
+| Gemma-3-1B | 13 | 0.17 [−0.22, 0.39] | 0.98 (0.96–1.01) | +0.81 | 0.052 / 0.004 | holds |
+| OLMo-2-1B | 8 | 0.43 [0.26, 0.55] | 0.99 (0.98–1.01) | +0.56 | 0.040 / 0.003 | holds |
+
+- **All checks pass.**
+  - The true-label rerun reproduces the stored run per prompt (max |Δ| 2e-15).
+  - Natural readouts equal the stored ones, and every eraser is rank 1.
+  - 20 distinct labelings; label |r| with class ≤ 6e-4; per-fold training |r| ≤ 0.07.
+- **P1 holds in all three models.** No permutation comes within 0.4 of the true share.
+- **Erasing an arbitrary verb partition removes almost nothing** (≤ 0.04 of the gap). The cross-fitted headline is
+  therefore class information, not a by-product of erasing some verb-level direction.
+- **KL is about 10× larger for the class eraser.** It is small in absolute terms (0.04–0.05 nats), and expected for
+  an eraser that removes a used direction. Stated as descriptive, under the selectivity limit of amendment 3.
+- The plain-only subset gives the same picture (permutation means 0.98–0.99).
