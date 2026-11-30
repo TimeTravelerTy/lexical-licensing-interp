@@ -284,9 +284,12 @@ def run(a):
                 delta = ((sT - sI) * dv).sum(-1)[:, None] * dv
                 zRI = head_of(cI["x"] + delta)
                 d_by = float((reads(zC)["by"] - reads(zRI)["by"]).abs().max())
-                d_x = float(((cC["x"] - cI["x"] - delta).abs().max(-1).values / delta.abs().max(-1).values.clamp_min(1e-12)).max())
+                err = (cC["x"] - cI["x"] - delta).abs().max(-1).values
+                d_x = float((err / cI["x"].abs().max(-1).values.clamp_min(1e-12)).max())
+                d_xd = float((err / delta.abs().max(-1).values.clamp_min(1e-12)).max())
                 checks["clamp_max_abs_by"][fr] = max(checks["clamp_max_abs_by"].get(fr, 0.0), d_by)
                 checks["clamp_x_rel_max"][fr] = max(checks["clamp_x_rel_max"].get(fr, 0.0), d_x)
+                checks.setdefault("clamp_x_rel_delta_max", {})[fr] = max(checks.get("clamp_x_rel_delta_max", {}).get(fr, 0.0), d_xd)
             checks.setdefault("clamp_keys", {})[fr] = {"n": int(len(cix)), "ntok": sorted(K.loc[cix, "ntok"].unique().tolist()),
                                                       "folds": sorted(K.loc[cix, "fold"].unique().tolist())}
     for k, v in cols.items():

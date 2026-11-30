@@ -41,7 +41,7 @@ def main(a):
             bad.append(f"self-patch {f}")
         if not checks["clamp_max_abs_by"].get(f, np.inf) <= 1e-3:
             bad.append(f"real clamp {f} {checks['clamp_max_abs_by'].get(f)}")
-        if not checks.get("clamp_x_rel_max", {}).get(f, np.inf) <= 1e-3:
+        if not checks.get("clamp_x_rel_max", {}).get(f, np.inf) <= 1e-5:  # relative to max |x_II| (amended)
             bad.append(f"real clamp final-norm input {f}")
     if not checks["finite"]:
         bad.append("non-finite")

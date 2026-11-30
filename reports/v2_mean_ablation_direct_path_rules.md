@@ -180,3 +180,9 @@ evidence. Changes:
   - finite stored joins;
   - u_md's sha256 against its stored passive run;
   - the achieved coordinate after ablation, read at the next layer's input: mean bias within 0.05 sd of h·u.
+- **Second smoke (same day, after the amendments above):** the final-norm input check measured against max |δ|
+  failed in Gemma: 1.7e-3, while log P(by) agreed to 5e-6 nats. Gemma's residual stream has very large coordinates,
+  so fp32 rounding is large relative to δ. The check is now max |x_clamp − (x_II + δ)| / max |x_II| ≤ 1e-5. The
+  δ-relative number is still reported, and the log P(by) check stays at 1e-3. Pythia's stored-gap checks missed by
+  ≈ 0.04 nats on 12–24 smoke items. The per-prompt differences are bf16 noise, about 1σ of the smoke mean, and the
+  tolerances are unchanged: the full run decides them.
