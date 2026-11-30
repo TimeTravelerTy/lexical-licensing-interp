@@ -2,8 +2,8 @@
 
 Rules: `reports/umd_v2pool_rules.md` (declared Nov 30, before any fit). Every cell is read under the rule already
 declared for u_md in its source file; no threshold changed. "u_md" below is **u_md^v2** (class means over v2's training
-pool). **u_md^29** is the stored direction (29 pairs), analysed on the same items and draws. Placement of u_md^29 in
-the paper is open: the rules file says appendix, and the user's current view is that it may not appear at all.
+pool). **u_md^29** is the stored direction (29 pairs), analysed on the same items and draws. **u_md^29 is not reported in the paper** (decided Nov 30, after this report; the rules file had said appendix). It
+stays here as the pool-size record.
 
 ## Fit and checks
 
@@ -217,7 +217,7 @@ Reports: `results/pythia/das_v2/umd_v2/reports/{d11_umd_v2_frozen,mediation}.md`
 - **MA:** u_md 0.31 / 0.26 / 0.16.
 - **GC and AM sentences:** unchanged in direction; numbers updated.
 - **Frozen set:** 0.64 / 0.15 / 0.22, all four tests hold.
-- **u_md^29:** not quoted in the main text. Whether it appears in the appendix is open.
+- **u_md^29:** not reported in the paper.
 
 ## Files
 
