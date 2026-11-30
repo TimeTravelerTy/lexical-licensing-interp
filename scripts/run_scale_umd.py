@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scale check: u_md in Pythia-6.9B / 12B (reports/graded_gating_scale_rules.md, SC).
+"""Scale check: v2-recipe DAS, its shuffled-label comparator and u_md in Pythia-6.9B / 12B (reports/graded_gating_scale_rules.md, SC).
 
 Site round(8 L / 24) (Pythia-1.4B's site 8 at the same relative depth). u_md per (split, fold): the class-mean
 difference of the training items' natural site states (v2's training pool, the v2 behavior filter recomputed on this
@@ -17,6 +17,7 @@ import argparse
 import json
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -43,9 +44,9 @@ def run(a):
     site = int(round(8 * NL / 24))
     d = model.config.hidden_size
     checks = {"site": site, "layers": NL}
-    # ---- u_md from v2's training pool
+    # ---- v2-recipe DAS, its shuffled-label comparator and u_md, from v2's training pool
     pairs, items = r2.load_items(a.pairs)
-    m, _, reps = runner.natural(items.prompt.tolist(), batch=a.batch)
+    m, parts, reps = runner.natural(items.prompt.tolist(), batch=a.batch)
     items["M_nat"] = m.cpu().numpy()
     items["correct"] = np.where(items.cls == 1, items.M_nat > 0, items.M_nat < 0)
     vp = items.groupby("verb").correct.sum() >= 4
@@ -53,25 +54,55 @@ def run(a):
     folds = pd.read_csv(a.folds).set_index("pair_id")
     stored = set(folds.index)
     checks.update({"pairs": len(pairs), "kept": len(keep), "stored_kept": len(keep & stored), "stored": len(stored)})
-    X = reps[:, site]  # [N, d] fp32
+    selm = items.pair_id.isin(keep).to_numpy()
+    itemsP = items[selm].reset_index(drop=True)
+    repsP = reps[torch.as_tensor(selm, device=reps.device)]
+    natP = {"M": items.M_nat.to_numpy()[selm], **{k: v.cpu().numpy()[selm] for k, v in parts.items()}}
     del reps
-    sel = items.pair_id.isin(keep).to_numpy()
-    U, R = {}, {j: {} for j in range(3)}
+    fm = json.loads(Path(a.ref_final).read_text())
+    sa = fm["args"]
+    targs = SimpleNamespace(pairs="", model=a.model, device=a.device, dtype=a.dtype, lr=sa["lr"], batch_size=sa["batch_size"],
+                            n_cross=sa["n_cross"], n_same=sa["n_same"], bos=None, fp32_unembed=None)
+    labels = itemsP.cls.to_numpy()
+    X = repsP[:, site]
+    U, DAS, SH, R = {}, {}, {}, {j: {} for j in range(3)}
+    fit = []
     for k in range(3):
-        fo = items.pair_id.map(folds[f"fold_split{k}"])
+        assign = {p: int(f) for p, f in folds[f"fold_split{k}"].items()}
         for f in range(5):
-            tr = sel & (fo != f).to_numpy()  # NaN fold (new pairs) != f: always training
-            cls = items.cls.to_numpy()
-            md = X[torch.as_tensor(tr & (cls == 1), device=dev)].mean(0) - X[torch.as_tensor(tr & (cls == 0), device=dev)].mean(0)
+            if a.max_pairs and (k, f) != (0, 0):  # smoke: one fold, reused
+                U[(k, f)], DAS[(k, f)], SH[(k, f)] = U[(0, 0)], DAS[(0, 0)], SH[(0, 0)]
+                for j in range(3):
+                    R[j][(k, f)] = R[j][(0, 0)]
+                continue
+            tr, te = r2.fold_indices(itemsP, assign, f)
+            cl = labels[tr]
+            md = X[torch.as_tensor(tr[cl == 1], device=dev)].mean(0) - X[torch.as_tensor(tr[cl == 0], device=dev)].mean(0)
             U[(k, f)] = (md / md.norm())[:, None]
+            b, _ = r2.train(runner, itemsP, repsP, tr, labels, site, 1, fm["epochs"], targs, 10000 + 100 * k + f)
+            DAS[(k, f)] = b.float().to(dev)
+            vcls = itemsP.groupby("verb").cls.first()
+            tv = sorted(set(itemsP.verb.values[tr]))
+            shuf = dict(zip(tv, np.random.default_rng(100 * k + f).permutation(vcls[tv].to_numpy())))
+            perm = np.array([shuf.get(v, c) for v, c in zip(itemsP.verb, labels)])
+            sb, _ = r2.train(runner, itemsP, repsP, tr, perm, site, 1, fm["epochs"], targs, 777 + 100 * k + f)
+            SH[(k, f)] = sb.float().to(dev)
             for j in range(3):
                 g = torch.Generator(device="cpu").manual_seed(930001 + 100 * j + 10 * k + f)
                 v = torch.randn(d, generator=g)
                 R[j][(k, f)] = (v / v.norm()).to(dev)[:, None]
-    torch.save({f"r1_s{k}_f{f}": v.cpu() for (k, f), v in U.items()}, out / "bases" / "umd.pt")
-    for j in range(3):
-        torch.save({f"r1_s{k}_f{f}": v.cpu() for (k, f), v in R[j].items()}, out / "bases" / f"random_{j}.pt")
-    inst = {"umd": U, **{f"random_{j}": R[j] for j in range(3)}}
+            row = {"split": k, "fold": f, "n_train": len(tr), "n_test": len(te)}
+            for nm, bb in (("das", DAS[(k, f)]), ("shuffled", SH[(k, f)]), ("umd", U[(k, f)]), ("random_0", R[0][(k, f)])):
+                row[f"iia_cross_{nm}"] = r2.summarize(r2.evaluate(runner, itemsP, repsP, natP, te, site, bb), itemsP)["iia_cross"]
+            row["cos_das_umd"] = float(abs(DAS[(k, f)][:, 0] @ U[(k, f)][:, 0]))
+            row["cos_das_shuf"] = float(abs(DAS[(k, f)][:, 0] @ SH[(k, f)][:, 0]))
+            fit.append(row)
+            log(f"fit s{k} f{f}: " + ", ".join(f"{kk} {vv:.3f}" for kk, vv in row.items() if kk.startswith(("iia", "cos"))))
+    pd.DataFrame(fit).to_csv(out / "fit.csv", index=False)
+    for nm, Bd in (("das", DAS), ("shuffled", SH), ("umd", U), *((f"random_{j}", R[j]) for j in range(3))):
+        torch.save({f"r1_s{k}_f{f}": v.cpu() for (k, f), v in Bd.items()}, out / "bases" / f"{nm}.pt")
+    log(f"site {site}; kept {len(keep)} pairs ({len(keep & stored)} stored)")
+    inst = {"das": DAS, "shuffled": SH, "umd": U, **{f"random_{j}": R[j] for j in range(3)}}
     log(f"site {site}; kept {len(keep)} pairs ({len(keep & stored)} stored)")
     # ---- eval plain items, plan subset, prompts
     it = pd.read_csv(DATA / "items.csv", low_memory=False)
@@ -197,6 +228,8 @@ if __name__ == "__main__":
     ap.add_argument("--pairs", default="data/das_v2/train_pairs_v2.csv")
     ap.add_argument("--folds", default="results/das_round2/final_strict/pairs_folds.csv")
     ap.add_argument("--frozen", default="data/das_v2/expanded_eval_pairs.csv")
+    ap.add_argument("--ref-final", default="results/pythia/das_v2/final_strict_site8/final_meta.json",
+                    help="training settings: Pythia-1.4B site 8's v2 final (epochs, lr, batch, swaps)")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--batch", type=int, default=256)

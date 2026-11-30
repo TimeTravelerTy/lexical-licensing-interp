@@ -1,4 +1,4 @@
-# Graded check, frame gating, and the Pythia scale check (declared Nov 30, before any run)
+# Graded check, readers per construction, and the Pythia scale check (declared Nov 30, before any run; FG and SC revised the same day before any full run)
 
 **Why.**
 - **GC, the graded check** (outline C1, priority 1). It asks what the coordinate reads: object-taking, passivizability,
@@ -65,63 +65,88 @@ Nothing below has been run.
 - PS's within-class association (ρ 0.47) was seen exploratorily on the draft set (stored v, 344 verbs, Pythia 8).
 - GC's verbs, instrument and counts differ, but the hypothesis is not new.
 
-## Part FG. Which components produce the frame difference (Pythia 8, v2)
+## Part FG. The coordinate's readers in each construction (Pythia 8, v2; revised Nov 30 before any full run)
+
+**Revision (user, before any full run).** The first version targeted the *by* contrast between passives and actives.
+That focus is historical: passives were the first transfer test. The other constructions are read on their own
+continuations. So every frame is now read on its own natural readout R_F:
+- passive: log P(" by");
+- active: log P(O), the object set;
+- object relative: L_OR = log P(MAIN) − log P(PREP);
+- tough construction: L_TC = log P(END) − log P(PREP), with the construction test's token sets.
+
+The mechanistic question becomes: which components carry the edit's effect on each construction's own readout? Are
+they the same components across constructions? And do they carry the model's own T − I contrast there? A
+per-construction mean ablation is added so that §4's dependence number is not tied to passives either. Only the
+code-path smoke had run under the first version: 3 pairs, no reading. All four readouts are saved for every row.
 
 **Keys.** The direct-path check's keys, rebuilt by `run_v2_direct_path.build_keys` with the same seed and checked
-equal: bad bases, matched held-out donors across frames.
-- Pairs split by the phase-1 halves (`conjunction_selection.npz`): half A (43) selects, half B (46) evaluates.
+equal. Pairs are split by the phase-1 halves (`conjunction_selection.npz`): half A (43) selects, half B (46) evaluates.
+The natural T − I gap on R_F is positive in every frame.
 
 **Components.** The attention output (`attention.dense`) and the MLP output of layers 8–23 at the anchor: 32
 components.
 
-**Single clamps (half A and half B):**
-- For component c and frame F, m_c(F) = D(F) − D_{−c}(F). D_{−c} is TT with c's anchor output set to II's, minus II:
-  the part of the edit's *by* effect that runs through c.
-- The gating score is γ_c = |m_c(passive) − m_c(active)| on half A. The top k by γ_c form the set S_k; k = 4 is
-  primary and 1, 2, 8 are descriptive.
+**Single clamps:** m_c(F) = D_F − D_F,−c on R_F, where c's anchor output is set to II's.
 
-**FG1** (declared, half B: does S_4 carry the passive–active difference of the edit?):
-- E = D(passive) − D(active), and E_S = D_S(passive) − D_S(active), with S's anchor outputs set to II's.
-- Share σ = 1 − E_S / E.
-- Controls: 50 random 4-sets of the 32 components (seed 31).
-- **Holds if** lo95(σ) > 0.5 and lo95(σ − mean σ_rand) > 0.
-- Wording: "four components carry most of the difference between the edit's passive and active *by* effects". If
-  only the second half holds: "carry σ of it, more than random sets of four".
-- OR and TC with the same S: descriptive.
+**Selection (half A):**
+- S_4(F): the 4 components with the largest m_c(F);
+- S_4(shared): the 4 with the largest mean over frames of m_c(F) / D_F;
+- top 1 / 2 / 8 per frame (descriptive);
+- 50 random 4-sets (seed 31).
 
-**FG2** (declared, half B: does S_4 carry the model's own T − I contrast in both frames?):
-- **Natural pairs:**
-  - passive: the good (T) vs bad (I) prompt of the same item;
-  - active: the pair's T vs I lemma with the same subject.
-  - One row per (pair, context) of the keys.
-- **Swap:** the T prompt gets the I prompt's S outputs at the anchor, giving g_S(F).
-- **Carried share:** c(F) = (g(F) − g_S(F)) / g(F), for passive (g > 0) and active (g < 0).
-- Controls: the same 50 random 4-sets.
-- **Holds if** in both frames lo95(c(F)) > 0 and lo95(c(F) − mean c_rand(F)) > 0.
-- Wording: "the components that make the edit's effect frame-dependent also carry part of the model's own T − I *by*
-  contrast in both frames, with the sign each frame calls for". If it fails, the C4 limit sentence extends to them.
-- The restoring direction (I prompt gets T's S outputs) is descriptive.
+**FG1** (declared, per frame, half B): σ_F = 1 − D_S(F) / D(F), with S = S_4(F) jointly set to II's values.
+- **Beyond random:** lo95(σ_F − mean σ_rand) > 0.
+- **"Most":** lo95(σ_F) > 0.5.
+- Wording per frame: "four components carry σ_F of the edit's effect on the construction's own readout, more than
+  random sets of four"; "most" only on the second rule.
 
-**FG3** (descriptive):
-- Heads of the attention layers in S_4. Per-head clamps at `attention.dense`'s input, ranked on half A and reported
-  on half B.
-- The top heads' attention from the anchor to the auxiliary (*was* / *has* / *is*), the subject, *that* and the
-  pre-verb material, in natural prompts of each frame (eager attention).
+**FG-shared** (declared): S_4(shared) is beyond random in every frame. Holds: "a shared set of readers". Fails: the
+readers are construction-specific; report the overlap of the S_4(F) and the cross-frame σ matrix.
+
+**FG2** (declared, per frame, half B): natural swap, the T prompt with S_4(F)'s anchor outputs set to the I prompt's.
+- c_F = (g_F − g_S) / g_F on R_F.
+- **Holds if** lo95(c_F) > 0 and lo95(c_F − mean c_rand) > 0.
+- Wording: "the components that carry the edit's effect also carry part of the model's own T − I contrast in this
+  construction". Where it fails, the C4 limit sentence applies to them.
+- Descriptive: the restoring direction, S_4(shared), and all 32.
+
+**FG-MA** (declared, per frame, both halves): mean ablation of the v2 coordinate on each frame's natural T and I
+prompts.
+- Basis: the split-0 basis of the key's fold. μ = the mean of h·u over that frame's T and I prompts.
+- Controls: 3 random directions per fold (seed 41).
+- S_F = 1 − g_abl / g on R_F.
+- **Holds if** lo95(g_F) > 0, lo95(S_F) > 0, and lo95(S_F − S_random_j) > 0 for each j.
+- Wording: "setting the coordinate to its mean removes S_F of the model's own T − I contrast in this construction".
+
+**Descriptive:**
+- the direct part (all 32 clamped) on each frame's own readout;
+- singles;
+- heads of the attention layers in the union of the S_4(F) (per-head clamps, keys with slot < 4, ranked on half A,
+  reported on half B);
+- the top heads' attention from the anchor to the auxiliary, *that*, *to* / *easy*, the verb and the rest (eager, half
+  B natural bases).
 
 **Checks** (fail closed):
 - the keys equal DP's;
-- empty-set clamps equal TT;
-- the all-32 joint clamp's D equals DP's residual-only Dr within 1e-3 nats;
-- every key finite;
-- the natural T / I readouts equal DP's within 1e-4.
+- empty-set clamps equal TT (1e-4);
+- the all-32 joint clamp's *by* equals DP's residual-only Dr (1e-3);
+- the natural *by* readouts equal DP's (1e-4);
+- every single finite.
 
 ## Part SC. u_md in Pythia-6.9B and 12B
 
 **Site.** Pythia-1.4B's first rule site at the same relative depth: round(8 · L / 24). That is site 11 for 6.9B
 (L 32) and site 12 for 12B (L 36). No sweep.
 
-**Instrument.** u_md per (split, fold): the class-mean difference of the training items' natural site states,
-normalized.
+**Instruments** (revised Nov 30 before any full run, after the user noted a DAS fit at this scale is cheap: about
+2 minutes per 15 fits at 6.9B, from the round-5 feasibility timing):
+- **v2-recipe DAS:** rank 1, `run_das_round2.train` on the fold's training items. Settings are those of Pythia-1.4B
+  site 8's v2 final: epochs 3, lr 0.01, batch 64, 4 cross and 2 same swaps. Seed 10000 + 100 · split + fold.
+- **The shuffled-label comparator, as in v2:** verb-level permutation rng(100 · split + fold), seed 777 + 100 · split
+  + fold.
+- **u_md:** the class-mean difference of the same training items' natural site states, normalized.
+- Held-out active cross-class IIA of each (the 29 stored pairs' held-out fold) is reported as a fit diagnostic.
 - Items come from v2's training pool (`data/das_v2/train_pairs_v2.csv`, subjects as in DAS training).
 - The 29 stored pairs keep their folds (`results/das_round2/final_strict/pairs_folds.csv`); the 44 new pairs are
   always in training.
@@ -141,10 +166,11 @@ normalized.
 - D and D / G for u_md and random;
 - MA's share removed S, for u_md and random.
 
-**Declared** (per model):
+**Declared** (per model; DAS primary, u_md beside it):
 - **SC0:** lo95(G) > 0, or no decision.
-- **SC1:** lo95(D_umd) > 0, and each random draw's D within ±0.1 G.
-- **SC2:** lo95(S_umd) > 0, and lo95(S_umd − S_random_j) > 0 for each j.
+- **SC1** (das, umd): lo95(D) > 0, and each random draw's D within ±0.1 G.
+- **SC-A1:** lo95(D_das − D_shuffled) > 0, as C1's A1.
+- **SC2** (das, umd): lo95(S) > 0, and lo95(S − S_random_j) > 0 for each j.
 - Wording if SC1 + SC2 hold: "at 6.9B / 12B, a class-mean direction fit without DAS optimization at the same relative
   depth transfers to passive *by* at D / G … and mean-ablating it removes S of the natural gap".
 - The 1.4B comparison (u_md D / G on the same items, from the stored expanded u_md run) is descriptive.

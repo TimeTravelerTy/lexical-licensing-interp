@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scale check, analysis (reports/graded_gating_scale_rules.md, SC).
+"""Scale check (v2-recipe DAS, shuffled comparator, u_md), analysis (reports/graded_gating_scale_rules.md, SC).
 
 Per model run dir (run_scale_umd.py): on one set of joint draws (contexts, pairs within band; seed 17, 2,000 draws, as
 C1), eval plain: G, D and D / G for u_md and the random directions, and MA's share removed S. Declared: SC0 lo95 G > 0;
@@ -21,7 +21,7 @@ from analyze_c1_controls import nat_gap
 from analyze_v2_expanded import d_bad_all, populations
 
 DATA = Path("data/verb_expansion/eval/passive_test")
-INST = ("umd", "random_0", "random_1", "random_2")
+INST = ("das", "shuffled", "umd", "random_0", "random_1", "random_2")
 
 
 def main(a):
@@ -85,15 +85,23 @@ def main(a):
                  **{f"DG_{k}": q for k, q in apt.ci(Dv[n] / G).items()}, **{f"S_{k}": q for k, q in apt.ci(Sv[n]).items()},
                  **{f"pm10_{k}": q for k, q in apt.ci(Dv[n] + 0.1 * G).items()},
                  **{f"mm10_{k}": q for k, q in apt.ci(Dv[n] - 0.1 * G).items()}}
-            if n != "umd":
-                r.update({f"Sdiff_{k}": q for k, q in apt.ci(Sv["umd"] - Sv[n]).items()})
+            if n.startswith("random"):
+                r.update({f"Sdiff_das_{k}": q for k, q in apt.ci(Sv["das"] - Sv[n]).items()})
+                r.update({f"Sdiff_umd_{k}": q for k, q in apt.ci(Sv["umd"] - Sv[n]).items()})
+            if n == "shuffled":
+                r.update({f"Ddiff_{k}": q for k, q in apt.ci(Dv["das"] - Dv[n]).items()})
+                r.update({f"Sdiff_das_{k}": q for k, q in apt.ci(Sv["das"] - Sv[n]).items()})
             rows.append(r)
         t = pd.DataFrame([r for r in rows if r["model"] == name]).set_index("instrument")
         dd = {"checks": ch, "SC0": bool(t.loc["umd", "G_lo95"] > 0)}
         if dd["SC0"]:
-            dd["SC1"] = bool(t.loc["umd", "D_lo95"] > 0 and all(t.loc[f"random_{j}", "pm10_lo95"] > 0 and
-                                                                 t.loc[f"random_{j}", "mm10_hi95"] < 0 for j in range(3)))
-            dd["SC2"] = bool(t.loc["umd", "S_lo95"] > 0 and all(t.loc[f"random_{j}", "Sdiff_lo95"] > 0 for j in range(3)))
+            rnd_ok = all(t.loc[f"random_{j}", "pm10_lo95"] > 0 and t.loc[f"random_{j}", "mm10_hi95"] < 0 for j in range(3))
+            for n in ("das", "umd"):
+                dd[f"SC1_{n}"] = bool(t.loc[n, "D_lo95"] > 0 and rnd_ok)
+                dd[f"SC2_{n}"] = bool(t.loc[n, "S_lo95"] > 0 and all(t.loc[f"random_{j}", f"Sdiff_{n}_lo95"] > 0 for j in range(3)))
+            dd["SC_A1"] = bool(t.loc["shuffled", "Ddiff_lo95"] > 0)
+            if (run / "fit.csv").exists():
+                dd["fit"] = pd.read_csv(run / "fit.csv").mean(numeric_only=True).round(3).drop(["split", "fold"]).to_dict()
         dec[name] = dd
     # 1.4B u_md, same population (descriptive)
     ref = Path(a.ref_umd)
@@ -116,10 +124,11 @@ def main(a):
     L = ["# Scale check: u_md in Pythia-6.9B / 12B", "",
          "Rules: `reports/graded_gating_scale_rules.md` (SC). Eval plain, *by*, joint draws as C1. S = share of the natural "
          "gap removed by mean ablation.", "",
-         "| model | site | instrument | G | D | D / G | S | S(umd) − S(this) |", "|---|---|---|---|---|---|---|---|"]
+         "| model | site | instrument | G | D | D / G | S | D(das) − D(shuffled) | S(das) − S(this) |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         L.append(f"| {r['model']} | {r['site']} | {r['instrument']} | {f(r, 'G')} | {f(r, 'D')} | {f(r, 'DG')} | {f(r, 'S')} | "
-                 f"{f(r, 'Sdiff') if r['instrument'] != 'umd' else ''} |")
+                 f"{f(r, 'Ddiff') if r['instrument'] == 'shuffled' else ''} | "
+                 f"{f(r, 'Sdiff_das') if r['instrument'] in ('shuffled', 'random_0', 'random_1', 'random_2') else ''} |")
     L += ["", f"**Declared:** {json.dumps({k: {kk: vv for kk, vv in v.items() if kk != 'checks'} for k, v in dec.items()})}", ""]
     Path(a.report).parent.mkdir(parents=True, exist_ok=True)
     Path(a.report).write_text("\n".join(L) + "\n", encoding="utf-8")
