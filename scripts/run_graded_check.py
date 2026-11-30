@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from build_das_round2_prompts import SUBJECTS
+from run_das_round2 import TRAIN_SUBJECTS
 from run_passive_test import PassiveRunner
 
 CFG = {
@@ -36,7 +37,8 @@ def eval_verbs(cfg, frozen):
     it = pd.read_csv(Path(cfg["passive"]) / "items.csv", low_memory=False)
     fz = pd.read_csv(frozen)
     ev = set(fz[fz.eval_v2.astype(bool)].pair_id)
-    pr = it[it.pair_id.isin(ev)].drop_duplicates("pair_id")
+    prot = set(fz[fz.eval_v2.astype(bool) & fz.fold_protected.astype(bool)].pair_id)  # in the stored fit inventory
+    pr = it[it.pair_id.isin(ev - prot)].drop_duplicates("pair_id")
     T = pr[["good_part", "good_lemma", "pair_id"]].set_axis(["part", "lemma", "pair_id"], axis=1).assign(cls="T", subtype="T")
     I = pr[pr.bad_class != "contaminated_bad"][["bad_part", "bad_lemma", "pair_id", "bad_class"]] \
         .set_axis(["part", "lemma", "pair_id", "subtype"], axis=1).assign(cls="I")
@@ -90,10 +92,13 @@ def run(a):
             sp, f = int(key.split("_s")[1].split("_")[0]), int(key.split("_f")[1])
             u = b.float().to(dev)[:, 0]
             fo = train[k].pair_id.map(folds[k][f"fold_split{sp}"])
-            tr = (fo != f).to_numpy()  # pairs not in the held-out fold (NaN fold = always training)
+            # stored-reference scale: the stored pairs' training-fold items, fitting subjects (no David)
+            tr = ((fo != f) & train[k].subject.isin(TRAIN_SUBJECTS)).to_numpy()
             pt = (St @ u).cpu().numpy()
             muT, muI = pt[tr & (cls == 1)].mean(), pt[tr & (cls == 0)].mean()
-            meta["scale"][f"{k}_{key}"] = {"muT": float(muT), "muI": float(muI), "n_train": int(tr.sum())}
+            sdp = np.sqrt((pt[tr & (cls == 1)].var() + pt[tr & (cls == 0)].var()) / 2)
+            meta["scale"][f"{k}_{key}"] = {"muT": float(muT), "muI": float(muI), "n_train": int(tr.sum()),
+                                           "separation_sd": float((muT - muI) / sdp)}
             z += ((Sv @ u).cpu().numpy() - muI) / (muT - muI)
             n += 1
         assert n == 15, (k, n)

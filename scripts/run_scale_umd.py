@@ -58,7 +58,7 @@ def run(a):
     itemsP = items[selm].reset_index(drop=True)
     repsP = reps[torch.as_tensor(selm, device=reps.device)]
     natP = {"M": items.M_nat.to_numpy()[selm], **{k: v.cpu().numpy()[selm] for k, v in parts.items()}}
-    del reps
+    natA = {"M": items.M_nat.to_numpy(), **{k: v.cpu().numpy() for k, v in parts.items()}}  # IIA: all 29 stored pairs
     fm = json.loads(Path(a.ref_final).read_text())
     sa = fm["args"]
     targs = SimpleNamespace(pairs="", model=a.model, device=a.device, dtype=a.dtype, lr=sa["lr"], batch_size=sa["batch_size"],
@@ -75,7 +75,8 @@ def run(a):
                 for j in range(3):
                     R[j][(k, f)] = R[j][(0, 0)]
                 continue
-            tr, te = r2.fold_indices(itemsP, assign, f)
+            tr, _ = r2.fold_indices(itemsP, assign, f)
+            _, te = r2.fold_indices(items, assign, f)  # held-out stored pairs on the original folds, unfiltered
             cl = labels[tr]
             md = X[torch.as_tensor(tr[cl == 1], device=dev)].mean(0) - X[torch.as_tensor(tr[cl == 0], device=dev)].mean(0)
             U[(k, f)] = (md / md.norm())[:, None]
@@ -93,12 +94,13 @@ def run(a):
                 R[j][(k, f)] = (v / v.norm()).to(dev)[:, None]
             row = {"split": k, "fold": f, "n_train": len(tr), "n_test": len(te)}
             for nm, bb in (("das", DAS[(k, f)]), ("shuffled", SH[(k, f)]), ("umd", U[(k, f)]), ("random_0", R[0][(k, f)])):
-                row[f"iia_cross_{nm}"] = r2.summarize(r2.evaluate(runner, itemsP, repsP, natP, te, site, bb), itemsP)["iia_cross"]
+                row[f"iia_cross_{nm}"] = r2.summarize(r2.evaluate(runner, items, reps, natA, te, site, bb), items)["iia_cross"]
             row["cos_das_umd"] = float(abs(DAS[(k, f)][:, 0] @ U[(k, f)][:, 0]))
             row["cos_das_shuf"] = float(abs(DAS[(k, f)][:, 0] @ SH[(k, f)][:, 0]))
             fit.append(row)
             log(f"fit s{k} f{f}: " + ", ".join(f"{kk} {vv:.3f}" for kk, vv in row.items() if kk.startswith(("iia", "cos"))))
     pd.DataFrame(fit).to_csv(out / "fit.csv", index=False)
+    del reps
     for nm, Bd in (("das", DAS), ("shuffled", SH), ("umd", U), *((f"random_{j}", R[j]) for j in range(3))):
         torch.save({f"r1_s{k}_f{f}": v.cpu() for (k, f), v in Bd.items()}, out / "bases" / f"{nm}.pt")
     log(f"site {site}; kept {len(keep)} pairs ({len(keep & stored)} stored)")

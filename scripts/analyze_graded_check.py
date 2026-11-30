@@ -60,14 +60,27 @@ def boot(df, y, x, cov, B, seed):
 def main(a):
     C = counts()
     rows, dec = [], {}
+    Q = pd.read_csv("data/graded_check/counts/queries.csv")
+    got = set(zip(*[pd.read_csv(f, usecols=["verb", "slot"]).pipe(lambda d: (d.verb, d.slot)) for f in COUNTS[2:3]][0])) \
+        if Path(COUNTS[2]).exists() else set()
+    missing = [k for k in zip(Q.verb, Q.slot) if k not in got]
+    if missing:
+        raise SystemExit(f"INVALID: {len(missing)} graded-check count queries not fetched")
     for spec in a.runs.split(","):
         m, d = spec.split("=")
+        mt = json.loads((Path(d) / "meta.json").read_text())
+        if mt["args"].get("max_verbs"):
+            raise SystemExit(f"INVALID: {m} run is a smoke run")
+        bad_sep = {k: v["separation_sd"] for k, v in mt["scale"].items() if not v["separation_sd"] >= 0.5}
+        if bad_sep:
+            raise SystemExit(f"INVALID: {m} bases with class separation < 0.5 sd: {bad_sep}")
         V = pd.read_csv(Path(d) / "verbs.csv").join(C, on="part")
         V["prep"] = (V.subtype == "prep_object").astype(float)
         dec[m] = {}
         for inst in ("v2", "umd"):
-            for cls in ("T", "I"):
-                g = V[(V.cls == cls)].dropna(subset=["OB", "PS", "F", f"z_{inst}"])
+            for cls in ("T", "I", "I plain", "I prep"):
+                sub = {"T": V.cls == "T", "I": V.cls == "I", "I plain": V.subtype == "plain", "I prep": V.subtype == "prep_object"}[cls]
+                g = V[sub].dropna(subset=["OB", "PS", "F", f"z_{inst}"])
                 extra = ["prep"] if cls == "I" else []
                 r = {"model": m, "instrument": inst, "class": cls, "n": len(g),
                      "n_excluded": int((V.cls == cls).sum() - len(g))}
@@ -91,9 +104,11 @@ def main(a):
             rd = "unresolved"
         else:
             rd = "class-specific: " + ", ".join(f"{c} {'OB' if ob[c] else ''}{'+' if ob[c] and ps[c] else ''}{'PS' if ps[c] else ''}" for c in ("T", "I"))
-        dec[m] = {"GC_OB": ob, "GC_PS": ps, "reading": rd}
-    readings = [v["reading"] for v in dec.values()]
-    dec["paper_reading"] = next((r for r in set(readings) if readings.count(r) >= 2 and r != "unresolved"), "none in >= 2 models")
+        dec[m] = {"GC_OB": ob, "GC_PS": ps, "reading": rd,
+                  "excluded_by_subtype": V[V[["OB", "PS", "F"]].isna().any(axis=1)].subtype.value_counts().to_dict()}
+    ms = [k for k in dec]
+    dec["paper"] = {x: {"models_both_classes": [k for k in ms if all(dec[k][f"GC_{x}"].values())],
+                        "stated": sum(all(dec[k][f"GC_{x}"].values()) for k in ms) >= 2} for x in ("OB", "PS")}
     T = pd.DataFrame(rows)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)

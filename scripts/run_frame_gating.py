@@ -244,8 +244,9 @@ def run(a):
                 for p_, v in zip(pp[i:i + a.batch], cap["s"]):
                     sstate[(fr, p_)] = v
     mu = {}
-    for fr in FRAMES:
-        X = torch.stack([v for (f_, _), v in sstate.items() if f_ == fr])
+    for fr in FRAMES:  # occurrence-weighted: each natural row's T and I prompt once
+        g = NP[NP.frame == fr]
+        X = torch.stack([sstate[(fr, p_)] for p_ in list(g.good) + list(g.base)])
         for f in range(5):
             mu[(fr, "v2", f)] = float((X @ bases[f]).mean())
             for j in range(3):

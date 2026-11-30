@@ -47,12 +47,26 @@ def main(a):
             bad.append("achieved mu")
         if not ch["finite"] or ch["stored_kept"] < 20:
             bad.append("finite / stored pairs kept")
+        if meta["args"].get("max_pairs"):
+            bad.append("smoke run: no decision")
+        import torch
+        for n in INST:
+            B = torch.load(run / "bases" / f"{n}.pt")
+            if len(B) != 15 or max(abs(float(v[:, 0].norm()) - 1) for v in B.values()) > 1e-4:
+                bad.append(f"bases {n}: keys / unit norm")
         tp = pd.read_parquet(run / "plan_rows.parquet")
         nat = pd.read_parquet(run / "natural.parquet")
         for n in INST:
             pt = pd.read_parquet(run / n / f"patches_site{site}.parquet", columns=["row", "by", "O"])
-            if len(pt) != len(tp) or not np.isfinite(pt[["by", "O"]].to_numpy(float)).all():
+            if len(pt) != len(tp) or not (pt.row.to_numpy() == tp.row.to_numpy()).all() or \
+                    not np.isfinite(pt[["by", "O"]].to_numpy(float)).all():
                 bad.append(f"patches {n}")
+        Ab = pd.read_parquet(run / "ablation.parquet")
+        MRc = pd.read_parquet(run / "ma_rows.parquet")
+        for n in ("none",) + INST:
+            sub = Ab[Ab.instrument == n]
+            if len(sub) != len(MRc) or not np.isfinite(sub[["by"]].to_numpy(float)).all():
+                bad.append(f"ablation rows {n}")
         if bad:
             dec[name] = {"INVALID": bad, "checks": ch}
             continue
@@ -79,6 +93,12 @@ def main(a):
             v, m = apt.cells(df, pair_ix, ctx_ix, {0: 0}, 1, ["Gn", "Ga"])
             T = apt.summarize(apt.pair_values(v, m, bt.wc, np.ones((bt.B + 1, 1), np.float32)), wp, pix)
             Sv[n] = 1 - T[:, 1] / T[:, 0]
+            gnone = T[0, 0]
+        dd_check = abs(float(gnone) - float(G[0]))
+        if dd_check > 0.01:
+            dec[name] = {"INVALID": [f"zero-basis MA gap vs natural G differ by {dd_check:.4f}"], "checks": ch}
+            rows = [r for r in rows if r["model"] != name]
+            continue
         for n in INST:
             r = {"model": name, "site": site, "instrument": n, "n_pairs": len(pix),
                  **{f"G_{k}": q for k, q in apt.ci(G).items()}, **{f"D_{k}": q for k, q in apt.ci(Dv[n]).items()},

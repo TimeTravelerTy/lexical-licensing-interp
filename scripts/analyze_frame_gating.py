@@ -55,6 +55,13 @@ def main(a):
         bad.append("natural readouts != DP's")
     if not checks.get("finite_singles"):
         bad.append("non-finite singles")
+    if meta["args"].get("max_pairs"):
+        bad.append("smoke run: no decision")
+    for nm_, df in (("joint", J), ("natural", N)):
+        cols = [c for c in df.columns if "|" in c]
+        sub = df[df.half == 1][cols] if nm_ == "natural" else df[cols]
+        if not np.isfinite(sub.to_numpy(float)).all():
+            bad.append(f"non-finite {nm_} rows")
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     if bad:
@@ -102,10 +109,19 @@ def main(a):
               for inst in ["v2"] + [f"random_{j}" for j in range(3)]}
         res["FGMA"][f] = {"g": ci(gA), "S_v2": ci(Sm["v2"]), **{f"S_random_{j}": ci(Sm[f"random_{j}"]) for j in range(3)},
                           **{f"v2_minus_random_{j}": ci(Sm["v2"] - Sm[f"random_{j}"]) for j in range(3)}}
-    dec["FG1_beyond_random"] = {f: bool(res["FG1"][f]["own_minus_rand"]["lo95"] > 0) for f in FRAMES}
-    dec["FG1_most"] = {f: bool(res["FG1"][f]["sigma_own"]["lo95"] > 0.5) for f in FRAMES}
-    dec["FG_shared_reader"] = bool(all(res["FG1"][f]["shared_minus_rand"]["lo95"] > 0 for f in FRAMES))
-    dec["FG2"] = {f: bool(res["FG2"][f]["c_own"]["lo95"] > 0 and res["FG2"][f]["own_minus_rand"]["lo95"] > 0) for f in FRAMES}
+    dec["gate_selection_D_halfA_positive"] = {f: bool(sel["D_halfA"][f] > 0) for f in FRAMES}
+    dec["gate_D_halfB"] = {f: bool(res["FG1"][f]["D"]["lo95"] > 0) for f in FRAMES}
+    dec["gate_g_halfB"] = {f: bool(res["FG2"][f]["g"]["lo95"] > 0) for f in FRAMES}
+    gA = all(dec["gate_selection_D_halfA_positive"].values())
+    dec["FG1_carries_beyond_random"] = {f: bool(gA and dec["gate_D_halfB"][f] and res["FG1"][f]["sigma_own"]["lo95"] > 0
+                                                and res["FG1"][f]["own_minus_rand"]["lo95"] > 0) for f in FRAMES}
+    dec["FG1_most"] = {f: bool(dec["FG1_carries_beyond_random"][f] and res["FG1"][f]["sigma_own"]["lo95"] > 0.5) for f in FRAMES}
+    dec["FG_shared_reader"] = ("shared set of readers" if gA and all(dec["gate_D_halfB"][f] and res["FG1"][f]["sigma_shared"]["lo95"] > 0
+                                                                     and res["FG1"][f]["shared_minus_rand"]["lo95"] > 0 for f in FRAMES)
+                               else "sharing unresolved")
+    dec["FG2"] = {f: bool(dec["gate_g_halfB"][f] and res["FG2"][f]["c_own"]["lo95"] > 0 and res["FG2"][f]["own_minus_rand"]["lo95"] > 0)
+                  for f in FRAMES}
+    dec["FG2_edit_reader"] = {f: bool(dec["FG2"][f] and dec["FG1_carries_beyond_random"][f]) for f in FRAMES}
     dec["FGMA"] = {f: bool(res["FGMA"][f]["g"]["lo95"] > 0 and res["FGMA"][f]["S_v2"]["lo95"] > 0 and
                            all(res["FGMA"][f][f"v2_minus_random_{j}"]["lo95"] > 0 for j in range(3))) for f in FRAMES}
     (out / "frame_gating_decisions.json").write_text(json.dumps({**dec, "results": res}, indent=1) + "\n")
@@ -143,7 +159,7 @@ def main(a):
     tops = set()
     for f in FRAMES:
         if len(HT):
-            tops |= set(HT.sort_values(f"{f}_A", ascending=False).head(3).head.tolist())
+            tops |= set(HT.sort_values(f"{f}_A", ascending=False).head(3)["head"].tolist())
     for r in AT.itertuples():
         nm_ = f"attn{r.layer}.h{r.head}"
         if nm_ not in tops:

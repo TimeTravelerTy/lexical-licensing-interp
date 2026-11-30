@@ -185,7 +185,46 @@ prompts.
 
 ## Forking paths
 - GC's hypotheses come from the exploratory draft (disclosed above). The count thresholds (10, 100) are set here.
-- FG's selection on half A / evaluation on half B follows phase 1. k = 4 and the 0.5 threshold are set here. The
-  passive–active contrast is primary because it is the largest frame difference and has natural T − I gaps of
-  opposite sign.
+- FG's selection on half A / evaluation on half B follows phase 1. k = 4 and the 0.5 threshold are set here.
 - SC's site comes from the relative-depth rule above. No other site is examined before the decision.
+
+## Amendments (Nov 30, after Codex's pre-run review; before any full run)
+Only smoke runs had run (3 pairs or 20 verbs; nothing read as evidence). Changes:
+
+**GC**
+- **Excluded pairs.** The 8 fold-protected eval pairs are in the stored fit inventory: 12 of the 15 bases have seen
+  those 16 verbs. They are excluded, leaving 425 verbs (448 − 16 − 7 contaminated I verbs).
+- **Scale.** The scale is declared as a stored-reference scale: the 29 stored pairs' training-fold items, fitting
+  subjects only (no David). It is not each basis's exact fitting rows (v2's 44 new pairs are not in `items.csv`).
+  Positions enter only as within-class ranks.
+- **Fail-closed checks:**
+  - every basis's class separation (μ_T − μ_I) / pooled sd ≥ 0.5;
+  - all graded-check count queries fetched;
+  - smoke runs rejected.
+- **Readings.** Positive results are phrased as associations with the corpus proxies. OB conditions on two
+  continuations ("the" vs "."). PS includes adjectival and other non-passive uses (round-5 count audit).
+- **Exclusions** are reported by subtype. I-plain-only and I-prep-only are descriptive sensitivities.
+- **Agreement across models is counted per predictor:** the paper states OB (or PS) if it holds in both classes in at
+  least 2 of the 3 models.
+
+**FG**
+- **Gates:**
+  - the half-A D_F used for selection is positive in every frame;
+  - FG1 requires lo95(D_F) > 0 on half B, and "carries" requires lo95(σ_F) > 0 as well as beyond random;
+  - FG2 requires lo95(g_F) > 0 on half B.
+- **Wording.** A shared-set failure means "sharing unresolved", not "construction-specific"; specificity is not
+  claimed. FG2 makes no class-specific claim: the swap also moves lexical and positional information. A set is called
+  an edit reader in a frame only where FG1 holds there too.
+- **μ for the per-construction mean ablation** is occurrence-weighted (each natural row's T and I prompt once), as MA.
+- **Fail-closed checks:** non-finite joint or natural rows; smoke runs. Fixed a report bug (head ranking).
+
+**SC**
+- **IIA population.** Held-out IIA is evaluated on all 29 stored pairs on the original folds (unfiltered), so the
+  population does not depend on each model's filter.
+- **Fail-closed checks:**
+  - bases have 15 keys and unit norms;
+  - every planned transfer and ablation row is present (row order checked) and finite;
+  - the zero-basis MA gap and the natural G agree within 0.01 nats;
+  - smoke runs rejected.
+- **Run list:** v2-recipe DAS and the shuffled comparator, u_md, and 3 random directions. The 1.4B u_md comparison
+  stays descriptive: scale and fit inventory both differ.
