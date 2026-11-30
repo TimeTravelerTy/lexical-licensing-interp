@@ -106,7 +106,7 @@ Side splits: committed in `pythia/split_edit.md` §D (Settled 8).
 
 From here the claims, numbers and wording live in `docs/paper_outline.md`; each item below points to its rules and readings.
 
-21. **v2 is the paper's instrument (Nov 25–26; `reports/v2_expanded_readings.md`).** A DAS direction cross-fitted from a 73-pair pool, evaluated on 224 held-out pairs (89 plain primary). Passive *by* D / G at the first rule site: Pythia 1.05, Gemma 1.27, OLMo 0.89.
+21. **v2 is the paper's instrument (Nov 25–26; `reports/v2_expanded_readings.md`).** A DAS direction cross-fitted from a 73-pair file (after each model's behavior filter: Pythia 72, Gemma 68, OLMo 71), evaluated on 224 held-out pairs (89 plain primary). Passive *by* D / G at the first rule site: Pythia 1.05, Gemma 1.27, OLMo 0.89.
 22. **C1 controls and C4 phase 1b (Nov 27; `reports/v2_controls_mech_b_readings.md`).**
     - A shuffled-label DAS comparator transfers too (0.71 / 0.80 / 0.66), with |cos| 0.70–0.76 to v2. It is not a null. v2 exceeds it by +0.26 / +0.18 / +0.12 nats.
     - Pythia readers: 0.58 of the edit reaches the output directly. The neuron set P mediates 0.19.
