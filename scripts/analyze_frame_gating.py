@@ -40,7 +40,7 @@ def main(a):
         bad.append("keys differ from DP's")
     em = max(float(np.nanmax(np.abs(J[f"empty|{r}"] - J[f"TT|{r}"]))) for r in OWN.values())
     checks["empty_vs_TT_max"] = em
-    if not em <= 1e-4:
+    if not em <= 1e-3:  # amended from 1e-4 (fp32 batch composition; see the rules' amendments)
         bad.append("empty set != TT")
     key = ["frame", "pair_id", "slot", "context_id", "donor_pair"]
     m = J.merge(dp[key + ["RI_by", "II_by"]], on=key)

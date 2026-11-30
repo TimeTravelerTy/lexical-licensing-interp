@@ -228,3 +228,14 @@ Only smoke runs had run (3 pairs or 20 verbs; nothing read as evidence). Changes
   - smoke runs rejected.
 - **Run list:** v2-recipe DAS and the shuffled comparator, u_md, and 3 random directions. The 1.4B u_md comparison
   stays descriptive: scale and fit inventory both differ.
+
+**FG, after the full run's checks (before any FG number was produced).** The empty-set check failed closed: max
+|empty − TT| = 1.08e-4 nats against a 1e-4 tolerance. The median and the 99th percentile were exactly 0. The joint
+clamps run in half-B-only batches, so a few keys differ from the singles' TT in fp32 batch composition. The other
+checks passed (all-32 clamp vs DP residual-only 5e-5; natural readouts vs DP 2e-6). The tolerance is now 1e-3, as
+for the DP clamp check. The analysis had written INVALID and no decision, so no FG number was seen.
+
+**GC, at the first analysis (before any GC number was produced).** The separation check was written signed. It failed
+closed for OLMo, whose v2 bases point the other way: (μ_T − μ_I) / sd ≈ −8 to −11. The basis sign is arbitrary (DP
+found OLMo's Δc negative), and z = (h·u − μ_I) / (μ_T − μ_I) absorbs it. The check guards against tiny separations,
+so it is now |(μ_T − μ_I) / sd| ≥ 0.5.

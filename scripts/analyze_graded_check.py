@@ -16,7 +16,10 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import rankdata
+
+def rankdata(v):
+    return pd.Series(v).rank(method="average").to_numpy()
+
 
 PRON = ("he", "she", "they", "He", "She", "They")
 COUNTS = ("data/round6/counts/pile_counts.csv", "data/verb_positions/counts/pile_counts.csv",
@@ -71,7 +74,7 @@ def main(a):
         mt = json.loads((Path(d) / "meta.json").read_text())
         if mt["args"].get("max_verbs"):
             raise SystemExit(f"INVALID: {m} run is a smoke run")
-        bad_sep = {k: v["separation_sd"] for k, v in mt["scale"].items() if not v["separation_sd"] >= 0.5}
+        bad_sep = {k: v["separation_sd"] for k, v in mt["scale"].items() if not abs(v["separation_sd"]) >= 0.5}  # magnitude (basis sign is arbitrary; z absorbs it)
         if bad_sep:
             raise SystemExit(f"INVALID: {m} bases with class separation < 0.5 sd: {bad_sep}")
         V = pd.read_csv(Path(d) / "verbs.csv").join(C, on="part")
@@ -83,13 +86,13 @@ def main(a):
                 g = V[sub].dropna(subset=["OB", "PS", "F", f"z_{inst}"])
                 extra = ["prep"] if cls == "I" else []
                 r = {"model": m, "instrument": inst, "class": cls, "n": len(g),
-                     "n_excluded": int((V.cls == cls).sum() - len(g))}
+                     "n_excluded": int(sub.sum() - len(g))}
                 for x, cov in (("OB", ["PS", "F"] + extra), ("PS", ["OB", "F"] + extra)):
                     q = boot(g, f"z_{inst}", x, cov, a.n_boot, a.seed)
                     r.update({f"{x}_{k}": v for k, v in q.items()})
-                    r[f"{x}_raw"] = float(pd.Series(g[f"z_{inst}"]).corr(g[x], method="spearman"))
-                r["F_raw"] = float(pd.Series(g[f"z_{inst}"]).corr(g.F, method="spearman"))
-                r["M_raw"] = float(pd.Series(g[f"z_{inst}"]).corr(g.M, method="spearman"))
+                    r[f"{x}_raw"] = float(g[f"z_{inst}"].rank().corr(g[x].rank()))
+                r["F_raw"] = float(g[f"z_{inst}"].rank().corr(g.F.rank()))
+                r["M_raw"] = float(g[f"z_{inst}"].rank().corr(g.M.rank()))
                 rows.append(r)
         t = pd.DataFrame([r for r in rows if r["model"] == m and r["instrument"] == "v2"]).set_index("class")
         ob = {c: bool(t.loc[c, "OB_lo95"] > 0) for c in ("T", "I")}
