@@ -1,0 +1,1637 @@
+verb,slot,kind,query,query_ids,index,count,approx,token_ids,tokens,source
+abhorred,overall,string,abhorred,,v4_piletrain_llama,47957,False,633 2015 1127,▁ab|hor|red,round6
+abhorred,be_was,string,was abhorred,,v4_piletrain_llama,681,False,471 633 2015 1127,▁was|▁ab|hor|red,round6
+abhorred,be_were,string,were abhorred,,v4_piletrain_llama,334,False,892 633 2015 1127,▁were|▁ab|hor|red,round6
+abhorred,be_been,string,been abhorred,,v4_piletrain_llama,135,False,1063 633 2015 1127,▁been|▁ab|hor|red,round6
+abhorred,obj_he,string,he abhorred the,,v4_piletrain_llama,783,False,540 633 2015 1127 278,▁he|▁ab|hor|red|▁the,round6
+abhorred,end_he,string,he abhorred.,,v4_piletrain_llama,606,False,540 633 2015 1127 29889,▁he|▁ab|hor|red|.,round6
+abhorred,obj_she,string,she abhorred the,,v4_piletrain_llama,262,False,1183 633 2015 1127 278,▁she|▁ab|hor|red|▁the,round6
+abhorred,end_she,string,she abhorred.,,v4_piletrain_llama,277,False,1183 633 2015 1127 29889,▁she|▁ab|hor|red|.,round6
+abhorred,obj_they,string,they abhorred the,,v4_piletrain_llama,216,False,896 633 2015 1127 278,▁they|▁ab|hor|red|▁the,round6
+abhorred,end_they,string,they abhorred.,,v4_piletrain_llama,177,False,896 633 2015 1127 29889,▁they|▁ab|hor|red|.,round6
+abhorred,obj_He,string,He abhorred the,,v4_piletrain_llama,429,False,940 633 2015 1127 278,▁He|▁ab|hor|red|▁the,round6
+abhorred,end_He,string,He abhorred.,,v4_piletrain_llama,1,False,940 633 2015 1127 29889,▁He|▁ab|hor|red|.,round6
+abhorred,obj_She,string,She abhorred the,,v4_piletrain_llama,120,False,2296 633 2015 1127 278,▁She|▁ab|hor|red|▁the,round6
+abhorred,end_She,string,She abhorred.,,v4_piletrain_llama,0,False,2296 633 2015 1127 29889,▁She|▁ab|hor|red|.,round6
+abhorred,obj_They,string,They abhorred the,,v4_piletrain_llama,84,False,2688 633 2015 1127 278,▁They|▁ab|hor|red|▁the,round6
+abhorred,end_They,string,They abhorred.,,v4_piletrain_llama,3,False,2688 633 2015 1127 29889,▁They|▁ab|hor|red|.,round6
+acknowledged,overall,string,acknowledged,,v4_piletrain_llama,2975980,False,24084 3192,▁acknowled|ged,round6
+acknowledged,be_was,string,was acknowledged,,v4_piletrain_llama,50300,False,471 24084 3192,▁was|▁acknowled|ged,round6
+acknowledged,be_were,string,were acknowledged,,v4_piletrain_llama,13242,False,892 24084 3192,▁were|▁acknowled|ged,round6
+acknowledged,be_been,string,been acknowledged,,v4_piletrain_llama,52229,False,1063 24084 3192,▁been|▁acknowled|ged,round6
+acknowledged,obj_he,string,he acknowledged the,,v4_piletrain_llama,11456,False,540 24084 3192 278,▁he|▁acknowled|ged|▁the,round6
+acknowledged,end_he,string,he acknowledged.,,v4_piletrain_llama,7177,False,540 24084 3192 29889,▁he|▁acknowled|ged|.,round6
+acknowledged,obj_she,string,she acknowledged the,,v4_piletrain_llama,2955,False,1183 24084 3192 278,▁she|▁acknowled|ged|▁the,round6
+acknowledged,end_she,string,she acknowledged.,,v4_piletrain_llama,3033,False,1183 24084 3192 29889,▁she|▁acknowled|ged|.,round6
+acknowledged,obj_they,string,they acknowledged the,,v4_piletrain_llama,3049,False,896 24084 3192 278,▁they|▁acknowled|ged|▁the,round6
+acknowledged,end_they,string,they acknowledged.,,v4_piletrain_llama,215,False,896 24084 3192 29889,▁they|▁acknowled|ged|.,round6
+acknowledged,obj_He,string,He acknowledged the,,v4_piletrain_llama,5068,False,940 24084 3192 278,▁He|▁acknowled|ged|▁the,round6
+acknowledged,end_He,string,He acknowledged.,,v4_piletrain_llama,37,False,940 24084 3192 29889,▁He|▁acknowled|ged|.,round6
+acknowledged,obj_She,string,She acknowledged the,,v4_piletrain_llama,1430,False,2296 24084 3192 278,▁She|▁acknowled|ged|▁the,round6
+acknowledged,end_She,string,She acknowledged.,,v4_piletrain_llama,15,False,2296 24084 3192 29889,▁She|▁acknowled|ged|.,round6
+acknowledged,obj_They,string,They acknowledged the,,v4_piletrain_llama,1030,False,2688 24084 3192 278,▁They|▁acknowled|ged|▁the,round6
+acknowledged,end_They,string,They acknowledged.,,v4_piletrain_llama,4,False,2688 24084 3192 29889,▁They|▁acknowled|ged|.,round6
+adorned,overall,string,adorned,,v4_piletrain_llama,380396,False,594 1398 287,▁ad|orn|ed,round6
+adorned,be_was,string,was adorned,,v4_piletrain_llama,20031,False,471 594 1398 287,▁was|▁ad|orn|ed,round6
+adorned,be_were,string,were adorned,,v4_piletrain_llama,12168,False,892 594 1398 287,▁were|▁ad|orn|ed,round6
+adorned,be_been,string,been adorned,,v4_piletrain_llama,3034,False,1063 594 1398 287,▁been|▁ad|orn|ed,round6
+adorned,obj_he,string,he adorned the,,v4_piletrain_llama,411,False,540 594 1398 287 278,▁he|▁ad|orn|ed|▁the,round6
+adorned,end_he,string,he adorned.,,v4_piletrain_llama,70,False,540 594 1398 287 29889,▁he|▁ad|orn|ed|.,round6
+adorned,obj_she,string,she adorned the,,v4_piletrain_llama,104,False,1183 594 1398 287 278,▁she|▁ad|orn|ed|▁the,round6
+adorned,end_she,string,she adorned.,,v4_piletrain_llama,22,False,1183 594 1398 287 29889,▁she|▁ad|orn|ed|.,round6
+adorned,obj_they,string,they adorned the,,v4_piletrain_llama,252,False,896 594 1398 287 278,▁they|▁ad|orn|ed|▁the,round6
+adorned,end_they,string,they adorned.,,v4_piletrain_llama,155,False,896 594 1398 287 29889,▁they|▁ad|orn|ed|.,round6
+adorned,obj_He,string,He adorned the,,v4_piletrain_llama,188,False,940 594 1398 287 278,▁He|▁ad|orn|ed|▁the,round6
+adorned,end_He,string,He adorned.,,v4_piletrain_llama,2,False,940 594 1398 287 29889,▁He|▁ad|orn|ed|.,round6
+adorned,obj_She,string,She adorned the,,v4_piletrain_llama,29,False,2296 594 1398 287 278,▁She|▁ad|orn|ed|▁the,round6
+adorned,end_She,string,She adorned.,,v4_piletrain_llama,0,False,2296 594 1398 287 29889,▁She|▁ad|orn|ed|.,round6
+adorned,obj_They,string,They adorned the,,v4_piletrain_llama,84,False,2688 594 1398 287 278,▁They|▁ad|orn|ed|▁the,round6
+adorned,end_They,string,They adorned.,,v4_piletrain_llama,0,False,2688 594 1398 287 29889,▁They|▁ad|orn|ed|.,round6
+alienated,overall,string,alienated,,v4_piletrain_llama,259871,False,394 819 630,▁al|ien|ated,round6
+alienated,be_was,string,was alienated,,v4_piletrain_llama,2876,False,471 394 819 630,▁was|▁al|ien|ated,round6
+alienated,be_were,string,were alienated,,v4_piletrain_llama,3771,False,892 394 819 630,▁were|▁al|ien|ated,round6
+alienated,be_been,string,been alienated,,v4_piletrain_llama,4852,False,1063 394 819 630,▁been|▁al|ien|ated,round6
+alienated,obj_he,string,he alienated the,,v4_piletrain_llama,436,False,540 394 819 630 278,▁he|▁al|ien|ated|▁the,round6
+alienated,end_he,string,he alienated.,,v4_piletrain_llama,9,False,540 394 819 630 29889,▁he|▁al|ien|ated|.,round6
+alienated,obj_she,string,she alienated the,,v4_piletrain_llama,92,False,1183 394 819 630 278,▁she|▁al|ien|ated|▁the,round6
+alienated,end_she,string,she alienated.,,v4_piletrain_llama,1,False,1183 394 819 630 29889,▁she|▁al|ien|ated|.,round6
+alienated,obj_they,string,they alienated the,,v4_piletrain_llama,186,False,896 394 819 630 278,▁they|▁al|ien|ated|▁the,round6
+alienated,end_they,string,they alienated.,,v4_piletrain_llama,6,False,896 394 819 630 29889,▁they|▁al|ien|ated|.,round6
+alienated,obj_He,string,He alienated the,,v4_piletrain_llama,139,False,940 394 819 630 278,▁He|▁al|ien|ated|▁the,round6
+alienated,end_He,string,He alienated.,,v4_piletrain_llama,0,False,940 394 819 630 29889,▁He|▁al|ien|ated|.,round6
+alienated,obj_She,string,She alienated the,,v4_piletrain_llama,19,False,2296 394 819 630 278,▁She|▁al|ien|ated|▁the,round6
+alienated,end_She,string,She alienated.,,v4_piletrain_llama,0,False,2296 394 819 630 29889,▁She|▁al|ien|ated|.,round6
+alienated,obj_They,string,They alienated the,,v4_piletrain_llama,32,False,2688 394 819 630 278,▁They|▁al|ien|ated|▁the,round6
+alienated,end_They,string,They alienated.,,v4_piletrain_llama,0,False,2688 394 819 630 29889,▁They|▁al|ien|ated|.,round6
+analyzed,obj_he,string,he analyzed the,,v4_piletrain_llama,3549,False,540 29537 287 278,▁he|▁analyz|ed|▁the,round6
+analyzed,end_he,string,he analyzed.,,v4_piletrain_llama,248,False,540 29537 287 29889,▁he|▁analyz|ed|.,round6
+analyzed,obj_she,string,she analyzed the,,v4_piletrain_llama,1052,False,1183 29537 287 278,▁she|▁analyz|ed|▁the,round6
+analyzed,end_she,string,she analyzed.,,v4_piletrain_llama,83,False,1183 29537 287 29889,▁she|▁analyz|ed|.,round6
+analyzed,obj_they,string,they analyzed the,,v4_piletrain_llama,4513,False,896 29537 287 278,▁they|▁analyz|ed|▁the,round6
+analyzed,end_they,string,they analyzed.,,v4_piletrain_llama,548,False,896 29537 287 29889,▁they|▁analyz|ed|.,round6
+analyzed,obj_He,string,He analyzed the,,v4_piletrain_llama,1672,False,940 29537 287 278,▁He|▁analyz|ed|▁the,round6
+analyzed,end_He,string,He analyzed.,,v4_piletrain_llama,15,False,940 29537 287 29889,▁He|▁analyz|ed|.,round6
+analyzed,obj_She,string,She analyzed the,,v4_piletrain_llama,401,False,2296 29537 287 278,▁She|▁analyz|ed|▁the,round6
+analyzed,end_She,string,She analyzed.,,v4_piletrain_llama,8,False,2296 29537 287 29889,▁She|▁analyz|ed|.,round6
+analyzed,obj_They,string,They analyzed the,,v4_piletrain_llama,3753,False,2688 29537 287 278,▁They|▁analyz|ed|▁the,round6
+analyzed,end_They,string,They analyzed.,,v4_piletrain_llama,0,False,2688 29537 287 29889,▁They|▁analyz|ed|.,round6
+archived,overall,string,archived,,v4_piletrain_llama,433075,False,3190 2347,▁arch|ived,round6
+archived,be_was,string,was archived,,v4_piletrain_llama,4909,False,471 3190 2347,▁was|▁arch|ived,round6
+archived,be_were,string,were archived,,v4_piletrain_llama,5819,False,892 3190 2347,▁were|▁arch|ived,round6
+archived,be_been,string,been archived,,v4_piletrain_llama,15609,False,1063 3190 2347,▁been|▁arch|ived,round6
+archived,obj_he,string,he archived the,,v4_piletrain_llama,30,False,540 3190 2347 278,▁he|▁arch|ived|▁the,round6
+archived,end_he,string,he archived.,,v4_piletrain_llama,2,False,540 3190 2347 29889,▁he|▁arch|ived|.,round6
+archived,obj_she,string,she archived the,,v4_piletrain_llama,5,False,1183 3190 2347 278,▁she|▁arch|ived|▁the,round6
+archived,end_she,string,she archived.,,v4_piletrain_llama,0,False,1183 3190 2347 29889,▁she|▁arch|ived|.,round6
+archived,obj_they,string,they archived the,,v4_piletrain_llama,26,False,896 3190 2347 278,▁they|▁arch|ived|▁the,round6
+archived,end_they,string,they archived.,,v4_piletrain_llama,3,False,896 3190 2347 29889,▁they|▁arch|ived|.,round6
+archived,obj_He,string,He archived the,,v4_piletrain_llama,12,False,940 3190 2347 278,▁He|▁arch|ived|▁the,round6
+archived,end_He,string,He archived.,,v4_piletrain_llama,0,False,940 3190 2347 29889,▁He|▁arch|ived|.,round6
+archived,obj_She,string,She archived the,,v4_piletrain_llama,6,False,2296 3190 2347 278,▁She|▁arch|ived|▁the,round6
+archived,end_She,string,She archived.,,v4_piletrain_llama,2,False,2296 3190 2347 29889,▁She|▁arch|ived|.,round6
+archived,obj_They,string,They archived the,,v4_piletrain_llama,5,False,2688 3190 2347 278,▁They|▁arch|ived|▁the,round6
+archived,end_They,string,They archived.,,v4_piletrain_llama,0,False,2688 3190 2347 29889,▁They|▁arch|ived|.,round6
+arraigned,overall,string,arraigned,,v4_piletrain_llama,125386,False,564 336 12961,▁ar|ra|igned,round6
+arraigned,be_was,string,was arraigned,,v4_piletrain_llama,48650,False,471 564 336 12961,▁was|▁ar|ra|igned,round6
+arraigned,be_were,string,were arraigned,,v4_piletrain_llama,8436,False,892 564 336 12961,▁were|▁ar|ra|igned,round6
+arraigned,be_been,string,been arraigned,,v4_piletrain_llama,6574,False,1063 564 336 12961,▁been|▁ar|ra|igned,round6
+arraigned,obj_he,string,he arraigned the,,v4_piletrain_llama,57,False,540 564 336 12961 278,▁he|▁ar|ra|igned|▁the,round6
+arraigned,end_he,string,he arraigned.,,v4_piletrain_llama,5,False,540 564 336 12961 29889,▁he|▁ar|ra|igned|.,round6
+arraigned,obj_she,string,she arraigned the,,v4_piletrain_llama,2,False,1183 564 336 12961 278,▁she|▁ar|ra|igned|▁the,round6
+arraigned,end_she,string,she arraigned.,,v4_piletrain_llama,0,False,1183 564 336 12961 29889,▁she|▁ar|ra|igned|.,round6
+arraigned,obj_they,string,they arraigned the,,v4_piletrain_llama,23,False,896 564 336 12961 278,▁they|▁ar|ra|igned|▁the,round6
+arraigned,end_they,string,they arraigned.,,v4_piletrain_llama,0,False,896 564 336 12961 29889,▁they|▁ar|ra|igned|.,round6
+arraigned,obj_He,string,He arraigned the,,v4_piletrain_llama,22,False,940 564 336 12961 278,▁He|▁ar|ra|igned|▁the,round6
+arraigned,end_He,string,He arraigned.,,v4_piletrain_llama,0,False,940 564 336 12961 29889,▁He|▁ar|ra|igned|.,round6
+arraigned,obj_She,string,She arraigned the,,v4_piletrain_llama,0,False,2296 564 336 12961 278,▁She|▁ar|ra|igned|▁the,round6
+arraigned,end_She,string,She arraigned.,,v4_piletrain_llama,0,False,2296 564 336 12961 29889,▁She|▁ar|ra|igned|.,round6
+arraigned,obj_They,string,They arraigned the,,v4_piletrain_llama,3,False,2688 564 336 12961 278,▁They|▁ar|ra|igned|▁the,round6
+arraigned,end_They,string,They arraigned.,,v4_piletrain_llama,0,False,2688 564 336 12961 29889,▁They|▁ar|ra|igned|.,round6
+attacked,overall,string,attacked,,v4_piletrain_llama,3286327,False,22630,▁attacked,round6
+attacked,be_was,string,was attacked,,v4_piletrain_llama,312196,False,471 22630,▁was|▁attacked,round6
+attacked,be_were,string,were attacked,,v4_piletrain_llama,140570,False,892 22630,▁were|▁attacked,round6
+attacked,be_been,string,been attacked,,v4_piletrain_llama,132812,False,1063 22630,▁been|▁attacked,round6
+attacked,obj_he,string,he attacked the,,v4_piletrain_llama,16227,False,540 22630 278,▁he|▁attacked|▁the,round6
+attacked,end_he,string,he attacked.,,v4_piletrain_llama,2174,False,540 22630 29889,▁he|▁attacked|.,round6
+attacked,obj_she,string,she attacked the,,v4_piletrain_llama,2681,False,1183 22630 278,▁she|▁attacked|▁the,round6
+attacked,end_she,string,she attacked.,,v4_piletrain_llama,622,False,1183 22630 29889,▁she|▁attacked|.,round6
+attacked,obj_they,string,they attacked the,,v4_piletrain_llama,10941,False,896 22630 278,▁they|▁attacked|▁the,round6
+attacked,end_they,string,they attacked.,,v4_piletrain_llama,3019,False,896 22630 29889,▁they|▁attacked|.,round6
+attacked,obj_He,string,He attacked the,,v4_piletrain_llama,4900,False,940 22630 278,▁He|▁attacked|▁the,round6
+attacked,end_He,string,He attacked.,,v4_piletrain_llama,118,False,940 22630 29889,▁He|▁attacked|.,round6
+attacked,obj_She,string,She attacked the,,v4_piletrain_llama,786,False,2296 22630 278,▁She|▁attacked|▁the,round6
+attacked,end_She,string,She attacked.,,v4_piletrain_llama,37,False,2296 22630 29889,▁She|▁attacked|.,round6
+attacked,obj_They,string,They attacked the,,v4_piletrain_llama,3166,False,2688 22630 278,▁They|▁attacked|▁the,round6
+attacked,end_They,string,They attacked.,,v4_piletrain_llama,104,False,2688 22630 29889,▁They|▁attacked|.,round6
+authored,overall,string,authored,,v4_piletrain_llama,496728,False,4148 287,▁author|ed,round6
+authored,be_was,string,was authored,,v4_piletrain_llama,20766,False,471 4148 287,▁was|▁author|ed,round6
+authored,be_were,string,were authored,,v4_piletrain_llama,4912,False,892 4148 287,▁were|▁author|ed,round6
+authored,be_been,string,been authored,,v4_piletrain_llama,5669,False,1063 4148 287,▁been|▁author|ed,round6
+authored,obj_he,string,he authored the,,v4_piletrain_llama,2804,False,540 4148 287 278,▁he|▁author|ed|▁the,round6
+authored,end_he,string,he authored.,,v4_piletrain_llama,608,False,540 4148 287 29889,▁he|▁author|ed|.,round6
+authored,obj_she,string,she authored the,,v4_piletrain_llama,713,False,1183 4148 287 278,▁she|▁author|ed|▁the,round6
+authored,end_she,string,she authored.,,v4_piletrain_llama,139,False,1183 4148 287 29889,▁she|▁author|ed|.,round6
+authored,obj_they,string,they authored the,,v4_piletrain_llama,149,False,896 4148 287 278,▁they|▁author|ed|▁the,round6
+authored,end_they,string,they authored.,,v4_piletrain_llama,125,False,896 4148 287 29889,▁they|▁author|ed|.,round6
+authored,obj_He,string,He authored the,,v4_piletrain_llama,1908,False,940 4148 287 278,▁He|▁author|ed|▁the,round6
+authored,end_He,string,He authored.,,v4_piletrain_llama,1,False,940 4148 287 29889,▁He|▁author|ed|.,round6
+authored,obj_She,string,She authored the,,v4_piletrain_llama,463,False,2296 4148 287 278,▁She|▁author|ed|▁the,round6
+authored,end_She,string,She authored.,,v4_piletrain_llama,0,False,2296 4148 287 29889,▁She|▁author|ed|.,round6
+authored,obj_They,string,They authored the,,v4_piletrain_llama,51,False,2688 4148 287 278,▁They|▁author|ed|▁the,round6
+authored,end_They,string,They authored.,,v4_piletrain_llama,0,False,2688 4148 287 29889,▁They|▁author|ed|.,round6
+authorized,obj_he,string,he authorized the,,v4_piletrain_llama,3787,False,540 4148 1891 278,▁he|▁author|ized|▁the,round6
+authorized,end_he,string,he authorized.,,v4_piletrain_llama,127,False,540 4148 1891 29889,▁he|▁author|ized|.,round6
+authorized,obj_she,string,she authorized the,,v4_piletrain_llama,537,False,1183 4148 1891 278,▁she|▁author|ized|▁the,round6
+authorized,end_she,string,she authorized.,,v4_piletrain_llama,29,False,1183 4148 1891 29889,▁she|▁author|ized|.,round6
+authorized,obj_they,string,they authorized the,,v4_piletrain_llama,851,False,896 4148 1891 278,▁they|▁author|ized|▁the,round6
+authorized,end_they,string,they authorized.,,v4_piletrain_llama,58,False,896 4148 1891 29889,▁they|▁author|ized|.,round6
+authorized,obj_He,string,He authorized the,,v4_piletrain_llama,597,False,940 4148 1891 278,▁He|▁author|ized|▁the,round6
+authorized,end_He,string,He authorized.,,v4_piletrain_llama,0,False,940 4148 1891 29889,▁He|▁author|ized|.,round6
+authorized,obj_She,string,She authorized the,,v4_piletrain_llama,63,False,2296 4148 1891 278,▁She|▁author|ized|▁the,round6
+authorized,end_She,string,She authorized.,,v4_piletrain_llama,0,False,2296 4148 1891 29889,▁She|▁author|ized|.,round6
+authorized,obj_They,string,They authorized the,,v4_piletrain_llama,181,False,2688 4148 1891 278,▁They|▁author|ized|▁the,round6
+authorized,end_They,string,They authorized.,,v4_piletrain_llama,0,False,2688 4148 1891 29889,▁They|▁author|ized|.,round6
+badmouthed,overall,string,badmouthed,,v4_piletrain_llama,2714,False,4319 21026 287,▁bad|mouth|ed,round6
+badmouthed,be_was,string,was badmouthed,,v4_piletrain_llama,27,False,471 4319 21026 287,▁was|▁bad|mouth|ed,round6
+badmouthed,be_were,string,were badmouthed,,v4_piletrain_llama,8,False,892 4319 21026 287,▁were|▁bad|mouth|ed,round6
+badmouthed,be_been,string,been badmouthed,,v4_piletrain_llama,38,False,1063 4319 21026 287,▁been|▁bad|mouth|ed,round6
+badmouthed,obj_he,string,he badmouthed the,,v4_piletrain_llama,40,False,540 4319 21026 287 278,▁he|▁bad|mouth|ed|▁the,round6
+badmouthed,end_he,string,he badmouthed.,,v4_piletrain_llama,1,False,540 4319 21026 287 29889,▁he|▁bad|mouth|ed|.,round6
+badmouthed,obj_she,string,she badmouthed the,,v4_piletrain_llama,9,False,1183 4319 21026 287 278,▁she|▁bad|mouth|ed|▁the,round6
+badmouthed,end_she,string,she badmouthed.,,v4_piletrain_llama,0,False,1183 4319 21026 287 29889,▁she|▁bad|mouth|ed|.,round6
+badmouthed,obj_they,string,they badmouthed the,,v4_piletrain_llama,6,False,896 4319 21026 287 278,▁they|▁bad|mouth|ed|▁the,round6
+badmouthed,end_they,string,they badmouthed.,,v4_piletrain_llama,0,False,896 4319 21026 287 29889,▁they|▁bad|mouth|ed|.,round6
+badmouthed,obj_He,string,He badmouthed the,,v4_piletrain_llama,3,False,940 4319 21026 287 278,▁He|▁bad|mouth|ed|▁the,round6
+badmouthed,end_He,string,He badmouthed.,,v4_piletrain_llama,0,False,940 4319 21026 287 29889,▁He|▁bad|mouth|ed|.,round6
+badmouthed,obj_She,string,She badmouthed the,,v4_piletrain_llama,1,False,2296 4319 21026 287 278,▁She|▁bad|mouth|ed|▁the,round6
+badmouthed,end_She,string,She badmouthed.,,v4_piletrain_llama,0,False,2296 4319 21026 287 29889,▁She|▁bad|mouth|ed|.,round6
+badmouthed,obj_They,string,They badmouthed the,,v4_piletrain_llama,5,False,2688 4319 21026 287 278,▁They|▁bad|mouth|ed|▁the,round6
+badmouthed,end_They,string,They badmouthed.,,v4_piletrain_llama,0,False,2688 4319 21026 287 29889,▁They|▁bad|mouth|ed|.,round6
+bamboozled,overall,string,bamboozled,,v4_piletrain_llama,18820,False,289 314 833 2112 839,▁b|am|bo|oz|led,round6
+bamboozled,be_was,string,was bamboozled,,v4_piletrain_llama,653,False,471 289 314 833 2112 839,▁was|▁b|am|bo|oz|led,round6
+bamboozled,be_were,string,were bamboozled,,v4_piletrain_llama,497,False,892 289 314 833 2112 839,▁were|▁b|am|bo|oz|led,round6
+bamboozled,be_been,string,been bamboozled,,v4_piletrain_llama,2515,False,1063 289 314 833 2112 839,▁been|▁b|am|bo|oz|led,round6
+bamboozled,obj_he,string,he bamboozled the,,v4_piletrain_llama,55,False,540 289 314 833 2112 839 278,▁he|▁b|am|bo|oz|led|▁the,round6
+bamboozled,end_he,string,he bamboozled.,,v4_piletrain_llama,6,False,540 289 314 833 2112 839 29889,▁he|▁b|am|bo|oz|led|.,round6
+bamboozled,obj_she,string,she bamboozled the,,v4_piletrain_llama,13,False,1183 289 314 833 2112 839 278,▁she|▁b|am|bo|oz|led|▁the,round6
+bamboozled,end_she,string,she bamboozled.,,v4_piletrain_llama,0,False,1183 289 314 833 2112 839 29889,▁she|▁b|am|bo|oz|led|.,round6
+bamboozled,obj_they,string,they bamboozled the,,v4_piletrain_llama,24,False,896 289 314 833 2112 839 278,▁they|▁b|am|bo|oz|led|▁the,round6
+bamboozled,end_they,string,they bamboozled.,,v4_piletrain_llama,0,False,896 289 314 833 2112 839 29889,▁they|▁b|am|bo|oz|led|.,round6
+bamboozled,obj_He,string,He bamboozled the,,v4_piletrain_llama,11,False,940 289 314 833 2112 839 278,▁He|▁b|am|bo|oz|led|▁the,round6
+bamboozled,end_He,string,He bamboozled.,,v4_piletrain_llama,2,False,940 289 314 833 2112 839 29889,▁He|▁b|am|bo|oz|led|.,round6
+bamboozled,obj_She,string,She bamboozled the,,v4_piletrain_llama,2,False,2296 289 314 833 2112 839 278,▁She|▁b|am|bo|oz|led|▁the,round6
+bamboozled,end_She,string,She bamboozled.,,v4_piletrain_llama,0,False,2296 289 314 833 2112 839 29889,▁She|▁b|am|bo|oz|led|.,round6
+bamboozled,obj_They,string,They bamboozled the,,v4_piletrain_llama,3,False,2688 289 314 833 2112 839 278,▁They|▁b|am|bo|oz|led|▁the,round6
+bamboozled,end_They,string,They bamboozled.,,v4_piletrain_llama,0,False,2688 289 314 833 2112 839 29889,▁They|▁b|am|bo|oz|led|.,round6
+befriended,overall,string,befriended,,v4_piletrain_llama,139888,False,367 7932 2760,▁be|fri|ended,round6
+befriended,be_was,string,was befriended,,v4_piletrain_llama,4294,False,471 367 7932 2760,▁was|▁be|fri|ended,round6
+befriended,be_were,string,were befriended,,v4_piletrain_llama,738,False,892 367 7932 2760,▁were|▁be|fri|ended,round6
+befriended,be_been,string,been befriended,,v4_piletrain_llama,1122,False,1063 367 7932 2760,▁been|▁be|fri|ended,round6
+befriended,obj_he,string,he befriended the,,v4_piletrain_llama,1555,False,540 367 7932 2760 278,▁he|▁be|fri|ended|▁the,round6
+befriended,end_he,string,he befriended.,,v4_piletrain_llama,330,False,540 367 7932 2760 29889,▁he|▁be|fri|ended|.,round6
+befriended,obj_she,string,she befriended the,,v4_piletrain_llama,375,False,1183 367 7932 2760 278,▁she|▁be|fri|ended|▁the,round6
+befriended,end_she,string,she befriended.,,v4_piletrain_llama,148,False,1183 367 7932 2760 29889,▁she|▁be|fri|ended|.,round6
+befriended,obj_they,string,they befriended the,,v4_piletrain_llama,143,False,896 367 7932 2760 278,▁they|▁be|fri|ended|▁the,round6
+befriended,end_they,string,they befriended.,,v4_piletrain_llama,81,False,896 367 7932 2760 29889,▁they|▁be|fri|ended|.,round6
+befriended,obj_He,string,He befriended the,,v4_piletrain_llama,582,False,940 367 7932 2760 278,▁He|▁be|fri|ended|▁the,round6
+befriended,end_He,string,He befriended.,,v4_piletrain_llama,0,False,940 367 7932 2760 29889,▁He|▁be|fri|ended|.,round6
+befriended,obj_She,string,She befriended the,,v4_piletrain_llama,161,False,2296 367 7932 2760 278,▁She|▁be|fri|ended|▁the,round6
+befriended,end_She,string,She befriended.,,v4_piletrain_llama,0,False,2296 367 7932 2760 29889,▁She|▁be|fri|ended|.,round6
+befriended,obj_They,string,They befriended the,,v4_piletrain_llama,51,False,2688 367 7932 2760 278,▁They|▁be|fri|ended|▁the,round6
+befriended,end_They,string,They befriended.,,v4_piletrain_llama,0,False,2688 367 7932 2760 29889,▁They|▁be|fri|ended|.,round6
+bickered,overall,string,bickered,,v4_piletrain_llama,13478,False,289 6541 287,▁b|icker|ed,round6
+bickered,be_was,string,was bickered,,v4_piletrain_llama,7,False,471 289 6541 287,▁was|▁b|icker|ed,round6
+bickered,be_were,string,were bickered,,v4_piletrain_llama,2,False,892 289 6541 287,▁were|▁b|icker|ed,round6
+bickered,be_been,string,been bickered,,v4_piletrain_llama,7,False,1063 289 6541 287,▁been|▁b|icker|ed,round6
+bickered,obj_he,string,he bickered the,,v4_piletrain_llama,2,False,540 289 6541 287 278,▁he|▁b|icker|ed|▁the,round6
+bickered,end_he,string,he bickered.,,v4_piletrain_llama,6,False,540 289 6541 287 29889,▁he|▁b|icker|ed|.,round6
+bickered,obj_she,string,she bickered the,,v4_piletrain_llama,2,False,1183 289 6541 287 278,▁she|▁b|icker|ed|▁the,round6
+bickered,end_she,string,she bickered.,,v4_piletrain_llama,3,False,1183 289 6541 287 29889,▁she|▁b|icker|ed|.,round6
+bickered,obj_they,string,they bickered the,,v4_piletrain_llama,5,False,896 289 6541 287 278,▁they|▁b|icker|ed|▁the,round6
+bickered,end_they,string,they bickered.,,v4_piletrain_llama,117,False,896 289 6541 287 29889,▁they|▁b|icker|ed|.,round6
+bickered,obj_He,string,He bickered the,,v4_piletrain_llama,3,False,940 289 6541 287 278,▁He|▁b|icker|ed|▁the,round6
+bickered,end_He,string,He bickered.,,v4_piletrain_llama,2,False,940 289 6541 287 29889,▁He|▁b|icker|ed|.,round6
+bickered,obj_She,string,She bickered the,,v4_piletrain_llama,1,False,2296 289 6541 287 278,▁She|▁b|icker|ed|▁the,round6
+bickered,end_She,string,She bickered.,,v4_piletrain_llama,2,False,2296 289 6541 287 29889,▁She|▁b|icker|ed|.,round6
+bickered,obj_They,string,They bickered the,,v4_piletrain_llama,0,False,2688 289 6541 287 278,▁They|▁b|icker|ed|▁the,round6
+bickered,end_They,string,They bickered.,,v4_piletrain_llama,20,False,2688 289 6541 287 29889,▁They|▁b|icker|ed|.,round6
+billed,obj_he,string,he billed the,,v4_piletrain_llama,440,False,540 13181 839 278,▁he|▁bil|led|▁the,round6
+billed,end_he,string,he billed.,,v4_piletrain_llama,122,False,540 13181 839 29889,▁he|▁bil|led|.,round6
+billed,obj_she,string,she billed the,,v4_piletrain_llama,124,False,1183 13181 839 278,▁she|▁bil|led|▁the,round6
+billed,end_she,string,she billed.,,v4_piletrain_llama,22,False,1183 13181 839 29889,▁she|▁bil|led|.,round6
+billed,obj_they,string,they billed the,,v4_piletrain_llama,189,False,896 13181 839 278,▁they|▁bil|led|▁the,round6
+billed,end_they,string,they billed.,,v4_piletrain_llama,59,False,896 13181 839 29889,▁they|▁bil|led|.,round6
+billed,obj_He,string,He billed the,,v4_piletrain_llama,145,False,940 13181 839 278,▁He|▁bil|led|▁the,round6
+billed,end_He,string,He billed.,,v4_piletrain_llama,0,False,940 13181 839 29889,▁He|▁bil|led|.,round6
+billed,obj_She,string,She billed the,,v4_piletrain_llama,33,False,2296 13181 839 278,▁She|▁bil|led|▁the,round6
+billed,end_She,string,She billed.,,v4_piletrain_llama,0,False,2296 13181 839 29889,▁She|▁bil|led|.,round6
+billed,obj_They,string,They billed the,,v4_piletrain_llama,58,False,2688 13181 839 278,▁They|▁bil|led|▁the,round6
+billed,end_They,string,They billed.,,v4_piletrain_llama,0,False,2688 13181 839 29889,▁They|▁bil|led|.,round6
+bludgeoned,overall,string,bludgeoned,,v4_piletrain_llama,33764,False,1999 566 479 22367,▁bl|ud|ge|oned,round6
+bludgeoned,be_was,string,was bludgeoned,,v4_piletrain_llama,3745,False,471 1999 566 479 22367,▁was|▁bl|ud|ge|oned,round6
+bludgeoned,be_were,string,were bludgeoned,,v4_piletrain_llama,1171,False,892 1999 566 479 22367,▁were|▁bl|ud|ge|oned,round6
+bludgeoned,be_been,string,been bludgeoned,,v4_piletrain_llama,2350,False,1063 1999 566 479 22367,▁been|▁bl|ud|ge|oned,round6
+bludgeoned,obj_he,string,he bludgeoned the,,v4_piletrain_llama,104,False,540 1999 566 479 22367 278,▁he|▁bl|ud|ge|oned|▁the,round6
+bludgeoned,end_he,string,he bludgeoned.,,v4_piletrain_llama,6,False,540 1999 566 479 22367 29889,▁he|▁bl|ud|ge|oned|.,round6
+bludgeoned,obj_she,string,she bludgeoned the,,v4_piletrain_llama,13,False,1183 1999 566 479 22367 278,▁she|▁bl|ud|ge|oned|▁the,round6
+bludgeoned,end_she,string,she bludgeoned.,,v4_piletrain_llama,0,False,1183 1999 566 479 22367 29889,▁she|▁bl|ud|ge|oned|.,round6
+bludgeoned,obj_they,string,they bludgeoned the,,v4_piletrain_llama,36,False,896 1999 566 479 22367 278,▁they|▁bl|ud|ge|oned|▁the,round6
+bludgeoned,end_they,string,they bludgeoned.,,v4_piletrain_llama,2,False,896 1999 566 479 22367 29889,▁they|▁bl|ud|ge|oned|.,round6
+bludgeoned,obj_He,string,He bludgeoned the,,v4_piletrain_llama,28,False,940 1999 566 479 22367 278,▁He|▁bl|ud|ge|oned|▁the,round6
+bludgeoned,end_He,string,He bludgeoned.,,v4_piletrain_llama,2,False,940 1999 566 479 22367 29889,▁He|▁bl|ud|ge|oned|.,round6
+bludgeoned,obj_She,string,She bludgeoned the,,v4_piletrain_llama,13,False,2296 1999 566 479 22367 278,▁She|▁bl|ud|ge|oned|▁the,round6
+bludgeoned,end_She,string,She bludgeoned.,,v4_piletrain_llama,0,False,2296 1999 566 479 22367 29889,▁She|▁bl|ud|ge|oned|.,round6
+bludgeoned,obj_They,string,They bludgeoned the,,v4_piletrain_llama,6,False,2688 1999 566 479 22367 278,▁They|▁bl|ud|ge|oned|▁the,round6
+bludgeoned,end_They,string,They bludgeoned.,,v4_piletrain_llama,0,False,2688 1999 566 479 22367 29889,▁They|▁bl|ud|ge|oned|.,round6
+bunted,overall,string,bunted,,v4_piletrain_llama,5426,False,289 28000,▁b|unted,round6
+bunted,be_was,string,was bunted,,v4_piletrain_llama,251,False,471 289 28000,▁was|▁b|unted,round6
+bunted,be_were,string,were bunted,,v4_piletrain_llama,30,False,892 289 28000,▁were|▁b|unted,round6
+bunted,be_been,string,been bunted,,v4_piletrain_llama,11,False,1063 289 28000,▁been|▁b|unted,round6
+bunted,obj_he,string,he bunted the,,v4_piletrain_llama,32,False,540 289 28000 278,▁he|▁b|unted|▁the,round6
+bunted,end_he,string,he bunted.,,v4_piletrain_llama,23,False,540 289 28000 29889,▁he|▁b|unted|.,round6
+bunted,obj_she,string,she bunted the,,v4_piletrain_llama,0,False,1183 289 28000 278,▁she|▁b|unted|▁the,round6
+bunted,end_she,string,she bunted.,,v4_piletrain_llama,2,False,1183 289 28000 29889,▁she|▁b|unted|.,round6
+bunted,obj_they,string,they bunted the,,v4_piletrain_llama,3,False,896 289 28000 278,▁they|▁b|unted|▁the,round6
+bunted,end_they,string,they bunted.,,v4_piletrain_llama,0,False,896 289 28000 29889,▁they|▁b|unted|.,round6
+bunted,obj_He,string,He bunted the,,v4_piletrain_llama,11,False,940 289 28000 278,▁He|▁b|unted|▁the,round6
+bunted,end_He,string,He bunted.,,v4_piletrain_llama,7,False,940 289 28000 29889,▁He|▁b|unted|.,round6
+bunted,obj_She,string,She bunted the,,v4_piletrain_llama,0,False,2296 289 28000 278,▁She|▁b|unted|▁the,round6
+bunted,end_She,string,She bunted.,,v4_piletrain_llama,0,False,2296 289 28000 29889,▁She|▁b|unted|.,round6
+bunted,obj_They,string,They bunted the,,v4_piletrain_llama,0,False,2688 289 28000 278,▁They|▁b|unted|▁the,round6
+bunted,end_They,string,They bunted.,,v4_piletrain_llama,3,False,2688 289 28000 29889,▁They|▁b|unted|.,round6
+buttered,overall,string,buttered,,v4_piletrain_llama,114534,False,541 25396,▁but|tered,round6
+buttered,be_was,string,was buttered,,v4_piletrain_llama,1848,False,471 541 25396,▁was|▁but|tered,round6
+buttered,be_were,string,were buttered,,v4_piletrain_llama,153,False,892 541 25396,▁were|▁but|tered,round6
+buttered,be_been,string,been buttered,,v4_piletrain_llama,471,False,1063 541 25396,▁been|▁but|tered,round6
+buttered,obj_he,string,he buttered the,,v4_piletrain_llama,64,False,540 541 25396 278,▁he|▁but|tered|▁the,round6
+buttered,end_he,string,he buttered.,,v4_piletrain_llama,1,False,540 541 25396 29889,▁he|▁but|tered|.,round6
+buttered,obj_she,string,she buttered the,,v4_piletrain_llama,85,False,1183 541 25396 278,▁she|▁but|tered|▁the,round6
+buttered,end_she,string,she buttered.,,v4_piletrain_llama,6,False,1183 541 25396 29889,▁she|▁but|tered|.,round6
+buttered,obj_they,string,they buttered the,,v4_piletrain_llama,3,False,896 541 25396 278,▁they|▁but|tered|▁the,round6
+buttered,end_they,string,they buttered.,,v4_piletrain_llama,0,False,896 541 25396 29889,▁they|▁but|tered|.,round6
+buttered,obj_He,string,He buttered the,,v4_piletrain_llama,38,False,940 541 25396 278,▁He|▁but|tered|▁the,round6
+buttered,end_He,string,He buttered.,,v4_piletrain_llama,0,False,940 541 25396 29889,▁He|▁but|tered|.,round6
+buttered,obj_She,string,She buttered the,,v4_piletrain_llama,40,False,2296 541 25396 278,▁She|▁but|tered|▁the,round6
+buttered,end_She,string,She buttered.,,v4_piletrain_llama,0,False,2296 541 25396 29889,▁She|▁but|tered|.,round6
+buttered,obj_They,string,They buttered the,,v4_piletrain_llama,2,False,2688 541 25396 278,▁They|▁but|tered|▁the,round6
+buttered,end_They,string,They buttered.,,v4_piletrain_llama,0,False,2688 541 25396 29889,▁They|▁but|tered|.,round6
+camouflaged,overall,string,camouflaged,,v4_piletrain_llama,87002,False,3949 283 1579 4063,▁cam|ou|fl|aged,round6
+camouflaged,be_was,string,was camouflaged,,v4_piletrain_llama,2141,False,471 3949 283 1579 4063,▁was|▁cam|ou|fl|aged,round6
+camouflaged,be_were,string,were camouflaged,,v4_piletrain_llama,1628,False,892 3949 283 1579 4063,▁were|▁cam|ou|fl|aged,round6
+camouflaged,be_been,string,been camouflaged,,v4_piletrain_llama,1037,False,1063 3949 283 1579 4063,▁been|▁cam|ou|fl|aged,round6
+camouflaged,obj_he,string,he camouflaged the,,v4_piletrain_llama,22,False,540 3949 283 1579 4063 278,▁he|▁cam|ou|fl|aged|▁the,round6
+camouflaged,end_he,string,he camouflaged.,,v4_piletrain_llama,0,False,540 3949 283 1579 4063 29889,▁he|▁cam|ou|fl|aged|.,round6
+camouflaged,obj_she,string,she camouflaged the,,v4_piletrain_llama,8,False,1183 3949 283 1579 4063 278,▁she|▁cam|ou|fl|aged|▁the,round6
+camouflaged,end_she,string,she camouflaged.,,v4_piletrain_llama,2,False,1183 3949 283 1579 4063 29889,▁she|▁cam|ou|fl|aged|.,round6
+camouflaged,obj_they,string,they camouflaged the,,v4_piletrain_llama,37,False,896 3949 283 1579 4063 278,▁they|▁cam|ou|fl|aged|▁the,round6
+camouflaged,end_they,string,they camouflaged.,,v4_piletrain_llama,4,False,896 3949 283 1579 4063 29889,▁they|▁cam|ou|fl|aged|.,round6
+camouflaged,obj_He,string,He camouflaged the,,v4_piletrain_llama,18,False,940 3949 283 1579 4063 278,▁He|▁cam|ou|fl|aged|▁the,round6
+camouflaged,end_He,string,He camouflaged.,,v4_piletrain_llama,0,False,940 3949 283 1579 4063 29889,▁He|▁cam|ou|fl|aged|.,round6
+camouflaged,obj_She,string,She camouflaged the,,v4_piletrain_llama,7,False,2296 3949 283 1579 4063 278,▁She|▁cam|ou|fl|aged|▁the,round6
+camouflaged,end_She,string,She camouflaged.,,v4_piletrain_llama,2,False,2296 3949 283 1579 4063 29889,▁She|▁cam|ou|fl|aged|.,round6
+camouflaged,obj_They,string,They camouflaged the,,v4_piletrain_llama,17,False,2688 3949 283 1579 4063 278,▁They|▁cam|ou|fl|aged|▁the,round6
+camouflaged,end_They,string,They camouflaged.,,v4_piletrain_llama,2,False,2688 3949 283 1579 4063 29889,▁They|▁cam|ou|fl|aged|.,round6
+captivated,overall,string,captivated,,v4_piletrain_llama,170295,False,4332 440 630,▁capt|iv|ated,round6
+captivated,be_was,string,was captivated,,v4_piletrain_llama,19575,False,471 4332 440 630,▁was|▁capt|iv|ated,round6
+captivated,be_were,string,were captivated,,v4_piletrain_llama,5092,False,892 4332 440 630,▁were|▁capt|iv|ated,round6
+captivated,be_been,string,been captivated,,v4_piletrain_llama,5567,False,1063 4332 440 630,▁been|▁capt|iv|ated,round6
+captivated,obj_he,string,he captivated the,,v4_piletrain_llama,233,False,540 4332 440 630 278,▁he|▁capt|iv|ated|▁the,round6
+captivated,end_he,string,he captivated.,,v4_piletrain_llama,6,False,540 4332 440 630 29889,▁he|▁capt|iv|ated|.,round6
+captivated,obj_she,string,she captivated the,,v4_piletrain_llama,148,False,1183 4332 440 630 278,▁she|▁capt|iv|ated|▁the,round6
+captivated,end_she,string,she captivated.,,v4_piletrain_llama,0,False,1183 4332 440 630 29889,▁she|▁capt|iv|ated|.,round6
+captivated,obj_they,string,they captivated the,,v4_piletrain_llama,64,False,896 4332 440 630 278,▁they|▁capt|iv|ated|▁the,round6
+captivated,end_they,string,they captivated.,,v4_piletrain_llama,1,False,896 4332 440 630 29889,▁they|▁capt|iv|ated|.,round6
+captivated,obj_He,string,He captivated the,,v4_piletrain_llama,103,False,940 4332 440 630 278,▁He|▁capt|iv|ated|▁the,round6
+captivated,end_He,string,He captivated.,,v4_piletrain_llama,0,False,940 4332 440 630 29889,▁He|▁capt|iv|ated|.,round6
+captivated,obj_She,string,She captivated the,,v4_piletrain_llama,53,False,2296 4332 440 630 278,▁She|▁capt|iv|ated|▁the,round6
+captivated,end_She,string,She captivated.,,v4_piletrain_llama,3,False,2296 4332 440 630 29889,▁She|▁capt|iv|ated|.,round6
+captivated,obj_They,string,They captivated the,,v4_piletrain_llama,34,False,2688 4332 440 630 278,▁They|▁capt|iv|ated|▁the,round6
+captivated,end_They,string,They captivated.,,v4_piletrain_llama,0,False,2688 4332 440 630 29889,▁They|▁capt|iv|ated|.,round6
+certified,obj_he,string,he certified the,,v4_piletrain_llama,367,False,540 2284 2164 278,▁he|▁cert|ified|▁the,round6
+certified,end_he,string,he certified.,,v4_piletrain_llama,20,False,540 2284 2164 29889,▁he|▁cert|ified|.,round6
+certified,obj_she,string,she certified the,,v4_piletrain_llama,76,False,1183 2284 2164 278,▁she|▁cert|ified|▁the,round6
+certified,end_she,string,she certified.,,v4_piletrain_llama,8,False,1183 2284 2164 29889,▁she|▁cert|ified|.,round6
+certified,obj_they,string,they certified the,,v4_piletrain_llama,131,False,896 2284 2164 278,▁they|▁cert|ified|▁the,round6
+certified,end_they,string,they certified.,,v4_piletrain_llama,33,False,896 2284 2164 29889,▁they|▁cert|ified|.,round6
+certified,obj_He,string,He certified the,,v4_piletrain_llama,98,False,940 2284 2164 278,▁He|▁cert|ified|▁the,round6
+certified,end_He,string,He certified.,,v4_piletrain_llama,0,False,940 2284 2164 29889,▁He|▁cert|ified|.,round6
+certified,obj_She,string,She certified the,,v4_piletrain_llama,14,False,2296 2284 2164 278,▁She|▁cert|ified|▁the,round6
+certified,end_She,string,She certified.,,v4_piletrain_llama,0,False,2296 2284 2164 29889,▁She|▁cert|ified|.,round6
+certified,obj_They,string,They certified the,,v4_piletrain_llama,35,False,2688 2284 2164 278,▁They|▁cert|ified|▁the,round6
+certified,end_They,string,They certified.,,v4_piletrain_llama,0,False,2688 2284 2164 29889,▁They|▁cert|ified|.,round6
+chided,overall,string,chided,,v4_piletrain_llama,95908,False,521 2618,▁ch|ided,round6
+chided,be_was,string,was chided,,v4_piletrain_llama,1461,False,471 521 2618,▁was|▁ch|ided,round6
+chided,be_were,string,were chided,,v4_piletrain_llama,283,False,892 521 2618,▁were|▁ch|ided,round6
+chided,be_been,string,been chided,,v4_piletrain_llama,766,False,1063 521 2618,▁been|▁ch|ided,round6
+chided,obj_he,string,he chided the,,v4_piletrain_llama,563,False,540 521 2618 278,▁he|▁ch|ided|▁the,round6
+chided,end_he,string,he chided.,,v4_piletrain_llama,1878,False,540 521 2618 29889,▁he|▁ch|ided|.,round6
+chided,obj_she,string,she chided the,,v4_piletrain_llama,210,False,1183 521 2618 278,▁she|▁ch|ided|▁the,round6
+chided,end_she,string,she chided.,,v4_piletrain_llama,2096,False,1183 521 2618 29889,▁she|▁ch|ided|.,round6
+chided,obj_they,string,they chided the,,v4_piletrain_llama,38,False,896 521 2618 278,▁they|▁ch|ided|▁the,round6
+chided,end_they,string,they chided.,,v4_piletrain_llama,29,False,896 521 2618 29889,▁they|▁ch|ided|.,round6
+chided,obj_He,string,He chided the,,v4_piletrain_llama,279,False,940 521 2618 278,▁He|▁ch|ided|▁the,round6
+chided,end_He,string,He chided.,,v4_piletrain_llama,42,False,940 521 2618 29889,▁He|▁ch|ided|.,round6
+chided,obj_She,string,She chided the,,v4_piletrain_llama,71,False,2296 521 2618 278,▁She|▁ch|ided|▁the,round6
+chided,end_She,string,She chided.,,v4_piletrain_llama,56,False,2296 521 2618 29889,▁She|▁ch|ided|.,round6
+chided,obj_They,string,They chided the,,v4_piletrain_llama,26,False,2688 521 2618 278,▁They|▁ch|ided|▁the,round6
+chided,end_They,string,They chided.,,v4_piletrain_llama,1,False,2688 521 2618 29889,▁They|▁ch|ided|.,round6
+chunked,overall,string,chunked,,v4_piletrain_llama,63465,False,19875 287,▁chunk|ed,round6
+chunked,be_was,string,was chunked,,v4_piletrain_llama,170,False,471 19875 287,▁was|▁chunk|ed,round6
+chunked,be_were,string,were chunked,,v4_piletrain_llama,156,False,892 19875 287,▁were|▁chunk|ed,round6
+chunked,be_been,string,been chunked,,v4_piletrain_llama,144,False,1063 19875 287,▁been|▁chunk|ed,round6
+chunked,obj_he,string,he chunked the,,v4_piletrain_llama,20,False,540 19875 287 278,▁he|▁chunk|ed|▁the,round6
+chunked,end_he,string,he chunked.,,v4_piletrain_llama,0,False,540 19875 287 29889,▁he|▁chunk|ed|.,round6
+chunked,obj_she,string,she chunked the,,v4_piletrain_llama,6,False,1183 19875 287 278,▁she|▁chunk|ed|▁the,round6
+chunked,end_she,string,she chunked.,,v4_piletrain_llama,0,False,1183 19875 287 29889,▁she|▁chunk|ed|.,round6
+chunked,obj_they,string,they chunked the,,v4_piletrain_llama,0,False,896 19875 287 278,▁they|▁chunk|ed|▁the,round6
+chunked,end_they,string,they chunked.,,v4_piletrain_llama,0,False,896 19875 287 29889,▁they|▁chunk|ed|.,round6
+chunked,obj_He,string,He chunked the,,v4_piletrain_llama,6,False,940 19875 287 278,▁He|▁chunk|ed|▁the,round6
+chunked,end_He,string,He chunked.,,v4_piletrain_llama,0,False,940 19875 287 29889,▁He|▁chunk|ed|.,round6
+chunked,obj_She,string,She chunked the,,v4_piletrain_llama,4,False,2296 19875 287 278,▁She|▁chunk|ed|▁the,round6
+chunked,end_She,string,She chunked.,,v4_piletrain_llama,0,False,2296 19875 287 29889,▁She|▁chunk|ed|.,round6
+chunked,obj_They,string,They chunked the,,v4_piletrain_llama,0,False,2688 19875 287 278,▁They|▁chunk|ed|▁the,round6
+chunked,end_They,string,They chunked.,,v4_piletrain_llama,0,False,2688 19875 287 29889,▁They|▁chunk|ed|.,round6
+coincided,overall,string,coincided,,v4_piletrain_llama,408613,False,22819 2618,▁coinc|ided,round6
+coincided,be_was,string,was coincided,,v4_piletrain_llama,652,False,471 22819 2618,▁was|▁coinc|ided,round6
+coincided,be_were,string,were coincided,,v4_piletrain_llama,395,False,892 22819 2618,▁were|▁coinc|ided,round6
+coincided,be_been,string,been coincided,,v4_piletrain_llama,21,False,1063 22819 2618,▁been|▁coinc|ided,round6
+coincided,obj_he,string,he coincided the,,v4_piletrain_llama,2,False,540 22819 2618 278,▁he|▁coinc|ided|▁the,round6
+coincided,end_he,string,he coincided.,,v4_piletrain_llama,2,False,540 22819 2618 29889,▁he|▁coinc|ided|.,round6
+coincided,obj_she,string,she coincided the,,v4_piletrain_llama,0,False,1183 22819 2618 278,▁she|▁coinc|ided|▁the,round6
+coincided,end_she,string,she coincided.,,v4_piletrain_llama,0,False,1183 22819 2618 29889,▁she|▁coinc|ided|.,round6
+coincided,obj_they,string,they coincided the,,v4_piletrain_llama,2,False,896 22819 2618 278,▁they|▁coinc|ided|▁the,round6
+coincided,end_they,string,they coincided.,,v4_piletrain_llama,78,False,896 22819 2618 29889,▁they|▁coinc|ided|.,round6
+coincided,obj_He,string,He coincided the,,v4_piletrain_llama,1,False,940 22819 2618 278,▁He|▁coinc|ided|▁the,round6
+coincided,end_He,string,He coincided.,,v4_piletrain_llama,0,False,940 22819 2618 29889,▁He|▁coinc|ided|.,round6
+coincided,obj_She,string,She coincided the,,v4_piletrain_llama,0,False,2296 22819 2618 278,▁She|▁coinc|ided|▁the,round6
+coincided,end_She,string,She coincided.,,v4_piletrain_llama,0,False,2296 22819 2618 29889,▁She|▁coinc|ided|.,round6
+coincided,obj_They,string,They coincided the,,v4_piletrain_llama,2,False,2688 22819 2618 278,▁They|▁coinc|ided|▁the,round6
+coincided,end_They,string,They coincided.,,v4_piletrain_llama,8,False,2688 22819 2618 29889,▁They|▁coinc|ided|.,round6
+collaborated,overall,string,collaborated,,v4_piletrain_llama,461234,False,11465 630,▁collabor|ated,round6
+collaborated,be_was,string,was collaborated,,v4_piletrain_llama,336,False,471 11465 630,▁was|▁collabor|ated,round6
+collaborated,be_were,string,were collaborated,,v4_piletrain_llama,147,False,892 11465 630,▁were|▁collabor|ated,round6
+collaborated,be_been,string,been collaborated,,v4_piletrain_llama,204,False,1063 11465 630,▁been|▁collabor|ated,round6
+collaborated,obj_he,string,he collaborated the,,v4_piletrain_llama,9,False,540 11465 630 278,▁he|▁collabor|ated|▁the,round6
+collaborated,end_he,string,he collaborated.,,v4_piletrain_llama,151,False,540 11465 630 29889,▁he|▁collabor|ated|.,round6
+collaborated,obj_she,string,she collaborated the,,v4_piletrain_llama,4,False,1183 11465 630 278,▁she|▁collabor|ated|▁the,round6
+collaborated,end_she,string,she collaborated.,,v4_piletrain_llama,44,False,1183 11465 630 29889,▁she|▁collabor|ated|.,round6
+collaborated,obj_they,string,they collaborated the,,v4_piletrain_llama,3,False,896 11465 630 278,▁they|▁collabor|ated|▁the,round6
+collaborated,end_they,string,they collaborated.,,v4_piletrain_llama,241,False,896 11465 630 29889,▁they|▁collabor|ated|.,round6
+collaborated,obj_He,string,He collaborated the,,v4_piletrain_llama,1,False,940 11465 630 278,▁He|▁collabor|ated|▁the,round6
+collaborated,end_He,string,He collaborated.,,v4_piletrain_llama,9,False,940 11465 630 29889,▁He|▁collabor|ated|.,round6
+collaborated,obj_She,string,She collaborated the,,v4_piletrain_llama,0,False,2296 11465 630 278,▁She|▁collabor|ated|▁the,round6
+collaborated,end_She,string,She collaborated.,,v4_piletrain_llama,3,False,2296 11465 630 29889,▁She|▁collabor|ated|.,round6
+collaborated,obj_They,string,They collaborated the,,v4_piletrain_llama,9,False,2688 11465 630 278,▁They|▁collabor|ated|▁the,round6
+collaborated,end_They,string,They collaborated.,,v4_piletrain_llama,21,False,2688 11465 630 29889,▁They|▁collabor|ated|.,round6
+complied,overall,string,complied,,v4_piletrain_llama,790832,False,752 2957,▁comp|lied,round6
+complied,be_was,string,was complied,,v4_piletrain_llama,6460,False,471 752 2957,▁was|▁comp|lied,round6
+complied,be_were,string,were complied,,v4_piletrain_llama,6589,False,892 752 2957,▁were|▁comp|lied,round6
+complied,be_been,string,been complied,,v4_piletrain_llama,23354,False,1063 752 2957,▁been|▁comp|lied,round6
+complied,obj_he,string,he complied the,,v4_piletrain_llama,28,False,540 752 2957 278,▁he|▁comp|lied|▁the,round6
+complied,end_he,string,he complied.,,v4_piletrain_llama,4024,False,540 752 2957 29889,▁he|▁comp|lied|.,round6
+complied,obj_she,string,she complied the,,v4_piletrain_llama,10,False,1183 752 2957 278,▁she|▁comp|lied|▁the,round6
+complied,end_she,string,she complied.,,v4_piletrain_llama,2988,False,1183 752 2957 29889,▁she|▁comp|lied|.,round6
+complied,obj_they,string,they complied the,,v4_piletrain_llama,14,False,896 752 2957 278,▁they|▁comp|lied|▁the,round6
+complied,end_they,string,they complied.,,v4_piletrain_llama,1684,False,896 752 2957 29889,▁they|▁comp|lied|.,round6
+complied,obj_He,string,He complied the,,v4_piletrain_llama,5,False,940 752 2957 278,▁He|▁comp|lied|▁the,round6
+complied,end_He,string,He complied.,,v4_piletrain_llama,702,False,940 752 2957 29889,▁He|▁comp|lied|.,round6
+complied,obj_She,string,She complied the,,v4_piletrain_llama,0,False,2296 752 2957 278,▁She|▁comp|lied|▁the,round6
+complied,end_She,string,She complied.,,v4_piletrain_llama,734,False,2296 752 2957 29889,▁She|▁comp|lied|.,round6
+complied,obj_They,string,They complied the,,v4_piletrain_llama,1,False,2688 752 2957 278,▁They|▁comp|lied|▁the,round6
+complied,end_They,string,They complied.,,v4_piletrain_llama,412,False,2688 752 2957 29889,▁They|▁comp|lied|.,round6
+confined,obj_he,string,he confined the,,v4_piletrain_llama,219,False,540 1970 1312 278,▁he|▁conf|ined|▁the,round6
+confined,end_he,string,he confined.,,v4_piletrain_llama,3,False,540 1970 1312 29889,▁he|▁conf|ined|.,round6
+confined,obj_she,string,she confined the,,v4_piletrain_llama,33,False,1183 1970 1312 278,▁she|▁conf|ined|▁the,round6
+confined,end_she,string,she confined.,,v4_piletrain_llama,1,False,1183 1970 1312 29889,▁she|▁conf|ined|.,round6
+confined,obj_they,string,they confined the,,v4_piletrain_llama,169,False,896 1970 1312 278,▁they|▁conf|ined|▁the,round6
+confined,end_they,string,they confined.,,v4_piletrain_llama,12,False,896 1970 1312 29889,▁they|▁conf|ined|.,round6
+confined,obj_He,string,He confined the,,v4_piletrain_llama,99,False,940 1970 1312 278,▁He|▁conf|ined|▁the,round6
+confined,end_He,string,He confined.,,v4_piletrain_llama,0,False,940 1970 1312 29889,▁He|▁conf|ined|.,round6
+confined,obj_She,string,She confined the,,v4_piletrain_llama,4,False,2296 1970 1312 278,▁She|▁conf|ined|▁the,round6
+confined,end_She,string,She confined.,,v4_piletrain_llama,0,False,2296 1970 1312 29889,▁She|▁conf|ined|.,round6
+confined,obj_They,string,They confined the,,v4_piletrain_llama,46,False,2688 1970 1312 278,▁They|▁conf|ined|▁the,round6
+confined,end_They,string,They confined.,,v4_piletrain_llama,0,False,2688 1970 1312 29889,▁They|▁conf|ined|.,round6
+consecrated,overall,string,consecrated,,v4_piletrain_llama,244232,False,11888 29878 630,▁consec|r|ated,round6
+consecrated,be_was,string,was consecrated,,v4_piletrain_llama,58569,False,471 11888 29878 630,▁was|▁consec|r|ated,round6
+consecrated,be_were,string,were consecrated,,v4_piletrain_llama,4027,False,892 11888 29878 630,▁were|▁consec|r|ated,round6
+consecrated,be_been,string,been consecrated,,v4_piletrain_llama,7296,False,1063 11888 29878 630,▁been|▁consec|r|ated,round6
+consecrated,obj_he,string,he consecrated the,,v4_piletrain_llama,561,False,540 11888 29878 630 278,▁he|▁consec|r|ated|▁the,round6
+consecrated,end_he,string,he consecrated.,,v4_piletrain_llama,25,False,540 11888 29878 630 29889,▁he|▁consec|r|ated|.,round6
+consecrated,obj_she,string,she consecrated the,,v4_piletrain_llama,32,False,1183 11888 29878 630 278,▁she|▁consec|r|ated|▁the,round6
+consecrated,end_she,string,she consecrated.,,v4_piletrain_llama,0,False,1183 11888 29878 630 29889,▁she|▁consec|r|ated|.,round6
+consecrated,obj_they,string,they consecrated the,,v4_piletrain_llama,163,False,896 11888 29878 630 278,▁they|▁consec|r|ated|▁the,round6
+consecrated,end_they,string,they consecrated.,,v4_piletrain_llama,4,False,896 11888 29878 630 29889,▁they|▁consec|r|ated|.,round6
+consecrated,obj_He,string,He consecrated the,,v4_piletrain_llama,135,False,940 11888 29878 630 278,▁He|▁consec|r|ated|▁the,round6
+consecrated,end_He,string,He consecrated.,,v4_piletrain_llama,0,False,940 11888 29878 630 29889,▁He|▁consec|r|ated|.,round6
+consecrated,obj_She,string,She consecrated the,,v4_piletrain_llama,1,False,2296 11888 29878 630 278,▁She|▁consec|r|ated|▁the,round6
+consecrated,end_She,string,She consecrated.,,v4_piletrain_llama,0,False,2296 11888 29878 630 29889,▁She|▁consec|r|ated|.,round6
+consecrated,obj_They,string,They consecrated the,,v4_piletrain_llama,32,False,2688 11888 29878 630 278,▁They|▁consec|r|ated|▁the,round6
+consecrated,end_They,string,They consecrated.,,v4_piletrain_llama,0,False,2688 11888 29878 630 29889,▁They|▁consec|r|ated|.,round6
+contextualized,overall,string,contextualized,,v4_piletrain_llama,42917,False,3030 950 1891,▁context|ual|ized,round6
+contextualized,be_was,string,was contextualized,,v4_piletrain_llama,417,False,471 3030 950 1891,▁was|▁context|ual|ized,round6
+contextualized,be_were,string,were contextualized,,v4_piletrain_llama,390,False,892 3030 950 1891,▁were|▁context|ual|ized,round6
+contextualized,be_been,string,been contextualized,,v4_piletrain_llama,291,False,1063 3030 950 1891,▁been|▁context|ual|ized,round6
+contextualized,obj_he,string,he contextualized the,,v4_piletrain_llama,29,False,540 3030 950 1891 278,▁he|▁context|ual|ized|▁the,round6
+contextualized,end_he,string,he contextualized.,,v4_piletrain_llama,1,False,540 3030 950 1891 29889,▁he|▁context|ual|ized|.,round6
+contextualized,obj_she,string,she contextualized the,,v4_piletrain_llama,3,False,1183 3030 950 1891 278,▁she|▁context|ual|ized|▁the,round6
+contextualized,end_she,string,she contextualized.,,v4_piletrain_llama,0,False,1183 3030 950 1891 29889,▁she|▁context|ual|ized|.,round6
+contextualized,obj_they,string,they contextualized the,,v4_piletrain_llama,11,False,896 3030 950 1891 278,▁they|▁context|ual|ized|▁the,round6
+contextualized,end_they,string,they contextualized.,,v4_piletrain_llama,0,False,896 3030 950 1891 29889,▁they|▁context|ual|ized|.,round6
+contextualized,obj_He,string,He contextualized the,,v4_piletrain_llama,25,False,940 3030 950 1891 278,▁He|▁context|ual|ized|▁the,round6
+contextualized,end_He,string,He contextualized.,,v4_piletrain_llama,0,False,940 3030 950 1891 29889,▁He|▁context|ual|ized|.,round6
+contextualized,obj_She,string,She contextualized the,,v4_piletrain_llama,14,False,2296 3030 950 1891 278,▁She|▁context|ual|ized|▁the,round6
+contextualized,end_She,string,She contextualized.,,v4_piletrain_llama,0,False,2296 3030 950 1891 29889,▁She|▁context|ual|ized|.,round6
+contextualized,obj_They,string,They contextualized the,,v4_piletrain_llama,3,False,2688 3030 950 1891 278,▁They|▁context|ual|ized|▁the,round6
+contextualized,end_They,string,They contextualized.,,v4_piletrain_llama,0,False,2688 3030 950 1891 29889,▁They|▁context|ual|ized|.,round6
+conversed,overall,string,conversed,,v4_piletrain_llama,83928,False,9678 287,▁convers|ed,round6
+conversed,be_was,string,was conversed,,v4_piletrain_llama,184,False,471 9678 287,▁was|▁convers|ed,round6
+conversed,be_were,string,were conversed,,v4_piletrain_llama,96,False,892 9678 287,▁were|▁convers|ed,round6
+conversed,be_been,string,been conversed,,v4_piletrain_llama,47,False,1063 9678 287,▁been|▁convers|ed,round6
+conversed,obj_he,string,he conversed the,,v4_piletrain_llama,4,False,540 9678 287 278,▁he|▁convers|ed|▁the,round6
+conversed,end_he,string,he conversed.,,v4_piletrain_llama,228,False,540 9678 287 29889,▁he|▁convers|ed|.,round6
+conversed,obj_she,string,she conversed the,,v4_piletrain_llama,0,False,1183 9678 287 278,▁she|▁convers|ed|▁the,round6
+conversed,end_she,string,she conversed.,,v4_piletrain_llama,39,False,1183 9678 287 29889,▁she|▁convers|ed|.,round6
+conversed,obj_they,string,they conversed the,,v4_piletrain_llama,16,False,896 9678 287 278,▁they|▁convers|ed|▁the,round6
+conversed,end_they,string,they conversed.,,v4_piletrain_llama,506,False,896 9678 287 29889,▁they|▁convers|ed|.,round6
+conversed,obj_He,string,He conversed the,,v4_piletrain_llama,0,False,940 9678 287 278,▁He|▁convers|ed|▁the,round6
+conversed,end_He,string,He conversed.,,v4_piletrain_llama,5,False,940 9678 287 29889,▁He|▁convers|ed|.,round6
+conversed,obj_She,string,She conversed the,,v4_piletrain_llama,0,False,2296 9678 287 278,▁She|▁convers|ed|▁the,round6
+conversed,end_She,string,She conversed.,,v4_piletrain_llama,0,False,2296 9678 287 29889,▁She|▁convers|ed|.,round6
+conversed,obj_They,string,They conversed the,,v4_piletrain_llama,1,False,2688 9678 287 278,▁They|▁convers|ed|▁the,round6
+conversed,end_They,string,They conversed.,,v4_piletrain_llama,13,False,2688 9678 287 29889,▁They|▁convers|ed|.,round6
+cored,overall,string,cored,,v4_piletrain_llama,115536,False,1034 287,▁cor|ed,round6
+cored,be_was,string,was cored,,v4_piletrain_llama,516,False,471 1034 287,▁was|▁cor|ed,round6
+cored,be_were,string,were cored,,v4_piletrain_llama,823,False,892 1034 287,▁were|▁cor|ed,round6
+cored,be_been,string,been cored,,v4_piletrain_llama,382,False,1063 1034 287,▁been|▁cor|ed,round6
+cored,obj_he,string,he cored the,,v4_piletrain_llama,5,False,540 1034 287 278,▁he|▁cor|ed|▁the,round6
+cored,end_he,string,he cored.,,v4_piletrain_llama,0,False,540 1034 287 29889,▁he|▁cor|ed|.,round6
+cored,obj_she,string,she cored the,,v4_piletrain_llama,5,False,1183 1034 287 278,▁she|▁cor|ed|▁the,round6
+cored,end_she,string,she cored.,,v4_piletrain_llama,0,False,1183 1034 287 29889,▁she|▁cor|ed|.,round6
+cored,obj_they,string,they cored the,,v4_piletrain_llama,4,False,896 1034 287 278,▁they|▁cor|ed|▁the,round6
+cored,end_they,string,they cored.,,v4_piletrain_llama,0,False,896 1034 287 29889,▁they|▁cor|ed|.,round6
+cored,obj_He,string,He cored the,,v4_piletrain_llama,3,False,940 1034 287 278,▁He|▁cor|ed|▁the,round6
+cored,end_He,string,He cored.,,v4_piletrain_llama,0,False,940 1034 287 29889,▁He|▁cor|ed|.,round6
+cored,obj_She,string,She cored the,,v4_piletrain_llama,1,False,2296 1034 287 278,▁She|▁cor|ed|▁the,round6
+cored,end_She,string,She cored.,,v4_piletrain_llama,0,False,2296 1034 287 29889,▁She|▁cor|ed|.,round6
+cored,obj_They,string,They cored the,,v4_piletrain_llama,0,False,2688 1034 287 278,▁They|▁cor|ed|▁the,round6
+cored,end_They,string,They cored.,,v4_piletrain_llama,0,False,2688 1034 287 29889,▁They|▁cor|ed|.,round6
+crimped,overall,string,crimped,,v4_piletrain_llama,67984,False,2181 6574 287,▁cr|imp|ed,round6
+crimped,be_was,string,was crimped,,v4_piletrain_llama,912,False,471 2181 6574 287,▁was|▁cr|imp|ed,round6
+crimped,be_were,string,were crimped,,v4_piletrain_llama,598,False,892 2181 6574 287,▁were|▁cr|imp|ed,round6
+crimped,be_been,string,been crimped,,v4_piletrain_llama,847,False,1063 2181 6574 287,▁been|▁cr|imp|ed,round6
+crimped,obj_he,string,he crimped the,,v4_piletrain_llama,29,False,540 2181 6574 287 278,▁he|▁cr|imp|ed|▁the,round6
+crimped,end_he,string,he crimped.,,v4_piletrain_llama,0,False,540 2181 6574 287 29889,▁he|▁cr|imp|ed|.,round6
+crimped,obj_she,string,she crimped the,,v4_piletrain_llama,24,False,1183 2181 6574 287 278,▁she|▁cr|imp|ed|▁the,round6
+crimped,end_she,string,she crimped.,,v4_piletrain_llama,0,False,1183 2181 6574 287 29889,▁she|▁cr|imp|ed|.,round6
+crimped,obj_they,string,they crimped the,,v4_piletrain_llama,3,False,896 2181 6574 287 278,▁they|▁cr|imp|ed|▁the,round6
+crimped,end_they,string,they crimped.,,v4_piletrain_llama,0,False,896 2181 6574 287 29889,▁they|▁cr|imp|ed|.,round6
+crimped,obj_He,string,He crimped the,,v4_piletrain_llama,21,False,940 2181 6574 287 278,▁He|▁cr|imp|ed|▁the,round6
+crimped,end_He,string,He crimped.,,v4_piletrain_llama,0,False,940 2181 6574 287 29889,▁He|▁cr|imp|ed|.,round6
+crimped,obj_She,string,She crimped the,,v4_piletrain_llama,7,False,2296 2181 6574 287 278,▁She|▁cr|imp|ed|▁the,round6
+crimped,end_She,string,She crimped.,,v4_piletrain_llama,0,False,2296 2181 6574 287 29889,▁She|▁cr|imp|ed|.,round6
+crimped,obj_They,string,They crimped the,,v4_piletrain_llama,3,False,2688 2181 6574 287 278,▁They|▁cr|imp|ed|▁the,round6
+crimped,end_They,string,They crimped.,,v4_piletrain_llama,0,False,2688 2181 6574 287 29889,▁They|▁cr|imp|ed|.,round6
+dallied,overall,string,dallied,,v4_piletrain_llama,11478,False,2959 2957,▁dal|lied,round6
+dallied,be_was,string,was dallied,,v4_piletrain_llama,5,False,471 2959 2957,▁was|▁dal|lied,round6
+dallied,be_were,string,were dallied,,v4_piletrain_llama,0,False,892 2959 2957,▁were|▁dal|lied,round6
+dallied,be_been,string,been dallied,,v4_piletrain_llama,7,False,1063 2959 2957,▁been|▁dal|lied,round6
+dallied,obj_he,string,he dallied the,,v4_piletrain_llama,4,False,540 2959 2957 278,▁he|▁dal|lied|▁the,round6
+dallied,end_he,string,he dallied.,,v4_piletrain_llama,40,False,540 2959 2957 29889,▁he|▁dal|lied|.,round6
+dallied,obj_she,string,she dallied the,,v4_piletrain_llama,0,False,1183 2959 2957 278,▁she|▁dal|lied|▁the,round6
+dallied,end_she,string,she dallied.,,v4_piletrain_llama,36,False,1183 2959 2957 29889,▁she|▁dal|lied|.,round6
+dallied,obj_they,string,they dallied the,,v4_piletrain_llama,0,False,896 2959 2957 278,▁they|▁dal|lied|▁the,round6
+dallied,end_they,string,they dallied.,,v4_piletrain_llama,15,False,896 2959 2957 29889,▁they|▁dal|lied|.,round6
+dallied,obj_He,string,He dallied the,,v4_piletrain_llama,5,False,940 2959 2957 278,▁He|▁dal|lied|▁the,round6
+dallied,end_He,string,He dallied.,,v4_piletrain_llama,2,False,940 2959 2957 29889,▁He|▁dal|lied|.,round6
+dallied,obj_She,string,She dallied the,,v4_piletrain_llama,0,False,2296 2959 2957 278,▁She|▁dal|lied|▁the,round6
+dallied,end_She,string,She dallied.,,v4_piletrain_llama,2,False,2296 2959 2957 29889,▁She|▁dal|lied|.,round6
+dallied,obj_They,string,They dallied the,,v4_piletrain_llama,1,False,2688 2959 2957 278,▁They|▁dal|lied|▁the,round6
+dallied,end_They,string,They dallied.,,v4_piletrain_llama,1,False,2688 2959 2957 29889,▁They|▁dal|lied|.,round6
+daunted,overall,string,daunted,,v4_piletrain_llama,46485,False,1146 28000,▁da|unted,round6
+daunted,be_was,string,was daunted,,v4_piletrain_llama,2046,False,471 1146 28000,▁was|▁da|unted,round6
+daunted,be_were,string,were daunted,,v4_piletrain_llama,646,False,892 1146 28000,▁were|▁da|unted,round6
+daunted,be_been,string,been daunted,,v4_piletrain_llama,862,False,1063 1146 28000,▁been|▁da|unted,round6
+daunted,obj_he,string,he daunted the,,v4_piletrain_llama,1,False,540 1146 28000 278,▁he|▁da|unted|▁the,round6
+daunted,end_he,string,he daunted.,,v4_piletrain_llama,1,False,540 1146 28000 29889,▁he|▁da|unted|.,round6
+daunted,obj_she,string,she daunted the,,v4_piletrain_llama,2,False,1183 1146 28000 278,▁she|▁da|unted|▁the,round6
+daunted,end_she,string,she daunted.,,v4_piletrain_llama,0,False,1183 1146 28000 29889,▁she|▁da|unted|.,round6
+daunted,obj_they,string,they daunted the,,v4_piletrain_llama,0,False,896 1146 28000 278,▁they|▁da|unted|▁the,round6
+daunted,end_they,string,they daunted.,,v4_piletrain_llama,0,False,896 1146 28000 29889,▁they|▁da|unted|.,round6
+daunted,obj_He,string,He daunted the,,v4_piletrain_llama,1,False,940 1146 28000 278,▁He|▁da|unted|▁the,round6
+daunted,end_He,string,He daunted.,,v4_piletrain_llama,0,False,940 1146 28000 29889,▁He|▁da|unted|.,round6
+daunted,obj_She,string,She daunted the,,v4_piletrain_llama,0,False,2296 1146 28000 278,▁She|▁da|unted|▁the,round6
+daunted,end_She,string,She daunted.,,v4_piletrain_llama,0,False,2296 1146 28000 29889,▁She|▁da|unted|.,round6
+daunted,obj_They,string,They daunted the,,v4_piletrain_llama,0,False,2688 1146 28000 278,▁They|▁da|unted|▁the,round6
+daunted,end_They,string,They daunted.,,v4_piletrain_llama,0,False,2688 1146 28000 29889,▁They|▁da|unted|.,round6
+declawed,overall,string,declawed,,v4_piletrain_llama,5266,False,5237 8734,▁decla|wed,round6
+declawed,be_was,string,was declawed,,v4_piletrain_llama,160,False,471 5237 8734,▁was|▁decla|wed,round6
+declawed,be_were,string,were declawed,,v4_piletrain_llama,88,False,892 5237 8734,▁were|▁decla|wed,round6
+declawed,be_been,string,been declawed,,v4_piletrain_llama,506,False,1063 5237 8734,▁been|▁decla|wed,round6
+declawed,obj_he,string,he declawed the,,v4_piletrain_llama,0,False,540 5237 8734 278,▁he|▁decla|wed|▁the,round6
+declawed,end_he,string,he declawed.,,v4_piletrain_llama,0,False,540 5237 8734 29889,▁he|▁decla|wed|.,round6
+declawed,obj_she,string,she declawed the,,v4_piletrain_llama,0,False,1183 5237 8734 278,▁she|▁decla|wed|▁the,round6
+declawed,end_she,string,she declawed.,,v4_piletrain_llama,0,False,1183 5237 8734 29889,▁she|▁decla|wed|.,round6
+declawed,obj_they,string,they declawed the,,v4_piletrain_llama,3,False,896 5237 8734 278,▁they|▁decla|wed|▁the,round6
+declawed,end_they,string,they declawed.,,v4_piletrain_llama,0,False,896 5237 8734 29889,▁they|▁decla|wed|.,round6
+declawed,obj_He,string,He declawed the,,v4_piletrain_llama,0,False,940 5237 8734 278,▁He|▁decla|wed|▁the,round6
+declawed,end_He,string,He declawed.,,v4_piletrain_llama,0,False,940 5237 8734 29889,▁He|▁decla|wed|.,round6
+declawed,obj_She,string,She declawed the,,v4_piletrain_llama,0,False,2296 5237 8734 278,▁She|▁decla|wed|▁the,round6
+declawed,end_She,string,She declawed.,,v4_piletrain_llama,0,False,2296 5237 8734 29889,▁She|▁decla|wed|.,round6
+declawed,obj_They,string,They declawed the,,v4_piletrain_llama,0,False,2688 5237 8734 278,▁They|▁decla|wed|▁the,round6
+declawed,end_They,string,They declawed.,,v4_piletrain_llama,0,False,2688 5237 8734 29889,▁They|▁decla|wed|.,round6
+deluged,overall,string,deluged,,v4_piletrain_llama,31388,False,628 688 287,▁del|ug|ed,round6
+deluged,be_was,string,was deluged,,v4_piletrain_llama,4888,False,471 628 688 287,▁was|▁del|ug|ed,round6
+deluged,be_were,string,were deluged,,v4_piletrain_llama,2086,False,892 628 688 287,▁were|▁del|ug|ed,round6
+deluged,be_been,string,been deluged,,v4_piletrain_llama,3253,False,1063 628 688 287,▁been|▁del|ug|ed,round6
+deluged,obj_he,string,he deluged the,,v4_piletrain_llama,32,False,540 628 688 287 278,▁he|▁del|ug|ed|▁the,round6
+deluged,end_he,string,he deluged.,,v4_piletrain_llama,0,False,540 628 688 287 29889,▁he|▁del|ug|ed|.,round6
+deluged,obj_she,string,she deluged the,,v4_piletrain_llama,5,False,1183 628 688 287 278,▁she|▁del|ug|ed|▁the,round6
+deluged,end_she,string,she deluged.,,v4_piletrain_llama,0,False,1183 628 688 287 29889,▁she|▁del|ug|ed|.,round6
+deluged,obj_they,string,they deluged the,,v4_piletrain_llama,74,False,896 628 688 287 278,▁they|▁del|ug|ed|▁the,round6
+deluged,end_they,string,they deluged.,,v4_piletrain_llama,0,False,896 628 688 287 29889,▁they|▁del|ug|ed|.,round6
+deluged,obj_He,string,He deluged the,,v4_piletrain_llama,16,False,940 628 688 287 278,▁He|▁del|ug|ed|▁the,round6
+deluged,end_He,string,He deluged.,,v4_piletrain_llama,0,False,940 628 688 287 29889,▁He|▁del|ug|ed|.,round6
+deluged,obj_She,string,She deluged the,,v4_piletrain_llama,1,False,2296 628 688 287 278,▁She|▁del|ug|ed|▁the,round6
+deluged,end_She,string,She deluged.,,v4_piletrain_llama,0,False,2296 628 688 287 29889,▁She|▁del|ug|ed|.,round6
+deluged,obj_They,string,They deluged the,,v4_piletrain_llama,35,False,2688 628 688 287 278,▁They|▁del|ug|ed|▁the,round6
+deluged,end_They,string,They deluged.,,v4_piletrain_llama,0,False,2688 628 688 287 29889,▁They|▁del|ug|ed|.,round6
+depended,overall,string,depended,,v4_piletrain_llama,906433,False,1401 2760,▁dep|ended,round6
+depended,be_was,string,was depended,,v4_piletrain_llama,2055,False,471 1401 2760,▁was|▁dep|ended,round6
+depended,be_were,string,were depended,,v4_piletrain_llama,831,False,892 1401 2760,▁were|▁dep|ended,round6
+depended,be_been,string,been depended,,v4_piletrain_llama,298,False,1063 1401 2760,▁been|▁dep|ended,round6
+depended,obj_he,string,he depended the,,v4_piletrain_llama,5,False,540 1401 2760 278,▁he|▁dep|ended|▁the,round6
+depended,end_he,string,he depended.,,v4_piletrain_llama,141,False,540 1401 2760 29889,▁he|▁dep|ended|.,round6
+depended,obj_she,string,she depended the,,v4_piletrain_llama,5,False,1183 1401 2760 278,▁she|▁dep|ended|▁the,round6
+depended,end_she,string,she depended.,,v4_piletrain_llama,61,False,1183 1401 2760 29889,▁she|▁dep|ended|.,round6
+depended,obj_they,string,they depended the,,v4_piletrain_llama,3,False,896 1401 2760 278,▁they|▁dep|ended|▁the,round6
+depended,end_they,string,they depended.,,v4_piletrain_llama,436,False,896 1401 2760 29889,▁they|▁dep|ended|.,round6
+depended,obj_He,string,He depended the,,v4_piletrain_llama,0,False,940 1401 2760 278,▁He|▁dep|ended|▁the,round6
+depended,end_He,string,He depended.,,v4_piletrain_llama,0,False,940 1401 2760 29889,▁He|▁dep|ended|.,round6
+depended,obj_She,string,She depended the,,v4_piletrain_llama,0,False,2296 1401 2760 278,▁She|▁dep|ended|▁the,round6
+depended,end_She,string,She depended.,,v4_piletrain_llama,0,False,2296 1401 2760 29889,▁She|▁dep|ended|.,round6
+depended,obj_They,string,They depended the,,v4_piletrain_llama,0,False,2688 1401 2760 278,▁They|▁dep|ended|▁the,round6
+depended,end_They,string,They depended.,,v4_piletrain_llama,0,False,2688 1401 2760 29889,▁They|▁dep|ended|.,round6
+depicted,obj_he,string,he depicted the,,v4_piletrain_llama,1453,False,540 1401 18186 278,▁he|▁dep|icted|▁the,round6
+depicted,end_he,string,he depicted.,,v4_piletrain_llama,210,False,540 1401 18186 29889,▁he|▁dep|icted|.,round6
+depicted,obj_she,string,she depicted the,,v4_piletrain_llama,281,False,1183 1401 18186 278,▁she|▁dep|icted|▁the,round6
+depicted,end_she,string,she depicted.,,v4_piletrain_llama,41,False,1183 1401 18186 29889,▁she|▁dep|icted|.,round6
+depicted,obj_they,string,they depicted the,,v4_piletrain_llama,787,False,896 1401 18186 278,▁they|▁dep|icted|▁the,round6
+depicted,end_they,string,they depicted.,,v4_piletrain_llama,464,False,896 1401 18186 29889,▁they|▁dep|icted|.,round6
+depicted,obj_He,string,He depicted the,,v4_piletrain_llama,573,False,940 1401 18186 278,▁He|▁dep|icted|▁the,round6
+depicted,end_He,string,He depicted.,,v4_piletrain_llama,0,False,940 1401 18186 29889,▁He|▁dep|icted|.,round6
+depicted,obj_She,string,She depicted the,,v4_piletrain_llama,112,False,2296 1401 18186 278,▁She|▁dep|icted|▁the,round6
+depicted,end_She,string,She depicted.,,v4_piletrain_llama,0,False,2296 1401 18186 29889,▁She|▁dep|icted|.,round6
+depicted,obj_They,string,They depicted the,,v4_piletrain_llama,319,False,2688 1401 18186 278,▁They|▁dep|icted|▁the,round6
+depicted,end_They,string,They depicted.,,v4_piletrain_llama,0,False,2688 1401 18186 29889,▁They|▁dep|icted|.,round6
+depopulated,overall,string,depopulated,,v4_piletrain_llama,34124,False,1401 459 7964,▁dep|op|ulated,round6
+depopulated,be_was,string,was depopulated,,v4_piletrain_llama,2662,False,471 1401 459 7964,▁was|▁dep|op|ulated,round6
+depopulated,be_were,string,were depopulated,,v4_piletrain_llama,1353,False,892 1401 459 7964,▁were|▁dep|op|ulated,round6
+depopulated,be_been,string,been depopulated,,v4_piletrain_llama,1273,False,1063 1401 459 7964,▁been|▁dep|op|ulated,round6
+depopulated,obj_he,string,he depopulated the,,v4_piletrain_llama,9,False,540 1401 459 7964 278,▁he|▁dep|op|ulated|▁the,round6
+depopulated,end_he,string,he depopulated.,,v4_piletrain_llama,1,False,540 1401 459 7964 29889,▁he|▁dep|op|ulated|.,round6
+depopulated,obj_she,string,she depopulated the,,v4_piletrain_llama,0,False,1183 1401 459 7964 278,▁she|▁dep|op|ulated|▁the,round6
+depopulated,end_she,string,she depopulated.,,v4_piletrain_llama,0,False,1183 1401 459 7964 29889,▁she|▁dep|op|ulated|.,round6
+depopulated,obj_they,string,they depopulated the,,v4_piletrain_llama,12,False,896 1401 459 7964 278,▁they|▁dep|op|ulated|▁the,round6
+depopulated,end_they,string,they depopulated.,,v4_piletrain_llama,1,False,896 1401 459 7964 29889,▁they|▁dep|op|ulated|.,round6
+depopulated,obj_He,string,He depopulated the,,v4_piletrain_llama,0,False,940 1401 459 7964 278,▁He|▁dep|op|ulated|▁the,round6
+depopulated,end_He,string,He depopulated.,,v4_piletrain_llama,0,False,940 1401 459 7964 29889,▁He|▁dep|op|ulated|.,round6
+depopulated,obj_She,string,She depopulated the,,v4_piletrain_llama,1,False,2296 1401 459 7964 278,▁She|▁dep|op|ulated|▁the,round6
+depopulated,end_She,string,She depopulated.,,v4_piletrain_llama,0,False,2296 1401 459 7964 29889,▁She|▁dep|op|ulated|.,round6
+depopulated,obj_They,string,They depopulated the,,v4_piletrain_llama,8,False,2688 1401 459 7964 278,▁They|▁dep|op|ulated|▁the,round6
+depopulated,end_They,string,They depopulated.,,v4_piletrain_llama,0,False,2688 1401 459 7964 29889,▁They|▁dep|op|ulated|.,round6
+desecrated,overall,string,desecrated,,v4_piletrain_llama,45544,False,553 687 29878 630,▁des|ec|r|ated,round6
+desecrated,be_was,string,was desecrated,,v4_piletrain_llama,2972,False,471 553 687 29878 630,▁was|▁des|ec|r|ated,round6
+desecrated,be_were,string,were desecrated,,v4_piletrain_llama,2096,False,892 553 687 29878 630,▁were|▁des|ec|r|ated,round6
+desecrated,be_been,string,been desecrated,,v4_piletrain_llama,3543,False,1063 553 687 29878 630,▁been|▁des|ec|r|ated,round6
+desecrated,obj_he,string,he desecrated the,,v4_piletrain_llama,184,False,540 553 687 29878 630 278,▁he|▁des|ec|r|ated|▁the,round6
+desecrated,end_he,string,he desecrated.,,v4_piletrain_llama,13,False,540 553 687 29878 630 29889,▁he|▁des|ec|r|ated|.,round6
+desecrated,obj_she,string,she desecrated the,,v4_piletrain_llama,38,False,1183 553 687 29878 630 278,▁she|▁des|ec|r|ated|▁the,round6
+desecrated,end_she,string,she desecrated.,,v4_piletrain_llama,1,False,1183 553 687 29878 630 29889,▁she|▁des|ec|r|ated|.,round6
+desecrated,obj_they,string,they desecrated the,,v4_piletrain_llama,179,False,896 553 687 29878 630 278,▁they|▁des|ec|r|ated|▁the,round6
+desecrated,end_they,string,they desecrated.,,v4_piletrain_llama,14,False,896 553 687 29878 630 29889,▁they|▁des|ec|r|ated|.,round6
+desecrated,obj_He,string,He desecrated the,,v4_piletrain_llama,55,False,940 553 687 29878 630 278,▁He|▁des|ec|r|ated|▁the,round6
+desecrated,end_He,string,He desecrated.,,v4_piletrain_llama,0,False,940 553 687 29878 630 29889,▁He|▁des|ec|r|ated|.,round6
+desecrated,obj_She,string,She desecrated the,,v4_piletrain_llama,8,False,2296 553 687 29878 630 278,▁She|▁des|ec|r|ated|▁the,round6
+desecrated,end_She,string,She desecrated.,,v4_piletrain_llama,0,False,2296 553 687 29878 630 29889,▁She|▁des|ec|r|ated|.,round6
+desecrated,obj_They,string,They desecrated the,,v4_piletrain_llama,64,False,2688 553 687 29878 630 278,▁They|▁des|ec|r|ated|▁the,round6
+desecrated,end_They,string,They desecrated.,,v4_piletrain_llama,0,False,2688 553 687 29878 630 29889,▁They|▁des|ec|r|ated|.,round6
+despaired,overall,string,despaired,,v4_piletrain_llama,53248,False,553 3274 2859,▁des|pa|ired,round6
+despaired,be_was,string,was despaired,,v4_piletrain_llama,1295,False,471 553 3274 2859,▁was|▁des|pa|ired,round6
+despaired,be_were,string,were despaired,,v4_piletrain_llama,69,False,892 553 3274 2859,▁were|▁des|pa|ired,round6
+despaired,be_been,string,been despaired,,v4_piletrain_llama,213,False,1063 553 3274 2859,▁been|▁des|pa|ired,round6
+despaired,obj_he,string,he despaired the,,v4_piletrain_llama,13,False,540 553 3274 2859 278,▁he|▁des|pa|ired|▁the,round6
+despaired,end_he,string,he despaired.,,v4_piletrain_llama,445,False,540 553 3274 2859 29889,▁he|▁des|pa|ired|.,round6
+despaired,obj_she,string,she despaired the,,v4_piletrain_llama,11,False,1183 553 3274 2859 278,▁she|▁des|pa|ired|▁the,round6
+despaired,end_she,string,she despaired.,,v4_piletrain_llama,241,False,1183 553 3274 2859 29889,▁she|▁des|pa|ired|.,round6
+despaired,obj_they,string,they despaired the,,v4_piletrain_llama,0,False,896 553 3274 2859 278,▁they|▁des|pa|ired|▁the,round6
+despaired,end_they,string,they despaired.,,v4_piletrain_llama,85,False,896 553 3274 2859 29889,▁they|▁des|pa|ired|.,round6
+despaired,obj_He,string,He despaired the,,v4_piletrain_llama,3,False,940 553 3274 2859 278,▁He|▁des|pa|ired|▁the,round6
+despaired,end_He,string,He despaired.,,v4_piletrain_llama,40,False,940 553 3274 2859 29889,▁He|▁des|pa|ired|.,round6
+despaired,obj_She,string,She despaired the,,v4_piletrain_llama,2,False,2296 553 3274 2859 278,▁She|▁des|pa|ired|▁the,round6
+despaired,end_She,string,She despaired.,,v4_piletrain_llama,24,False,2296 553 3274 2859 29889,▁She|▁des|pa|ired|.,round6
+despaired,obj_They,string,They despaired the,,v4_piletrain_llama,4,False,2688 553 3274 2859 278,▁They|▁des|pa|ired|▁the,round6
+despaired,end_They,string,They despaired.,,v4_piletrain_llama,11,False,2688 553 3274 2859 29889,▁They|▁des|pa|ired|.,round6
+detained,obj_he,string,he detained the,,v4_piletrain_llama,393,False,540 1439 7114 278,▁he|▁det|ained|▁the,round6
+detained,end_he,string,he detained.,,v4_piletrain_llama,55,False,540 1439 7114 29889,▁he|▁det|ained|.,round6
+detained,obj_she,string,she detained the,,v4_piletrain_llama,71,False,1183 1439 7114 278,▁she|▁det|ained|▁the,round6
+detained,end_she,string,she detained.,,v4_piletrain_llama,3,False,1183 1439 7114 29889,▁she|▁det|ained|.,round6
+detained,obj_they,string,they detained the,,v4_piletrain_llama,494,False,896 1439 7114 278,▁they|▁det|ained|▁the,round6
+detained,end_they,string,they detained.,,v4_piletrain_llama,118,False,896 1439 7114 29889,▁they|▁det|ained|.,round6
+detained,obj_He,string,He detained the,,v4_piletrain_llama,93,False,940 1439 7114 278,▁He|▁det|ained|▁the,round6
+detained,end_He,string,He detained.,,v4_piletrain_llama,1,False,940 1439 7114 29889,▁He|▁det|ained|.,round6
+detained,obj_She,string,She detained the,,v4_piletrain_llama,10,False,2296 1439 7114 278,▁She|▁det|ained|▁the,round6
+detained,end_She,string,She detained.,,v4_piletrain_llama,0,False,2296 1439 7114 29889,▁She|▁det|ained|.,round6
+detained,obj_They,string,They detained the,,v4_piletrain_llama,143,False,2688 1439 7114 278,▁They|▁det|ained|▁the,round6
+detained,end_They,string,They detained.,,v4_piletrain_llama,2,False,2688 1439 7114 29889,▁They|▁det|ained|.,round6
+deteriorated,overall,string,deteriorated,,v4_piletrain_llama,523667,False,270 1308 1611 630,▁d|eter|ior|ated,round6
+deteriorated,be_was,string,was deteriorated,,v4_piletrain_llama,2563,False,471 270 1308 1611 630,▁was|▁d|eter|ior|ated,round6
+deteriorated,be_were,string,were deteriorated,,v4_piletrain_llama,1058,False,892 270 1308 1611 630,▁were|▁d|eter|ior|ated,round6
+deteriorated,be_been,string,been deteriorated,,v4_piletrain_llama,1222,False,1063 270 1308 1611 630,▁been|▁d|eter|ior|ated,round6
+deteriorated,obj_he,string,he deteriorated the,,v4_piletrain_llama,3,False,540 270 1308 1611 630 278,▁he|▁d|eter|ior|ated|▁the,round6
+deteriorated,end_he,string,he deteriorated.,,v4_piletrain_llama,95,False,540 270 1308 1611 630 29889,▁he|▁d|eter|ior|ated|.,round6
+deteriorated,obj_she,string,she deteriorated the,,v4_piletrain_llama,10,False,1183 270 1308 1611 630 278,▁she|▁d|eter|ior|ated|▁the,round6
+deteriorated,end_she,string,she deteriorated.,,v4_piletrain_llama,57,False,1183 270 1308 1611 630 29889,▁she|▁d|eter|ior|ated|.,round6
+deteriorated,obj_they,string,they deteriorated the,,v4_piletrain_llama,6,False,896 270 1308 1611 630 278,▁they|▁d|eter|ior|ated|▁the,round6
+deteriorated,end_they,string,they deteriorated.,,v4_piletrain_llama,92,False,896 270 1308 1611 630 29889,▁they|▁d|eter|ior|ated|.,round6
+deteriorated,obj_He,string,He deteriorated the,,v4_piletrain_llama,2,False,940 270 1308 1611 630 278,▁He|▁d|eter|ior|ated|▁the,round6
+deteriorated,end_He,string,He deteriorated.,,v4_piletrain_llama,2,False,940 270 1308 1611 630 29889,▁He|▁d|eter|ior|ated|.,round6
+deteriorated,obj_She,string,She deteriorated the,,v4_piletrain_llama,5,False,2296 270 1308 1611 630 278,▁She|▁d|eter|ior|ated|▁the,round6
+deteriorated,end_She,string,She deteriorated.,,v4_piletrain_llama,0,False,2296 270 1308 1611 630 29889,▁She|▁d|eter|ior|ated|.,round6
+deteriorated,obj_They,string,They deteriorated the,,v4_piletrain_llama,1,False,2688 270 1308 1611 630 278,▁They|▁d|eter|ior|ated|▁the,round6
+deteriorated,end_They,string,They deteriorated.,,v4_piletrain_llama,1,False,2688 270 1308 1611 630 29889,▁They|▁d|eter|ior|ated|.,round6
+deveined,overall,string,deveined,,v4_piletrain_llama,23167,False,28542 1312,▁deve|ined,round6
+deveined,be_was,string,was deveined,,v4_piletrain_llama,2,False,471 28542 1312,▁was|▁deve|ined,round6
+deveined,be_were,string,were deveined,,v4_piletrain_llama,13,False,892 28542 1312,▁were|▁deve|ined,round6
+deveined,be_been,string,been deveined,,v4_piletrain_llama,66,False,1063 28542 1312,▁been|▁deve|ined,round6
+deveined,obj_he,string,he deveined the,,v4_piletrain_llama,2,False,540 28542 1312 278,▁he|▁deve|ined|▁the,round6
+deveined,end_he,string,he deveined.,,v4_piletrain_llama,0,False,540 28542 1312 29889,▁he|▁deve|ined|.,round6
+deveined,obj_she,string,she deveined the,,v4_piletrain_llama,0,False,1183 28542 1312 278,▁she|▁deve|ined|▁the,round6
+deveined,end_she,string,she deveined.,,v4_piletrain_llama,0,False,1183 28542 1312 29889,▁she|▁deve|ined|.,round6
+deveined,obj_they,string,they deveined the,,v4_piletrain_llama,0,False,896 28542 1312 278,▁they|▁deve|ined|▁the,round6
+deveined,end_they,string,they deveined.,,v4_piletrain_llama,0,False,896 28542 1312 29889,▁they|▁deve|ined|.,round6
+deveined,obj_He,string,He deveined the,,v4_piletrain_llama,0,False,940 28542 1312 278,▁He|▁deve|ined|▁the,round6
+deveined,end_He,string,He deveined.,,v4_piletrain_llama,0,False,940 28542 1312 29889,▁He|▁deve|ined|.,round6
+deveined,obj_She,string,She deveined the,,v4_piletrain_llama,0,False,2296 28542 1312 278,▁She|▁deve|ined|▁the,round6
+deveined,end_She,string,She deveined.,,v4_piletrain_llama,0,False,2296 28542 1312 29889,▁She|▁deve|ined|.,round6
+deveined,obj_They,string,They deveined the,,v4_piletrain_llama,0,False,2688 28542 1312 278,▁They|▁deve|ined|▁the,round6
+deveined,end_They,string,They deveined.,,v4_piletrain_llama,0,False,2688 28542 1312 29889,▁They|▁deve|ined|.,round6
+differed,overall,string,differed,,v4_piletrain_llama,1417617,False,1163 287,▁differ|ed,round6
+differed,be_was,string,was differed,,v4_piletrain_llama,661,False,471 1163 287,▁was|▁differ|ed,round6
+differed,be_were,string,were differed,,v4_piletrain_llama,866,False,892 1163 287,▁were|▁differ|ed,round6
+differed,be_been,string,been differed,,v4_piletrain_llama,62,False,1063 1163 287,▁been|▁differ|ed,round6
+differed,obj_he,string,he differed the,,v4_piletrain_llama,5,False,540 1163 287 278,▁he|▁differ|ed|▁the,round6
+differed,end_he,string,he differed.,,v4_piletrain_llama,69,False,540 1163 287 29889,▁he|▁differ|ed|.,round6
+differed,obj_she,string,she differed the,,v4_piletrain_llama,0,False,1183 1163 287 278,▁she|▁differ|ed|▁the,round6
+differed,end_she,string,she differed.,,v4_piletrain_llama,16,False,1183 1163 287 29889,▁she|▁differ|ed|.,round6
+differed,obj_they,string,they differed the,,v4_piletrain_llama,25,False,896 1163 287 278,▁they|▁differ|ed|▁the,round6
+differed,end_they,string,they differed.,,v4_piletrain_llama,1031,False,896 1163 287 29889,▁they|▁differ|ed|.,round6
+differed,obj_He,string,He differed the,,v4_piletrain_llama,1,False,940 1163 287 278,▁He|▁differ|ed|▁the,round6
+differed,end_He,string,He differed.,,v4_piletrain_llama,0,False,940 1163 287 29889,▁He|▁differ|ed|.,round6
+differed,obj_She,string,She differed the,,v4_piletrain_llama,0,False,2296 1163 287 278,▁She|▁differ|ed|▁the,round6
+differed,end_She,string,She differed.,,v4_piletrain_llama,0,False,2296 1163 287 29889,▁She|▁differ|ed|.,round6
+differed,obj_They,string,They differed the,,v4_piletrain_llama,0,False,2688 1163 287 278,▁They|▁differ|ed|▁the,round6
+differed,end_They,string,They differed.,,v4_piletrain_llama,8,False,2688 1163 287 29889,▁They|▁differ|ed|.,round6
+disagreed,overall,string,disagreed,,v4_piletrain_llama,623453,False,22941 276 287,▁disag|re|ed,round6
+disagreed,be_was,string,was disagreed,,v4_piletrain_llama,386,False,471 22941 276 287,▁was|▁disag|re|ed,round6
+disagreed,be_were,string,were disagreed,,v4_piletrain_llama,176,False,892 22941 276 287,▁were|▁disag|re|ed,round6
+disagreed,be_been,string,been disagreed,,v4_piletrain_llama,246,False,1063 22941 276 287,▁been|▁disag|re|ed,round6
+disagreed,obj_he,string,he disagreed the,,v4_piletrain_llama,19,False,540 22941 276 287 278,▁he|▁disag|re|ed|▁the,round6
+disagreed,end_he,string,he disagreed.,,v4_piletrain_llama,2473,False,540 22941 276 287 29889,▁he|▁disag|re|ed|.,round6
+disagreed,obj_she,string,she disagreed the,,v4_piletrain_llama,9,False,1183 22941 276 287 278,▁she|▁disag|re|ed|▁the,round6
+disagreed,end_she,string,she disagreed.,,v4_piletrain_llama,874,False,1183 22941 276 287 29889,▁she|▁disag|re|ed|.,round6
+disagreed,obj_they,string,they disagreed the,,v4_piletrain_llama,15,False,896 22941 276 287 278,▁they|▁disag|re|ed|▁the,round6
+disagreed,end_they,string,they disagreed.,,v4_piletrain_llama,1899,False,896 22941 276 287 29889,▁they|▁disag|re|ed|.,round6
+disagreed,obj_He,string,He disagreed the,,v4_piletrain_llama,6,False,940 22941 276 287 278,▁He|▁disag|re|ed|▁the,round6
+disagreed,end_He,string,He disagreed.,,v4_piletrain_llama,268,False,940 22941 276 287 29889,▁He|▁disag|re|ed|.,round6
+disagreed,obj_She,string,She disagreed the,,v4_piletrain_llama,2,False,2296 22941 276 287 278,▁She|▁disag|re|ed|▁the,round6
+disagreed,end_She,string,She disagreed.,,v4_piletrain_llama,157,False,2296 22941 276 287 29889,▁She|▁disag|re|ed|.,round6
+disagreed,obj_They,string,They disagreed the,,v4_piletrain_llama,2,False,2688 22941 276 287 278,▁They|▁disag|re|ed|▁the,round6
+disagreed,end_They,string,They disagreed.,,v4_piletrain_llama,89,False,2688 22941 276 287 29889,▁They|▁disag|re|ed|.,round6
+disparaged,overall,string,disparaged,,v4_piletrain_llama,51245,False,17508 4063,▁dispar|aged,round6
+disparaged,be_was,string,was disparaged,,v4_piletrain_llama,1084,False,471 17508 4063,▁was|▁dispar|aged,round6
+disparaged,be_were,string,were disparaged,,v4_piletrain_llama,637,False,892 17508 4063,▁were|▁dispar|aged,round6
+disparaged,be_been,string,been disparaged,,v4_piletrain_llama,1148,False,1063 17508 4063,▁been|▁dispar|aged,round6
+disparaged,obj_he,string,he disparaged the,,v4_piletrain_llama,470,False,540 17508 4063 278,▁he|▁dispar|aged|▁the,round6
+disparaged,end_he,string,he disparaged.,,v4_piletrain_llama,48,False,540 17508 4063 29889,▁he|▁dispar|aged|.,round6
+disparaged,obj_she,string,she disparaged the,,v4_piletrain_llama,82,False,1183 17508 4063 278,▁she|▁dispar|aged|▁the,round6
+disparaged,end_she,string,she disparaged.,,v4_piletrain_llama,6,False,1183 17508 4063 29889,▁she|▁dispar|aged|.,round6
+disparaged,obj_they,string,they disparaged the,,v4_piletrain_llama,115,False,896 17508 4063 278,▁they|▁dispar|aged|▁the,round6
+disparaged,end_they,string,they disparaged.,,v4_piletrain_llama,13,False,896 17508 4063 29889,▁they|▁dispar|aged|.,round6
+disparaged,obj_He,string,He disparaged the,,v4_piletrain_llama,184,False,940 17508 4063 278,▁He|▁dispar|aged|▁the,round6
+disparaged,end_He,string,He disparaged.,,v4_piletrain_llama,1,False,940 17508 4063 29889,▁He|▁dispar|aged|.,round6
+disparaged,obj_She,string,She disparaged the,,v4_piletrain_llama,14,False,2296 17508 4063 278,▁She|▁dispar|aged|▁the,round6
+disparaged,end_She,string,She disparaged.,,v4_piletrain_llama,0,False,2296 17508 4063 29889,▁She|▁dispar|aged|.,round6
+disparaged,obj_They,string,They disparaged the,,v4_piletrain_llama,26,False,2688 17508 4063 278,▁They|▁dispar|aged|▁the,round6
+disparaged,end_They,string,They disparaged.,,v4_piletrain_llama,0,False,2688 17508 4063 29889,▁They|▁dispar|aged|.,round6
+dispossessed,overall,string,dispossessed,,v4_piletrain_llama,75957,False,11549 29879 11517,▁dispos|s|essed,round6
+dispossessed,be_was,string,was dispossessed,,v4_piletrain_llama,2513,False,471 11549 29879 11517,▁was|▁dispos|s|essed,round6
+dispossessed,be_were,string,were dispossessed,,v4_piletrain_llama,3167,False,892 11549 29879 11517,▁were|▁dispos|s|essed,round6
+dispossessed,be_been,string,been dispossessed,,v4_piletrain_llama,3639,False,1063 11549 29879 11517,▁been|▁dispos|s|essed,round6
+dispossessed,obj_he,string,he dispossessed the,,v4_piletrain_llama,97,False,540 11549 29879 11517 278,▁he|▁dispos|s|essed|▁the,round6
+dispossessed,end_he,string,he dispossessed.,,v4_piletrain_llama,5,False,540 11549 29879 11517 29889,▁he|▁dispos|s|essed|.,round6
+dispossessed,obj_she,string,she dispossessed the,,v4_piletrain_llama,1,False,1183 11549 29879 11517 278,▁she|▁dispos|s|essed|▁the,round6
+dispossessed,end_she,string,she dispossessed.,,v4_piletrain_llama,0,False,1183 11549 29879 11517 29889,▁she|▁dispos|s|essed|.,round6
+dispossessed,obj_they,string,they dispossessed the,,v4_piletrain_llama,88,False,896 11549 29879 11517 278,▁they|▁dispos|s|essed|▁the,round6
+dispossessed,end_they,string,they dispossessed.,,v4_piletrain_llama,40,False,896 11549 29879 11517 29889,▁they|▁dispos|s|essed|.,round6
+dispossessed,obj_He,string,He dispossessed the,,v4_piletrain_llama,18,False,940 11549 29879 11517 278,▁He|▁dispos|s|essed|▁the,round6
+dispossessed,end_He,string,He dispossessed.,,v4_piletrain_llama,0,False,940 11549 29879 11517 29889,▁He|▁dispos|s|essed|.,round6
+dispossessed,obj_She,string,She dispossessed the,,v4_piletrain_llama,0,False,2296 11549 29879 11517 278,▁She|▁dispos|s|essed|▁the,round6
+dispossessed,end_She,string,She dispossessed.,,v4_piletrain_llama,0,False,2296 11549 29879 11517 29889,▁She|▁dispos|s|essed|.,round6
+dispossessed,obj_They,string,They dispossessed the,,v4_piletrain_llama,10,False,2688 11549 29879 11517 278,▁They|▁dispos|s|essed|▁the,round6
+dispossessed,end_They,string,They dispossessed.,,v4_piletrain_llama,0,False,2688 11549 29879 11517 29889,▁They|▁dispos|s|essed|.,round6
+electrocuted,overall,string,electrocuted,,v4_piletrain_llama,50815,False,3546 10198 3860,▁elect|roc|uted,round6
+electrocuted,be_was,string,was electrocuted,,v4_piletrain_llama,9064,False,471 3546 10198 3860,▁was|▁elect|roc|uted,round6
+electrocuted,be_were,string,were electrocuted,,v4_piletrain_llama,2378,False,892 3546 10198 3860,▁were|▁elect|roc|uted,round6
+electrocuted,be_been,string,been electrocuted,,v4_piletrain_llama,3544,False,1063 3546 10198 3860,▁been|▁elect|roc|uted,round6
+electrocuted,obj_he,string,he electrocuted the,,v4_piletrain_llama,10,False,540 3546 10198 3860 278,▁he|▁elect|roc|uted|▁the,round6
+electrocuted,end_he,string,he electrocuted.,,v4_piletrain_llama,1,False,540 3546 10198 3860 29889,▁he|▁elect|roc|uted|.,round6
+electrocuted,obj_she,string,she electrocuted the,,v4_piletrain_llama,4,False,1183 3546 10198 3860 278,▁she|▁elect|roc|uted|▁the,round6
+electrocuted,end_she,string,she electrocuted.,,v4_piletrain_llama,0,False,1183 3546 10198 3860 29889,▁she|▁elect|roc|uted|.,round6
+electrocuted,obj_they,string,they electrocuted the,,v4_piletrain_llama,119,False,896 3546 10198 3860 278,▁they|▁elect|roc|uted|▁the,round6
+electrocuted,end_they,string,they electrocuted.,,v4_piletrain_llama,0,False,896 3546 10198 3860 29889,▁they|▁elect|roc|uted|.,round6
+electrocuted,obj_He,string,He electrocuted the,,v4_piletrain_llama,1,False,940 3546 10198 3860 278,▁He|▁elect|roc|uted|▁the,round6
+electrocuted,end_He,string,He electrocuted.,,v4_piletrain_llama,0,False,940 3546 10198 3860 29889,▁He|▁elect|roc|uted|.,round6
+electrocuted,obj_She,string,She electrocuted the,,v4_piletrain_llama,3,False,2296 3546 10198 3860 278,▁She|▁elect|roc|uted|▁the,round6
+electrocuted,end_She,string,She electrocuted.,,v4_piletrain_llama,0,False,2296 3546 10198 3860 29889,▁She|▁elect|roc|uted|.,round6
+electrocuted,obj_They,string,They electrocuted the,,v4_piletrain_llama,0,False,2688 3546 10198 3860 278,▁They|▁elect|roc|uted|▁the,round6
+electrocuted,end_They,string,They electrocuted.,,v4_piletrain_llama,0,False,2688 3546 10198 3860 29889,▁They|▁elect|roc|uted|.,round6
+embezzled,overall,string,embezzled,,v4_piletrain_llama,45307,False,953 915 5617 839,▁em|be|zz|led,round6
+embezzled,be_was,string,was embezzled,,v4_piletrain_llama,991,False,471 953 915 5617 839,▁was|▁em|be|zz|led,round6
+embezzled,be_were,string,were embezzled,,v4_piletrain_llama,680,False,892 953 915 5617 839,▁were|▁em|be|zz|led,round6
+embezzled,be_been,string,been embezzled,,v4_piletrain_llama,2004,False,1063 953 915 5617 839,▁been|▁em|be|zz|led,round6
+embezzled,obj_he,string,he embezzled the,,v4_piletrain_llama,153,False,540 953 915 5617 839 278,▁he|▁em|be|zz|led|▁the,round6
+embezzled,end_he,string,he embezzled.,,v4_piletrain_llama,97,False,540 953 915 5617 839 29889,▁he|▁em|be|zz|led|.,round6
+embezzled,obj_she,string,she embezzled the,,v4_piletrain_llama,53,False,1183 953 915 5617 839 278,▁she|▁em|be|zz|led|▁the,round6
+embezzled,end_she,string,she embezzled.,,v4_piletrain_llama,41,False,1183 953 915 5617 839 29889,▁she|▁em|be|zz|led|.,round6
+embezzled,obj_they,string,they embezzled the,,v4_piletrain_llama,19,False,896 953 915 5617 839 278,▁they|▁em|be|zz|led|▁the,round6
+embezzled,end_they,string,they embezzled.,,v4_piletrain_llama,8,False,896 953 915 5617 839 29889,▁they|▁em|be|zz|led|.,round6
+embezzled,obj_He,string,He embezzled the,,v4_piletrain_llama,25,False,940 953 915 5617 839 278,▁He|▁em|be|zz|led|▁the,round6
+embezzled,end_He,string,He embezzled.,,v4_piletrain_llama,0,False,940 953 915 5617 839 29889,▁He|▁em|be|zz|led|.,round6
+embezzled,obj_She,string,She embezzled the,,v4_piletrain_llama,0,False,2296 953 915 5617 839 278,▁She|▁em|be|zz|led|▁the,round6
+embezzled,end_She,string,She embezzled.,,v4_piletrain_llama,0,False,2296 953 915 5617 839 29889,▁She|▁em|be|zz|led|.,round6
+embezzled,obj_They,string,They embezzled the,,v4_piletrain_llama,2,False,2688 953 915 5617 839 278,▁They|▁em|be|zz|led|▁the,round6
+embezzled,end_They,string,They embezzled.,,v4_piletrain_llama,1,False,2688 953 915 5617 839 29889,▁They|▁em|be|zz|led|.,round6
+encumbered,overall,string,encumbered,,v4_piletrain_llama,96852,False,2094 2807 287,▁enc|umber|ed,round6
+encumbered,be_was,string,was encumbered,,v4_piletrain_llama,6747,False,471 2094 2807 287,▁was|▁enc|umber|ed,round6
+encumbered,be_were,string,were encumbered,,v4_piletrain_llama,2556,False,892 2094 2807 287,▁were|▁enc|umber|ed,round6
+encumbered,be_been,string,been encumbered,,v4_piletrain_llama,1322,False,1063 2094 2807 287,▁been|▁enc|umber|ed,round6
+encumbered,obj_he,string,he encumbered the,,v4_piletrain_llama,27,False,540 2094 2807 287 278,▁he|▁enc|umber|ed|▁the,round6
+encumbered,end_he,string,he encumbered.,,v4_piletrain_llama,0,False,540 2094 2807 287 29889,▁he|▁enc|umber|ed|.,round6
+encumbered,obj_she,string,she encumbered the,,v4_piletrain_llama,17,False,1183 2094 2807 287 278,▁she|▁enc|umber|ed|▁the,round6
+encumbered,end_she,string,she encumbered.,,v4_piletrain_llama,0,False,1183 2094 2807 287 29889,▁she|▁enc|umber|ed|.,round6
+encumbered,obj_they,string,they encumbered the,,v4_piletrain_llama,43,False,896 2094 2807 287 278,▁they|▁enc|umber|ed|▁the,round6
+encumbered,end_they,string,they encumbered.,,v4_piletrain_llama,0,False,896 2094 2807 287 29889,▁they|▁enc|umber|ed|.,round6
+encumbered,obj_He,string,He encumbered the,,v4_piletrain_llama,3,False,940 2094 2807 287 278,▁He|▁enc|umber|ed|▁the,round6
+encumbered,end_He,string,He encumbered.,,v4_piletrain_llama,0,False,940 2094 2807 287 29889,▁He|▁enc|umber|ed|.,round6
+encumbered,obj_She,string,She encumbered the,,v4_piletrain_llama,0,False,2296 2094 2807 287 278,▁She|▁enc|umber|ed|▁the,round6
+encumbered,end_She,string,She encumbered.,,v4_piletrain_llama,0,False,2296 2094 2807 287 29889,▁She|▁enc|umber|ed|.,round6
+encumbered,obj_They,string,They encumbered the,,v4_piletrain_llama,4,False,2688 2094 2807 287 278,▁They|▁enc|umber|ed|▁the,round6
+encumbered,end_They,string,They encumbered.,,v4_piletrain_llama,0,False,2688 2094 2807 287 29889,▁They|▁enc|umber|ed|.,round6
+entombed,overall,string,entombed,,v4_piletrain_llama,39424,False,875 290 2580,▁ent|om|bed,round6
+entombed,be_was,string,was entombed,,v4_piletrain_llama,3877,False,471 875 290 2580,▁was|▁ent|om|bed,round6
+entombed,be_were,string,were entombed,,v4_piletrain_llama,2289,False,892 875 290 2580,▁were|▁ent|om|bed,round6
+entombed,be_been,string,been entombed,,v4_piletrain_llama,1644,False,1063 875 290 2580,▁been|▁ent|om|bed,round6
+entombed,obj_he,string,he entombed the,,v4_piletrain_llama,2,False,540 875 290 2580 278,▁he|▁ent|om|bed|▁the,round6
+entombed,end_he,string,he entombed.,,v4_piletrain_llama,0,False,540 875 290 2580 29889,▁he|▁ent|om|bed|.,round6
+entombed,obj_she,string,she entombed the,,v4_piletrain_llama,9,False,1183 875 290 2580 278,▁she|▁ent|om|bed|▁the,round6
+entombed,end_she,string,she entombed.,,v4_piletrain_llama,0,False,1183 875 290 2580 29889,▁she|▁ent|om|bed|.,round6
+entombed,obj_they,string,they entombed the,,v4_piletrain_llama,7,False,896 875 290 2580 278,▁they|▁ent|om|bed|▁the,round6
+entombed,end_they,string,they entombed.,,v4_piletrain_llama,6,False,896 875 290 2580 29889,▁they|▁ent|om|bed|.,round6
+entombed,obj_He,string,He entombed the,,v4_piletrain_llama,1,False,940 875 290 2580 278,▁He|▁ent|om|bed|▁the,round6
+entombed,end_He,string,He entombed.,,v4_piletrain_llama,0,False,940 875 290 2580 29889,▁He|▁ent|om|bed|.,round6
+entombed,obj_She,string,She entombed the,,v4_piletrain_llama,5,False,2296 875 290 2580 278,▁She|▁ent|om|bed|▁the,round6
+entombed,end_She,string,She entombed.,,v4_piletrain_llama,0,False,2296 875 290 2580 29889,▁She|▁ent|om|bed|.,round6
+entombed,obj_They,string,They entombed the,,v4_piletrain_llama,4,False,2688 875 290 2580 278,▁They|▁ent|om|bed|▁the,round6
+entombed,end_They,string,They entombed.,,v4_piletrain_llama,0,False,2688 875 290 2580 29889,▁They|▁ent|om|bed|.,round6
+envisioned,overall,string,envisioned,,v4_piletrain_llama,538268,False,427 4924 287,▁en|vision|ed,round6
+envisioned,be_was,string,was envisioned,,v4_piletrain_llama,17633,False,471 427 4924 287,▁was|▁en|vision|ed,round6
+envisioned,be_were,string,were envisioned,,v4_piletrain_llama,3312,False,892 427 4924 287,▁were|▁en|vision|ed,round6
+envisioned,be_been,string,been envisioned,,v4_piletrain_llama,6194,False,1063 427 4924 287,▁been|▁en|vision|ed,round6
+envisioned,obj_he,string,he envisioned the,,v4_piletrain_llama,2259,False,540 427 4924 287 278,▁he|▁en|vision|ed|▁the,round6
+envisioned,end_he,string,he envisioned.,,v4_piletrain_llama,1848,False,540 427 4924 287 29889,▁he|▁en|vision|ed|.,round6
+envisioned,obj_she,string,she envisioned the,,v4_piletrain_llama,653,False,1183 427 4924 287 278,▁she|▁en|vision|ed|▁the,round6
+envisioned,end_she,string,she envisioned.,,v4_piletrain_llama,509,False,1183 427 4924 287 29889,▁she|▁en|vision|ed|.,round6
+envisioned,obj_they,string,they envisioned the,,v4_piletrain_llama,589,False,896 427 4924 287 278,▁they|▁en|vision|ed|▁the,round6
+envisioned,end_they,string,they envisioned.,,v4_piletrain_llama,927,False,896 427 4924 287 29889,▁they|▁en|vision|ed|.,round6
+envisioned,obj_He,string,He envisioned the,,v4_piletrain_llama,1311,False,940 427 4924 287 278,▁He|▁en|vision|ed|▁the,round6
+envisioned,end_He,string,He envisioned.,,v4_piletrain_llama,6,False,940 427 4924 287 29889,▁He|▁en|vision|ed|.,round6
+envisioned,obj_She,string,She envisioned the,,v4_piletrain_llama,375,False,2296 427 4924 287 278,▁She|▁en|vision|ed|▁the,round6
+envisioned,end_She,string,She envisioned.,,v4_piletrain_llama,0,False,2296 427 4924 287 29889,▁She|▁en|vision|ed|.,round6
+envisioned,obj_They,string,They envisioned the,,v4_piletrain_llama,218,False,2688 427 4924 287 278,▁They|▁en|vision|ed|▁the,round6
+envisioned,end_They,string,They envisioned.,,v4_piletrain_llama,0,False,2688 427 4924 287 29889,▁They|▁en|vision|ed|.,round6
+evicted,overall,string,evicted,,v4_piletrain_llama,207436,False,3415 18186,▁ev|icted,round6
+evicted,be_was,string,was evicted,,v4_piletrain_llama,20719,False,471 3415 18186,▁was|▁ev|icted,round6
+evicted,be_were,string,were evicted,,v4_piletrain_llama,17213,False,892 3415 18186,▁were|▁ev|icted,round6
+evicted,be_been,string,been evicted,,v4_piletrain_llama,16327,False,1063 3415 18186,▁been|▁ev|icted,round6
+evicted,obj_he,string,he evicted the,,v4_piletrain_llama,147,False,540 3415 18186 278,▁he|▁ev|icted|▁the,round6
+evicted,end_he,string,he evicted.,,v4_piletrain_llama,11,False,540 3415 18186 29889,▁he|▁ev|icted|.,round6
+evicted,obj_she,string,she evicted the,,v4_piletrain_llama,41,False,1183 3415 18186 278,▁she|▁ev|icted|▁the,round6
+evicted,end_she,string,she evicted.,,v4_piletrain_llama,3,False,1183 3415 18186 29889,▁she|▁ev|icted|.,round6
+evicted,obj_they,string,they evicted the,,v4_piletrain_llama,174,False,896 3415 18186 278,▁they|▁ev|icted|▁the,round6
+evicted,end_they,string,they evicted.,,v4_piletrain_llama,6,False,896 3415 18186 29889,▁they|▁ev|icted|.,round6
+evicted,obj_He,string,He evicted the,,v4_piletrain_llama,38,False,940 3415 18186 278,▁He|▁ev|icted|▁the,round6
+evicted,end_He,string,He evicted.,,v4_piletrain_llama,0,False,940 3415 18186 29889,▁He|▁ev|icted|.,round6
+evicted,obj_She,string,She evicted the,,v4_piletrain_llama,13,False,2296 3415 18186 278,▁She|▁ev|icted|▁the,round6
+evicted,end_She,string,She evicted.,,v4_piletrain_llama,0,False,2296 3415 18186 29889,▁She|▁ev|icted|.,round6
+evicted,obj_They,string,They evicted the,,v4_piletrain_llama,35,False,2688 3415 18186 278,▁They|▁ev|icted|▁the,round6
+evicted,end_They,string,They evicted.,,v4_piletrain_llama,0,False,2688 3415 18186 29889,▁They|▁ev|icted|.,round6
+examined,overall,string,examined,,v4_piletrain_llama,9499827,False,4392 1312,▁exam|ined,round6
+examined,be_was,string,was examined,,v4_piletrain_llama,821669,False,471 4392 1312,▁was|▁exam|ined,round6
+examined,be_were,string,were examined,,v4_piletrain_llama,1277226,False,892 4392 1312,▁were|▁exam|ined,round6
+examined,be_been,string,been examined,,v4_piletrain_llama,245614,False,1063 4392 1312,▁been|▁exam|ined,round6
+examined,obj_he,string,he examined the,,v4_piletrain_llama,23652,False,540 4392 1312 278,▁he|▁exam|ined|▁the,round6
+examined,end_he,string,he examined.,,v4_piletrain_llama,806,False,540 4392 1312 29889,▁he|▁exam|ined|.,round6
+examined,obj_she,string,she examined the,,v4_piletrain_llama,7517,False,1183 4392 1312 278,▁she|▁exam|ined|▁the,round6
+examined,end_she,string,she examined.,,v4_piletrain_llama,181,False,1183 4392 1312 29889,▁she|▁exam|ined|.,round6
+examined,obj_they,string,they examined the,,v4_piletrain_llama,8419,False,896 4392 1312 278,▁they|▁exam|ined|▁the,round6
+examined,end_they,string,they examined.,,v4_piletrain_llama,1005,False,896 4392 1312 29889,▁they|▁exam|ined|.,round6
+examined,obj_He,string,He examined the,,v4_piletrain_llama,11621,False,940 4392 1312 278,▁He|▁exam|ined|▁the,round6
+examined,end_He,string,He examined.,,v4_piletrain_llama,3,False,940 4392 1312 29889,▁He|▁exam|ined|.,round6
+examined,obj_She,string,She examined the,,v4_piletrain_llama,4172,False,2296 4392 1312 278,▁She|▁exam|ined|▁the,round6
+examined,end_She,string,She examined.,,v4_piletrain_llama,2,False,2296 4392 1312 29889,▁She|▁exam|ined|.,round6
+examined,obj_They,string,They examined the,,v4_piletrain_llama,4869,False,2688 4392 1312 278,▁They|▁exam|ined|▁the,round6
+examined,end_They,string,They examined.,,v4_piletrain_llama,1,False,2688 4392 1312 29889,▁They|▁exam|ined|.,round6
+expunged,overall,string,expunged,,v4_piletrain_llama,76835,False,1518 686 287,▁exp|ung|ed,round6
+expunged,be_was,string,was expunged,,v4_piletrain_llama,4237,False,471 1518 686 287,▁was|▁exp|ung|ed,round6
+expunged,be_were,string,were expunged,,v4_piletrain_llama,2533,False,892 1518 686 287,▁were|▁exp|ung|ed,round6
+expunged,be_been,string,been expunged,,v4_piletrain_llama,8054,False,1063 1518 686 287,▁been|▁exp|ung|ed,round6
+expunged,obj_he,string,he expunged the,,v4_piletrain_llama,43,False,540 1518 686 287 278,▁he|▁exp|ung|ed|▁the,round6
+expunged,end_he,string,he expunged.,,v4_piletrain_llama,2,False,540 1518 686 287 29889,▁he|▁exp|ung|ed|.,round6
+expunged,obj_she,string,she expunged the,,v4_piletrain_llama,12,False,1183 1518 686 287 278,▁she|▁exp|ung|ed|▁the,round6
+expunged,end_she,string,she expunged.,,v4_piletrain_llama,2,False,1183 1518 686 287 29889,▁she|▁exp|ung|ed|.,round6
+expunged,obj_they,string,they expunged the,,v4_piletrain_llama,18,False,896 1518 686 287 278,▁they|▁exp|ung|ed|▁the,round6
+expunged,end_they,string,they expunged.,,v4_piletrain_llama,0,False,896 1518 686 287 29889,▁they|▁exp|ung|ed|.,round6
+expunged,obj_He,string,He expunged the,,v4_piletrain_llama,6,False,940 1518 686 287 278,▁He|▁exp|ung|ed|▁the,round6
+expunged,end_He,string,He expunged.,,v4_piletrain_llama,0,False,940 1518 686 287 29889,▁He|▁exp|ung|ed|.,round6
+expunged,obj_She,string,She expunged the,,v4_piletrain_llama,2,False,2296 1518 686 287 278,▁She|▁exp|ung|ed|▁the,round6
+expunged,end_She,string,She expunged.,,v4_piletrain_llama,0,False,2296 1518 686 287 29889,▁She|▁exp|ung|ed|.,round6
+expunged,obj_They,string,They expunged the,,v4_piletrain_llama,4,False,2688 1518 686 287 278,▁They|▁exp|ung|ed|▁the,round6
+expunged,end_They,string,They expunged.,,v4_piletrain_llama,0,False,2688 1518 686 287 29889,▁They|▁exp|ung|ed|.,round6
+extorted,overall,string,extorted,,v4_piletrain_llama,45160,False,1294 18054,▁ext|orted,round6
+extorted,be_was,string,was extorted,,v4_piletrain_llama,1789,False,471 1294 18054,▁was|▁ext|orted,round6
+extorted,be_were,string,were extorted,,v4_piletrain_llama,1019,False,892 1294 18054,▁were|▁ext|orted,round6
+extorted,be_been,string,been extorted,,v4_piletrain_llama,1652,False,1063 1294 18054,▁been|▁ext|orted,round6
+extorted,obj_he,string,he extorted the,,v4_piletrain_llama,95,False,540 1294 18054 278,▁he|▁ext|orted|▁the,round6
+extorted,end_he,string,he extorted.,,v4_piletrain_llama,20,False,540 1294 18054 29889,▁he|▁ext|orted|.,round6
+extorted,obj_she,string,she extorted the,,v4_piletrain_llama,3,False,1183 1294 18054 278,▁she|▁ext|orted|▁the,round6
+extorted,end_she,string,she extorted.,,v4_piletrain_llama,1,False,1183 1294 18054 29889,▁she|▁ext|orted|.,round6
+extorted,obj_they,string,they extorted the,,v4_piletrain_llama,35,False,896 1294 18054 278,▁they|▁ext|orted|▁the,round6
+extorted,end_they,string,they extorted.,,v4_piletrain_llama,9,False,896 1294 18054 29889,▁they|▁ext|orted|.,round6
+extorted,obj_He,string,He extorted the,,v4_piletrain_llama,16,False,940 1294 18054 278,▁He|▁ext|orted|▁the,round6
+extorted,end_He,string,He extorted.,,v4_piletrain_llama,1,False,940 1294 18054 29889,▁He|▁ext|orted|.,round6
+extorted,obj_She,string,She extorted the,,v4_piletrain_llama,2,False,2296 1294 18054 278,▁She|▁ext|orted|▁the,round6
+extorted,end_She,string,She extorted.,,v4_piletrain_llama,0,False,2296 1294 18054 29889,▁She|▁ext|orted|.,round6
+extorted,obj_They,string,They extorted the,,v4_piletrain_llama,14,False,2688 1294 18054 278,▁They|▁ext|orted|▁the,round6
+extorted,end_They,string,They extorted.,,v4_piletrain_llama,0,False,2688 1294 18054 29889,▁They|▁ext|orted|.,round6
+extradited,overall,string,extradited,,v4_piletrain_llama,92020,False,17541 328 1573,▁extr|ad|ited,round6
+extradited,be_was,string,was extradited,,v4_piletrain_llama,15461,False,471 17541 328 1573,▁was|▁extr|ad|ited,round6
+extradited,be_were,string,were extradited,,v4_piletrain_llama,2251,False,892 17541 328 1573,▁were|▁extr|ad|ited,round6
+extradited,be_been,string,been extradited,,v4_piletrain_llama,3574,False,1063 17541 328 1573,▁been|▁extr|ad|ited,round6
+extradited,obj_he,string,he extradited the,,v4_piletrain_llama,7,False,540 17541 328 1573 278,▁he|▁extr|ad|ited|▁the,round6
+extradited,end_he,string,he extradited.,,v4_piletrain_llama,1,False,540 17541 328 1573 29889,▁he|▁extr|ad|ited|.,round6
+extradited,obj_she,string,she extradited the,,v4_piletrain_llama,0,False,1183 17541 328 1573 278,▁she|▁extr|ad|ited|▁the,round6
+extradited,end_she,string,she extradited.,,v4_piletrain_llama,0,False,1183 17541 328 1573 29889,▁she|▁extr|ad|ited|.,round6
+extradited,obj_they,string,they extradited the,,v4_piletrain_llama,3,False,896 17541 328 1573 278,▁they|▁extr|ad|ited|▁the,round6
+extradited,end_they,string,they extradited.,,v4_piletrain_llama,0,False,896 17541 328 1573 29889,▁they|▁extr|ad|ited|.,round6
+extradited,obj_He,string,He extradited the,,v4_piletrain_llama,0,False,940 17541 328 1573 278,▁He|▁extr|ad|ited|▁the,round6
+extradited,end_He,string,He extradited.,,v4_piletrain_llama,0,False,940 17541 328 1573 29889,▁He|▁extr|ad|ited|.,round6
+extradited,obj_She,string,She extradited the,,v4_piletrain_llama,0,False,2296 17541 328 1573 278,▁She|▁extr|ad|ited|▁the,round6
+extradited,end_She,string,She extradited.,,v4_piletrain_llama,0,False,2296 17541 328 1573 29889,▁She|▁extr|ad|ited|.,round6
+extradited,obj_They,string,They extradited the,,v4_piletrain_llama,2,False,2688 17541 328 1573 278,▁They|▁extr|ad|ited|▁the,round6
+extradited,end_They,string,They extradited.,,v4_piletrain_llama,0,False,2688 17541 328 1573 29889,▁They|▁extr|ad|ited|.,round6
+frolicked,overall,string,frolicked,,v4_piletrain_llama,11300,False,14671 1406 287,▁fro|lick|ed,round6
+frolicked,be_was,string,was frolicked,,v4_piletrain_llama,0,False,471 14671 1406 287,▁was|▁fro|lick|ed,round6
+frolicked,be_were,string,were frolicked,,v4_piletrain_llama,11,False,892 14671 1406 287,▁were|▁fro|lick|ed,round6
+frolicked,be_been,string,been frolicked,,v4_piletrain_llama,0,False,1063 14671 1406 287,▁been|▁fro|lick|ed,round6
+frolicked,obj_he,string,he frolicked the,,v4_piletrain_llama,0,False,540 14671 1406 287 278,▁he|▁fro|lick|ed|▁the,round6
+frolicked,end_he,string,he frolicked.,,v4_piletrain_llama,3,False,540 14671 1406 287 29889,▁he|▁fro|lick|ed|.,round6
+frolicked,obj_she,string,she frolicked the,,v4_piletrain_llama,0,False,1183 14671 1406 287 278,▁she|▁fro|lick|ed|▁the,round6
+frolicked,end_she,string,she frolicked.,,v4_piletrain_llama,4,False,1183 14671 1406 287 29889,▁she|▁fro|lick|ed|.,round6
+frolicked,obj_they,string,they frolicked the,,v4_piletrain_llama,0,False,896 14671 1406 287 278,▁they|▁fro|lick|ed|▁the,round6
+frolicked,end_they,string,they frolicked.,,v4_piletrain_llama,36,False,896 14671 1406 287 29889,▁they|▁fro|lick|ed|.,round6
+frolicked,obj_He,string,He frolicked the,,v4_piletrain_llama,0,False,940 14671 1406 287 278,▁He|▁fro|lick|ed|▁the,round6
+frolicked,end_He,string,He frolicked.,,v4_piletrain_llama,0,False,940 14671 1406 287 29889,▁He|▁fro|lick|ed|.,round6
+frolicked,obj_She,string,She frolicked the,,v4_piletrain_llama,0,False,2296 14671 1406 287 278,▁She|▁fro|lick|ed|▁the,round6
+frolicked,end_She,string,She frolicked.,,v4_piletrain_llama,1,False,2296 14671 1406 287 29889,▁She|▁fro|lick|ed|.,round6
+frolicked,obj_They,string,They frolicked the,,v4_piletrain_llama,0,False,2688 14671 1406 287 278,▁They|▁fro|lick|ed|▁the,round6
+frolicked,end_They,string,They frolicked.,,v4_piletrain_llama,2,False,2688 14671 1406 287 29889,▁They|▁fro|lick|ed|.,round6
+frowned,overall,string,frowned,,v4_piletrain_llama,1057497,False,285 4708 287,▁f|rown|ed,round6
+frowned,be_was,string,was frowned,,v4_piletrain_llama,9437,False,471 285 4708 287,▁was|▁f|rown|ed,round6
+frowned,be_were,string,were frowned,,v4_piletrain_llama,3139,False,892 285 4708 287,▁were|▁f|rown|ed,round6
+frowned,be_been,string,been frowned,,v4_piletrain_llama,2502,False,1063 285 4708 287,▁been|▁f|rown|ed,round6
+frowned,obj_he,string,he frowned the,,v4_piletrain_llama,33,False,540 285 4708 287 278,▁he|▁f|rown|ed|▁the,round6
+frowned,end_he,string,he frowned.,,v4_piletrain_llama,9847,False,540 285 4708 287 29889,▁he|▁f|rown|ed|.,round6
+frowned,obj_she,string,she frowned the,,v4_piletrain_llama,20,False,1183 285 4708 287 278,▁she|▁f|rown|ed|▁the,round6
+frowned,end_she,string,she frowned.,,v4_piletrain_llama,7555,False,1183 285 4708 287 29889,▁she|▁f|rown|ed|.,round6
+frowned,obj_they,string,they frowned the,,v4_piletrain_llama,0,False,896 285 4708 287 278,▁they|▁f|rown|ed|▁the,round6
+frowned,end_they,string,they frowned.,,v4_piletrain_llama,64,False,896 285 4708 287 29889,▁they|▁f|rown|ed|.,round6
+frowned,obj_He,string,He frowned the,,v4_piletrain_llama,29,False,940 285 4708 287 278,▁He|▁f|rown|ed|▁the,round6
+frowned,end_He,string,He frowned.,,v4_piletrain_llama,21886,False,940 285 4708 287 29889,▁He|▁f|rown|ed|.,round6
+frowned,obj_She,string,She frowned the,,v4_piletrain_llama,20,False,2296 285 4708 287 278,▁She|▁f|rown|ed|▁the,round6
+frowned,end_She,string,She frowned.,,v4_piletrain_llama,17048,False,2296 285 4708 287 29889,▁She|▁f|rown|ed|.,round6
+frowned,obj_They,string,They frowned the,,v4_piletrain_llama,0,False,2688 285 4708 287 278,▁They|▁f|rown|ed|▁the,round6
+frowned,end_They,string,They frowned.,,v4_piletrain_llama,39,False,2688 285 4708 287 29889,▁They|▁f|rown|ed|.,round6
+gloried,overall,string,gloried,,v4_piletrain_llama,18938,False,3144 272 1000,▁gl|or|ied,round6
+gloried,be_was,string,was gloried,,v4_piletrain_llama,20,False,471 3144 272 1000,▁was|▁gl|or|ied,round6
+gloried,be_were,string,were gloried,,v4_piletrain_llama,11,False,892 3144 272 1000,▁were|▁gl|or|ied,round6
+gloried,be_been,string,been gloried,,v4_piletrain_llama,15,False,1063 3144 272 1000,▁been|▁gl|or|ied,round6
+gloried,obj_he,string,he gloried the,,v4_piletrain_llama,1,False,540 3144 272 1000 278,▁he|▁gl|or|ied|▁the,round6
+gloried,end_he,string,he gloried.,,v4_piletrain_llama,40,False,540 3144 272 1000 29889,▁he|▁gl|or|ied|.,round6
+gloried,obj_she,string,she gloried the,,v4_piletrain_llama,0,False,1183 3144 272 1000 278,▁she|▁gl|or|ied|▁the,round6
+gloried,end_she,string,she gloried.,,v4_piletrain_llama,22,False,1183 3144 272 1000 29889,▁she|▁gl|or|ied|.,round6
+gloried,obj_they,string,they gloried the,,v4_piletrain_llama,0,False,896 3144 272 1000 278,▁they|▁gl|or|ied|▁the,round6
+gloried,end_they,string,they gloried.,,v4_piletrain_llama,10,False,896 3144 272 1000 29889,▁they|▁gl|or|ied|.,round6
+gloried,obj_He,string,He gloried the,,v4_piletrain_llama,0,False,940 3144 272 1000 278,▁He|▁gl|or|ied|▁the,round6
+gloried,end_He,string,He gloried.,,v4_piletrain_llama,3,False,940 3144 272 1000 29889,▁He|▁gl|or|ied|.,round6
+gloried,obj_She,string,She gloried the,,v4_piletrain_llama,0,False,2296 3144 272 1000 278,▁She|▁gl|or|ied|▁the,round6
+gloried,end_She,string,She gloried.,,v4_piletrain_llama,5,False,2296 3144 272 1000 29889,▁She|▁gl|or|ied|.,round6
+gloried,obj_They,string,They gloried the,,v4_piletrain_llama,0,False,2688 3144 272 1000 278,▁They|▁gl|or|ied|▁the,round6
+gloried,end_They,string,They gloried.,,v4_piletrain_llama,0,False,2688 3144 272 1000 29889,▁They|▁gl|or|ied|.,round6
+hoarded,overall,string,hoarded,,v4_piletrain_llama,47885,False,5089 25600,▁ho|arded,round6
+hoarded,be_was,string,was hoarded,,v4_piletrain_llama,640,False,471 5089 25600,▁was|▁ho|arded,round6
+hoarded,be_were,string,were hoarded,,v4_piletrain_llama,728,False,892 5089 25600,▁were|▁ho|arded,round6
+hoarded,be_been,string,been hoarded,,v4_piletrain_llama,859,False,1063 5089 25600,▁been|▁ho|arded,round6
+hoarded,obj_he,string,he hoarded the,,v4_piletrain_llama,49,False,540 5089 25600 278,▁he|▁ho|arded|▁the,round6
+hoarded,end_he,string,he hoarded.,,v4_piletrain_llama,31,False,540 5089 25600 29889,▁he|▁ho|arded|.,round6
+hoarded,obj_she,string,she hoarded the,,v4_piletrain_llama,45,False,1183 5089 25600 278,▁she|▁ho|arded|▁the,round6
+hoarded,end_she,string,she hoarded.,,v4_piletrain_llama,15,False,1183 5089 25600 29889,▁she|▁ho|arded|.,round6
+hoarded,obj_they,string,they hoarded the,,v4_piletrain_llama,48,False,896 5089 25600 278,▁they|▁ho|arded|▁the,round6
+hoarded,end_they,string,they hoarded.,,v4_piletrain_llama,37,False,896 5089 25600 29889,▁they|▁ho|arded|.,round6
+hoarded,obj_He,string,He hoarded the,,v4_piletrain_llama,29,False,940 5089 25600 278,▁He|▁ho|arded|▁the,round6
+hoarded,end_He,string,He hoarded.,,v4_piletrain_llama,5,False,940 5089 25600 29889,▁He|▁ho|arded|.,round6
+hoarded,obj_She,string,She hoarded the,,v4_piletrain_llama,33,False,2296 5089 25600 278,▁She|▁ho|arded|▁the,round6
+hoarded,end_She,string,She hoarded.,,v4_piletrain_llama,1,False,2296 5089 25600 29889,▁She|▁ho|arded|.,round6
+hoarded,obj_They,string,They hoarded the,,v4_piletrain_llama,10,False,2688 5089 25600 278,▁They|▁ho|arded|▁the,round6
+hoarded,end_They,string,They hoarded.,,v4_piletrain_llama,2,False,2688 5089 25600 29889,▁They|▁ho|arded|.,round6
+hobnobbed,overall,string,hobnobbed,,v4_piletrain_llama,4530,False,298 711 29876 711 2580,▁h|ob|n|ob|bed,round6
+hobnobbed,be_was,string,was hobnobbed,,v4_piletrain_llama,2,False,471 298 711 29876 711 2580,▁was|▁h|ob|n|ob|bed,round6
+hobnobbed,be_were,string,were hobnobbed,,v4_piletrain_llama,0,False,892 298 711 29876 711 2580,▁were|▁h|ob|n|ob|bed,round6
+hobnobbed,be_been,string,been hobnobbed,,v4_piletrain_llama,0,False,1063 298 711 29876 711 2580,▁been|▁h|ob|n|ob|bed,round6
+hobnobbed,obj_he,string,he hobnobbed the,,v4_piletrain_llama,0,False,540 298 711 29876 711 2580 278,▁he|▁h|ob|n|ob|bed|▁the,round6
+hobnobbed,end_he,string,he hobnobbed.,,v4_piletrain_llama,4,False,540 298 711 29876 711 2580 29889,▁he|▁h|ob|n|ob|bed|.,round6
+hobnobbed,obj_she,string,she hobnobbed the,,v4_piletrain_llama,0,False,1183 298 711 29876 711 2580 278,▁she|▁h|ob|n|ob|bed|▁the,round6
+hobnobbed,end_she,string,she hobnobbed.,,v4_piletrain_llama,1,False,1183 298 711 29876 711 2580 29889,▁she|▁h|ob|n|ob|bed|.,round6
+hobnobbed,obj_they,string,they hobnobbed the,,v4_piletrain_llama,0,False,896 298 711 29876 711 2580 278,▁they|▁h|ob|n|ob|bed|▁the,round6
+hobnobbed,end_they,string,they hobnobbed.,,v4_piletrain_llama,0,False,896 298 711 29876 711 2580 29889,▁they|▁h|ob|n|ob|bed|.,round6
+hobnobbed,obj_He,string,He hobnobbed the,,v4_piletrain_llama,0,False,940 298 711 29876 711 2580 278,▁He|▁h|ob|n|ob|bed|▁the,round6
+hobnobbed,end_He,string,He hobnobbed.,,v4_piletrain_llama,0,False,940 298 711 29876 711 2580 29889,▁He|▁h|ob|n|ob|bed|.,round6
+hobnobbed,obj_She,string,She hobnobbed the,,v4_piletrain_llama,0,False,2296 298 711 29876 711 2580 278,▁She|▁h|ob|n|ob|bed|▁the,round6
+hobnobbed,end_She,string,She hobnobbed.,,v4_piletrain_llama,0,False,2296 298 711 29876 711 2580 29889,▁She|▁h|ob|n|ob|bed|.,round6
+hobnobbed,obj_They,string,They hobnobbed the,,v4_piletrain_llama,0,False,2688 298 711 29876 711 2580 278,▁They|▁h|ob|n|ob|bed|▁the,round6
+hobnobbed,end_They,string,They hobnobbed.,,v4_piletrain_llama,0,False,2688 298 711 29876 711 2580 29889,▁They|▁h|ob|n|ob|bed|.,round6
+honeymooned,overall,string,honeymooned,,v4_piletrain_llama,6470,False,298 650 962 6150 287,▁h|one|ym|oon|ed,round6
+honeymooned,be_was,string,was honeymooned,,v4_piletrain_llama,0,False,471 298 650 962 6150 287,▁was|▁h|one|ym|oon|ed,round6
+honeymooned,be_were,string,were honeymooned,,v4_piletrain_llama,0,False,892 298 650 962 6150 287,▁were|▁h|one|ym|oon|ed,round6
+honeymooned,be_been,string,been honeymooned,,v4_piletrain_llama,0,False,1063 298 650 962 6150 287,▁been|▁h|one|ym|oon|ed,round6
+honeymooned,obj_he,string,he honeymooned the,,v4_piletrain_llama,0,False,540 298 650 962 6150 287 278,▁he|▁h|one|ym|oon|ed|▁the,round6
+honeymooned,end_he,string,he honeymooned.,,v4_piletrain_llama,2,False,540 298 650 962 6150 287 29889,▁he|▁h|one|ym|oon|ed|.,round6
+honeymooned,obj_she,string,she honeymooned the,,v4_piletrain_llama,0,False,1183 298 650 962 6150 287 278,▁she|▁h|one|ym|oon|ed|▁the,round6
+honeymooned,end_she,string,she honeymooned.,,v4_piletrain_llama,0,False,1183 298 650 962 6150 287 29889,▁she|▁h|one|ym|oon|ed|.,round6
+honeymooned,obj_they,string,they honeymooned the,,v4_piletrain_llama,2,False,896 298 650 962 6150 287 278,▁they|▁h|one|ym|oon|ed|▁the,round6
+honeymooned,end_they,string,they honeymooned.,,v4_piletrain_llama,31,False,896 298 650 962 6150 287 29889,▁they|▁h|one|ym|oon|ed|.,round6
+honeymooned,obj_He,string,He honeymooned the,,v4_piletrain_llama,0,False,940 298 650 962 6150 287 278,▁He|▁h|one|ym|oon|ed|▁the,round6
+honeymooned,end_He,string,He honeymooned.,,v4_piletrain_llama,0,False,940 298 650 962 6150 287 29889,▁He|▁h|one|ym|oon|ed|.,round6
+honeymooned,obj_She,string,She honeymooned the,,v4_piletrain_llama,0,False,2296 298 650 962 6150 287 278,▁She|▁h|one|ym|oon|ed|▁the,round6
+honeymooned,end_She,string,She honeymooned.,,v4_piletrain_llama,0,False,2296 298 650 962 6150 287 29889,▁She|▁h|one|ym|oon|ed|.,round6
+honeymooned,obj_They,string,They honeymooned the,,v4_piletrain_llama,0,False,2688 298 650 962 6150 287 278,▁They|▁h|one|ym|oon|ed|▁the,round6
+honeymooned,end_They,string,They honeymooned.,,v4_piletrain_llama,2,False,2688 298 650 962 6150 287 29889,▁They|▁h|one|ym|oon|ed|.,round6
+hospitalized,overall,string,hospitalized,,v4_piletrain_llama,895526,False,13457 1891,▁hospital|ized,round6
+hospitalized,be_was,string,was hospitalized,,v4_piletrain_llama,143529,False,471 13457 1891,▁was|▁hospital|ized,round6
+hospitalized,be_were,string,were hospitalized,,v4_piletrain_llama,85980,False,892 13457 1891,▁were|▁hospital|ized,round6
+hospitalized,be_been,string,been hospitalized,,v4_piletrain_llama,56637,False,1063 13457 1891,▁been|▁hospital|ized,round6
+hospitalized,obj_he,string,he hospitalized the,,v4_piletrain_llama,15,False,540 13457 1891 278,▁he|▁hospital|ized|▁the,round6
+hospitalized,end_he,string,he hospitalized.,,v4_piletrain_llama,10,False,540 13457 1891 29889,▁he|▁hospital|ized|.,round6
+hospitalized,obj_she,string,she hospitalized the,,v4_piletrain_llama,1,False,1183 13457 1891 278,▁she|▁hospital|ized|▁the,round6
+hospitalized,end_she,string,she hospitalized.,,v4_piletrain_llama,4,False,1183 13457 1891 29889,▁she|▁hospital|ized|.,round6
+hospitalized,obj_they,string,they hospitalized the,,v4_piletrain_llama,6,False,896 13457 1891 278,▁they|▁hospital|ized|▁the,round6
+hospitalized,end_they,string,they hospitalized.,,v4_piletrain_llama,10,False,896 13457 1891 29889,▁they|▁hospital|ized|.,round6
+hospitalized,obj_He,string,He hospitalized the,,v4_piletrain_llama,8,False,940 13457 1891 278,▁He|▁hospital|ized|▁the,round6
+hospitalized,end_He,string,He hospitalized.,,v4_piletrain_llama,0,False,940 13457 1891 29889,▁He|▁hospital|ized|.,round6
+hospitalized,obj_She,string,She hospitalized the,,v4_piletrain_llama,0,False,2296 13457 1891 278,▁She|▁hospital|ized|▁the,round6
+hospitalized,end_She,string,She hospitalized.,,v4_piletrain_llama,0,False,2296 13457 1891 29889,▁She|▁hospital|ized|.,round6
+hospitalized,obj_They,string,They hospitalized the,,v4_piletrain_llama,5,False,2688 13457 1891 278,▁They|▁hospital|ized|▁the,round6
+hospitalized,end_They,string,They hospitalized.,,v4_piletrain_llama,0,False,2688 13457 1891 29889,▁They|▁hospital|ized|.,round6
+hungered,overall,string,hungered,,v4_piletrain_llama,23187,False,18757 14561,▁hung|ered,round6
+hungered,be_was,string,was hungered,,v4_piletrain_llama,83,False,471 18757 14561,▁was|▁hung|ered,round6
+hungered,be_were,string,were hungered,,v4_piletrain_llama,36,False,892 18757 14561,▁were|▁hung|ered,round6
+hungered,be_been,string,been hungered,,v4_piletrain_llama,17,False,1063 18757 14561,▁been|▁hung|ered,round6
+hungered,obj_he,string,he hungered the,,v4_piletrain_llama,0,False,540 18757 14561 278,▁he|▁hung|ered|▁the,round6
+hungered,end_he,string,he hungered.,,v4_piletrain_llama,199,False,540 18757 14561 29889,▁he|▁hung|ered|.,round6
+hungered,obj_she,string,she hungered the,,v4_piletrain_llama,3,False,1183 18757 14561 278,▁she|▁hung|ered|▁the,round6
+hungered,end_she,string,she hungered.,,v4_piletrain_llama,57,False,1183 18757 14561 29889,▁she|▁hung|ered|.,round6
+hungered,obj_they,string,they hungered the,,v4_piletrain_llama,0,False,896 18757 14561 278,▁they|▁hung|ered|▁the,round6
+hungered,end_they,string,they hungered.,,v4_piletrain_llama,36,False,896 18757 14561 29889,▁they|▁hung|ered|.,round6
+hungered,obj_He,string,He hungered the,,v4_piletrain_llama,0,False,940 18757 14561 278,▁He|▁hung|ered|▁the,round6
+hungered,end_He,string,He hungered.,,v4_piletrain_llama,16,False,940 18757 14561 29889,▁He|▁hung|ered|.,round6
+hungered,obj_She,string,She hungered the,,v4_piletrain_llama,0,False,2296 18757 14561 278,▁She|▁hung|ered|▁the,round6
+hungered,end_She,string,She hungered.,,v4_piletrain_llama,4,False,2296 18757 14561 29889,▁She|▁hung|ered|.,round6
+hungered,obj_They,string,They hungered the,,v4_piletrain_llama,0,False,2688 18757 14561 278,▁They|▁hung|ered|▁the,round6
+hungered,end_They,string,They hungered.,,v4_piletrain_llama,1,False,2688 18757 14561 29889,▁They|▁hung|ered|.,round6
+imaged,overall,string,imaged,,v4_piletrain_llama,796386,False,527 4063,▁im|aged,round6
+imaged,be_was,string,was imaged,,v4_piletrain_llama,50657,False,471 527 4063,▁was|▁im|aged,round6
+imaged,be_were,string,were imaged,,v4_piletrain_llama,180888,False,892 527 4063,▁were|▁im|aged,round6
+imaged,be_been,string,been imaged,,v4_piletrain_llama,10680,False,1063 527 4063,▁been|▁im|aged,round6
+imaged,obj_he,string,he imaged the,,v4_piletrain_llama,47,False,540 527 4063 278,▁he|▁im|aged|▁the,round6
+imaged,end_he,string,he imaged.,,v4_piletrain_llama,7,False,540 527 4063 29889,▁he|▁im|aged|.,round6
+imaged,obj_she,string,she imaged the,,v4_piletrain_llama,29,False,1183 527 4063 278,▁she|▁im|aged|▁the,round6
+imaged,end_she,string,she imaged.,,v4_piletrain_llama,10,False,1183 527 4063 29889,▁she|▁im|aged|.,round6
+imaged,obj_they,string,they imaged the,,v4_piletrain_llama,97,False,896 527 4063 278,▁they|▁im|aged|▁the,round6
+imaged,end_they,string,they imaged.,,v4_piletrain_llama,25,False,896 527 4063 29889,▁they|▁im|aged|.,round6
+imaged,obj_He,string,He imaged the,,v4_piletrain_llama,8,False,940 527 4063 278,▁He|▁im|aged|▁the,round6
+imaged,end_He,string,He imaged.,,v4_piletrain_llama,0,False,940 527 4063 29889,▁He|▁im|aged|.,round6
+imaged,obj_She,string,She imaged the,,v4_piletrain_llama,10,False,2296 527 4063 278,▁She|▁im|aged|▁the,round6
+imaged,end_She,string,She imaged.,,v4_piletrain_llama,0,False,2296 527 4063 29889,▁She|▁im|aged|.,round6
+imaged,obj_They,string,They imaged the,,v4_piletrain_llama,82,False,2688 527 4063 278,▁They|▁im|aged|▁the,round6
+imaged,end_They,string,They imaged.,,v4_piletrain_llama,0,False,2688 527 4063 29889,▁They|▁im|aged|.,round6
+institutionalized,overall,string,institutionalized,,v4_piletrain_llama,201766,False,12666 284 1891,▁institution|al|ized,round6
+institutionalized,be_was,string,was institutionalized,,v4_piletrain_llama,7594,False,471 12666 284 1891,▁was|▁institution|al|ized,round6
+institutionalized,be_were,string,were institutionalized,,v4_piletrain_llama,7283,False,892 12666 284 1891,▁were|▁institution|al|ized,round6
+institutionalized,be_been,string,been institutionalized,,v4_piletrain_llama,7322,False,1063 12666 284 1891,▁been|▁institution|al|ized,round6
+institutionalized,obj_he,string,he institutionalized the,,v4_piletrain_llama,40,False,540 12666 284 1891 278,▁he|▁institution|al|ized|▁the,round6
+institutionalized,end_he,string,he institutionalized.,,v4_piletrain_llama,3,False,540 12666 284 1891 29889,▁he|▁institution|al|ized|.,round6
+institutionalized,obj_she,string,she institutionalized the,,v4_piletrain_llama,3,False,1183 12666 284 1891 278,▁she|▁institution|al|ized|▁the,round6
+institutionalized,end_she,string,she institutionalized.,,v4_piletrain_llama,0,False,1183 12666 284 1891 29889,▁she|▁institution|al|ized|.,round6
+institutionalized,obj_they,string,they institutionalized the,,v4_piletrain_llama,22,False,896 12666 284 1891 278,▁they|▁institution|al|ized|▁the,round6
+institutionalized,end_they,string,they institutionalized.,,v4_piletrain_llama,8,False,896 12666 284 1891 29889,▁they|▁institution|al|ized|.,round6
+institutionalized,obj_He,string,He institutionalized the,,v4_piletrain_llama,30,False,940 12666 284 1891 278,▁He|▁institution|al|ized|▁the,round6
+institutionalized,end_He,string,He institutionalized.,,v4_piletrain_llama,0,False,940 12666 284 1891 29889,▁He|▁institution|al|ized|.,round6
+institutionalized,obj_She,string,She institutionalized the,,v4_piletrain_llama,0,False,2296 12666 284 1891 278,▁She|▁institution|al|ized|▁the,round6
+institutionalized,end_She,string,She institutionalized.,,v4_piletrain_llama,0,False,2296 12666 284 1891 29889,▁She|▁institution|al|ized|.,round6
+institutionalized,obj_They,string,They institutionalized the,,v4_piletrain_llama,19,False,2688 12666 284 1891 278,▁They|▁institution|al|ized|▁the,round6
+institutionalized,end_They,string,They institutionalized.,,v4_piletrain_llama,0,False,2688 12666 284 1891 29889,▁They|▁institution|al|ized|.,round6
+intervened,overall,string,intervened,,v4_piletrain_llama,409475,False,26314 287,▁interven|ed,round6
+intervened,be_was,string,was intervened,,v4_piletrain_llama,552,False,471 26314 287,▁was|▁interven|ed,round6
+intervened,be_were,string,were intervened,,v4_piletrain_llama,851,False,892 26314 287,▁were|▁interven|ed,round6
+intervened,be_been,string,been intervened,,v4_piletrain_llama,245,False,1063 26314 287,▁been|▁interven|ed,round6
+intervened,obj_he,string,he intervened the,,v4_piletrain_llama,14,False,540 26314 287 278,▁he|▁interven|ed|▁the,round6
+intervened,end_he,string,he intervened.,,v4_piletrain_llama,562,False,540 26314 287 29889,▁he|▁interven|ed|.,round6
+intervened,obj_she,string,she intervened the,,v4_piletrain_llama,6,False,1183 26314 287 278,▁she|▁interven|ed|▁the,round6
+intervened,end_she,string,she intervened.,,v4_piletrain_llama,271,False,1183 26314 287 29889,▁she|▁interven|ed|.,round6
+intervened,obj_they,string,they intervened the,,v4_piletrain_llama,11,False,896 26314 287 278,▁they|▁interven|ed|▁the,round6
+intervened,end_they,string,they intervened.,,v4_piletrain_llama,296,False,896 26314 287 29889,▁they|▁interven|ed|.,round6
+intervened,obj_He,string,He intervened the,,v4_piletrain_llama,2,False,940 26314 287 278,▁He|▁interven|ed|▁the,round6
+intervened,end_He,string,He intervened.,,v4_piletrain_llama,65,False,940 26314 287 29889,▁He|▁interven|ed|.,round6
+intervened,obj_She,string,She intervened the,,v4_piletrain_llama,0,False,2296 26314 287 278,▁She|▁interven|ed|▁the,round6
+intervened,end_She,string,She intervened.,,v4_piletrain_llama,10,False,2296 26314 287 29889,▁She|▁interven|ed|.,round6
+intervened,obj_They,string,They intervened the,,v4_piletrain_llama,0,False,2688 26314 287 278,▁They|▁interven|ed|▁the,round6
+intervened,end_They,string,They intervened.,,v4_piletrain_llama,5,False,2688 26314 287 29889,▁They|▁interven|ed|.,round6
+liberated,obj_he,string,he liberated the,,v4_piletrain_llama,315,False,540 7866 630 278,▁he|▁liber|ated|▁the,round6
+liberated,end_he,string,he liberated.,,v4_piletrain_llama,47,False,540 7866 630 29889,▁he|▁liber|ated|.,round6
+liberated,obj_she,string,she liberated the,,v4_piletrain_llama,56,False,1183 7866 630 278,▁she|▁liber|ated|▁the,round6
+liberated,end_she,string,she liberated.,,v4_piletrain_llama,7,False,1183 7866 630 29889,▁she|▁liber|ated|.,round6
+liberated,obj_they,string,they liberated the,,v4_piletrain_llama,460,False,896 7866 630 278,▁they|▁liber|ated|▁the,round6
+liberated,end_they,string,they liberated.,,v4_piletrain_llama,75,False,896 7866 630 29889,▁they|▁liber|ated|.,round6
+liberated,obj_He,string,He liberated the,,v4_piletrain_llama,93,False,940 7866 630 278,▁He|▁liber|ated|▁the,round6
+liberated,end_He,string,He liberated.,,v4_piletrain_llama,0,False,940 7866 630 29889,▁He|▁liber|ated|.,round6
+liberated,obj_She,string,She liberated the,,v4_piletrain_llama,24,False,2296 7866 630 278,▁She|▁liber|ated|▁the,round6
+liberated,end_She,string,She liberated.,,v4_piletrain_llama,0,False,2296 7866 630 29889,▁She|▁liber|ated|.,round6
+liberated,obj_They,string,They liberated the,,v4_piletrain_llama,48,False,2688 7866 630 278,▁They|▁liber|ated|▁the,round6
+liberated,end_They,string,They liberated.,,v4_piletrain_llama,0,False,2688 7866 630 29889,▁They|▁liber|ated|.,round6
+mauled,overall,string,mauled,,v4_piletrain_llama,61915,False,286 585 839,▁m|au|led,round6
+mauled,be_was,string,was mauled,,v4_piletrain_llama,7576,False,471 286 585 839,▁was|▁m|au|led,round6
+mauled,be_were,string,were mauled,,v4_piletrain_llama,1471,False,892 286 585 839,▁were|▁m|au|led,round6
+mauled,be_been,string,been mauled,,v4_piletrain_llama,3945,False,1063 286 585 839,▁been|▁m|au|led,round6
+mauled,obj_he,string,he mauled the,,v4_piletrain_llama,54,False,540 286 585 839 278,▁he|▁m|au|led|▁the,round6
+mauled,end_he,string,he mauled.,,v4_piletrain_llama,0,False,540 286 585 839 29889,▁he|▁m|au|led|.,round6
+mauled,obj_she,string,she mauled the,,v4_piletrain_llama,11,False,1183 286 585 839 278,▁she|▁m|au|led|▁the,round6
+mauled,end_she,string,she mauled.,,v4_piletrain_llama,0,False,1183 286 585 839 29889,▁she|▁m|au|led|.,round6
+mauled,obj_they,string,they mauled the,,v4_piletrain_llama,42,False,896 286 585 839 278,▁they|▁m|au|led|▁the,round6
+mauled,end_they,string,they mauled.,,v4_piletrain_llama,2,False,896 286 585 839 29889,▁they|▁m|au|led|.,round6
+mauled,obj_He,string,He mauled the,,v4_piletrain_llama,32,False,940 286 585 839 278,▁He|▁m|au|led|▁the,round6
+mauled,end_He,string,He mauled.,,v4_piletrain_llama,0,False,940 286 585 839 29889,▁He|▁m|au|led|.,round6
+mauled,obj_She,string,She mauled the,,v4_piletrain_llama,0,False,2296 286 585 839 278,▁She|▁m|au|led|▁the,round6
+mauled,end_She,string,She mauled.,,v4_piletrain_llama,0,False,2296 286 585 839 29889,▁She|▁m|au|led|.,round6
+mauled,obj_They,string,They mauled the,,v4_piletrain_llama,20,False,2688 286 585 839 278,▁They|▁m|au|led|▁the,round6
+mauled,end_They,string,They mauled.,,v4_piletrain_llama,1,False,2688 286 585 839 29889,▁They|▁m|au|led|.,round6
+mined,overall,string,mined,,v4_piletrain_llama,320415,False,286 1312,▁m|ined,round6
+mined,be_was,string,was mined,,v4_piletrain_llama,17948,False,471 286 1312,▁was|▁m|ined,round6
+mined,be_were,string,were mined,,v4_piletrain_llama,11245,False,892 286 1312,▁were|▁m|ined,round6
+mined,be_been,string,been mined,,v4_piletrain_llama,16998,False,1063 286 1312,▁been|▁m|ined,round6
+mined,obj_he,string,he mined the,,v4_piletrain_llama,178,False,540 286 1312 278,▁he|▁m|ined|▁the,round6
+mined,end_he,string,he mined.,,v4_piletrain_llama,46,False,540 286 1312 29889,▁he|▁m|ined|.,round6
+mined,obj_she,string,she mined the,,v4_piletrain_llama,36,False,1183 286 1312 278,▁she|▁m|ined|▁the,round6
+mined,end_she,string,she mined.,,v4_piletrain_llama,3,False,1183 286 1312 29889,▁she|▁m|ined|.,round6
+mined,obj_they,string,they mined the,,v4_piletrain_llama,307,False,896 286 1312 278,▁they|▁m|ined|▁the,round6
+mined,end_they,string,they mined.,,v4_piletrain_llama,176,False,896 286 1312 29889,▁they|▁m|ined|.,round6
+mined,obj_He,string,He mined the,,v4_piletrain_llama,66,False,940 286 1312 278,▁He|▁m|ined|▁the,round6
+mined,end_He,string,He mined.,,v4_piletrain_llama,0,False,940 286 1312 29889,▁He|▁m|ined|.,round6
+mined,obj_She,string,She mined the,,v4_piletrain_llama,25,False,2296 286 1312 278,▁She|▁m|ined|▁the,round6
+mined,end_She,string,She mined.,,v4_piletrain_llama,0,False,2296 286 1312 29889,▁She|▁m|ined|.,round6
+mined,obj_They,string,They mined the,,v4_piletrain_llama,137,False,2688 286 1312 278,▁They|▁m|ined|▁the,round6
+mined,end_They,string,They mined.,,v4_piletrain_llama,1,False,2688 286 1312 29889,▁They|▁m|ined|.,round6
+misquoted,overall,string,misquoted,,v4_piletrain_llama,30103,False,3984 339 5715,▁mis|qu|oted,round6
+misquoted,be_was,string,was misquoted,,v4_piletrain_llama,4401,False,471 3984 339 5715,▁was|▁mis|qu|oted,round6
+misquoted,be_were,string,were misquoted,,v4_piletrain_llama,516,False,892 3984 339 5715,▁were|▁mis|qu|oted,round6
+misquoted,be_been,string,been misquoted,,v4_piletrain_llama,3487,False,1063 3984 339 5715,▁been|▁mis|qu|oted,round6
+misquoted,obj_he,string,he misquoted the,,v4_piletrain_llama,65,False,540 3984 339 5715 278,▁he|▁mis|qu|oted|▁the,round6
+misquoted,end_he,string,he misquoted.,,v4_piletrain_llama,29,False,540 3984 339 5715 29889,▁he|▁mis|qu|oted|.,round6
+misquoted,obj_she,string,she misquoted the,,v4_piletrain_llama,17,False,1183 3984 339 5715 278,▁she|▁mis|qu|oted|▁the,round6
+misquoted,end_she,string,she misquoted.,,v4_piletrain_llama,8,False,1183 3984 339 5715 29889,▁she|▁mis|qu|oted|.,round6
+misquoted,obj_they,string,they misquoted the,,v4_piletrain_llama,16,False,896 3984 339 5715 278,▁they|▁mis|qu|oted|▁the,round6
+misquoted,end_they,string,they misquoted.,,v4_piletrain_llama,2,False,896 3984 339 5715 29889,▁they|▁mis|qu|oted|.,round6
+misquoted,obj_He,string,He misquoted the,,v4_piletrain_llama,10,False,940 3984 339 5715 278,▁He|▁mis|qu|oted|▁the,round6
+misquoted,end_He,string,He misquoted.,,v4_piletrain_llama,0,False,940 3984 339 5715 29889,▁He|▁mis|qu|oted|.,round6
+misquoted,obj_She,string,She misquoted the,,v4_piletrain_llama,1,False,2296 3984 339 5715 278,▁She|▁mis|qu|oted|▁the,round6
+misquoted,end_She,string,She misquoted.,,v4_piletrain_llama,0,False,2296 3984 339 5715 29889,▁She|▁mis|qu|oted|.,round6
+misquoted,obj_They,string,They misquoted the,,v4_piletrain_llama,2,False,2688 3984 339 5715 278,▁They|▁mis|qu|oted|▁the,round6
+misquoted,end_They,string,They misquoted.,,v4_piletrain_llama,0,False,2688 3984 339 5715 29889,▁They|▁mis|qu|oted|.,round6
+moseyed,overall,string,moseyed,,v4_piletrain_llama,5307,False,286 852 28133,▁m|ose|yed,round6
+moseyed,be_was,string,was moseyed,,v4_piletrain_llama,0,False,471 286 852 28133,▁was|▁m|ose|yed,round6
+moseyed,be_were,string,were moseyed,,v4_piletrain_llama,0,False,892 286 852 28133,▁were|▁m|ose|yed,round6
+moseyed,be_been,string,been moseyed,,v4_piletrain_llama,0,False,1063 286 852 28133,▁been|▁m|ose|yed,round6
+moseyed,obj_he,string,he moseyed the,,v4_piletrain_llama,0,False,540 286 852 28133 278,▁he|▁m|ose|yed|▁the,round6
+moseyed,end_he,string,he moseyed.,,v4_piletrain_llama,5,False,540 286 852 28133 29889,▁he|▁m|ose|yed|.,round6
+moseyed,obj_she,string,she moseyed the,,v4_piletrain_llama,0,False,1183 286 852 28133 278,▁she|▁m|ose|yed|▁the,round6
+moseyed,end_she,string,she moseyed.,,v4_piletrain_llama,0,False,1183 286 852 28133 29889,▁she|▁m|ose|yed|.,round6
+moseyed,obj_they,string,they moseyed the,,v4_piletrain_llama,0,False,896 286 852 28133 278,▁they|▁m|ose|yed|▁the,round6
+moseyed,end_they,string,they moseyed.,,v4_piletrain_llama,0,False,896 286 852 28133 29889,▁they|▁m|ose|yed|.,round6
+moseyed,obj_He,string,He moseyed the,,v4_piletrain_llama,0,False,940 286 852 28133 278,▁He|▁m|ose|yed|▁the,round6
+moseyed,end_He,string,He moseyed.,,v4_piletrain_llama,0,False,940 286 852 28133 29889,▁He|▁m|ose|yed|.,round6
+moseyed,obj_She,string,She moseyed the,,v4_piletrain_llama,0,False,2296 286 852 28133 278,▁She|▁m|ose|yed|▁the,round6
+moseyed,end_She,string,She moseyed.,,v4_piletrain_llama,1,False,2296 286 852 28133 29889,▁She|▁m|ose|yed|.,round6
+moseyed,obj_They,string,They moseyed the,,v4_piletrain_llama,0,False,2688 286 852 28133 278,▁They|▁m|ose|yed|▁the,round6
+moseyed,end_They,string,They moseyed.,,v4_piletrain_llama,0,False,2688 286 852 28133 29889,▁They|▁m|ose|yed|.,round6
+nauseated,overall,string,nauseated,,v4_piletrain_llama,48654,False,302 1071 630,▁n|ause|ated,round6
+nauseated,be_was,string,was nauseated,,v4_piletrain_llama,2324,False,471 302 1071 630,▁was|▁n|ause|ated,round6
+nauseated,be_were,string,were nauseated,,v4_piletrain_llama,374,False,892 302 1071 630,▁were|▁n|ause|ated,round6
+nauseated,be_been,string,been nauseated,,v4_piletrain_llama,384,False,1063 302 1071 630,▁been|▁n|ause|ated,round6
+nauseated,obj_he,string,he nauseated the,,v4_piletrain_llama,5,False,540 302 1071 630 278,▁he|▁n|ause|ated|▁the,round6
+nauseated,end_he,string,he nauseated.,,v4_piletrain_llama,0,False,540 302 1071 630 29889,▁he|▁n|ause|ated|.,round6
+nauseated,obj_she,string,she nauseated the,,v4_piletrain_llama,0,False,1183 302 1071 630 278,▁she|▁n|ause|ated|▁the,round6
+nauseated,end_she,string,she nauseated.,,v4_piletrain_llama,0,False,1183 302 1071 630 29889,▁she|▁n|ause|ated|.,round6
+nauseated,obj_they,string,they nauseated the,,v4_piletrain_llama,0,False,896 302 1071 630 278,▁they|▁n|ause|ated|▁the,round6
+nauseated,end_they,string,they nauseated.,,v4_piletrain_llama,0,False,896 302 1071 630 29889,▁they|▁n|ause|ated|.,round6
+nauseated,obj_He,string,He nauseated the,,v4_piletrain_llama,0,False,940 302 1071 630 278,▁He|▁n|ause|ated|▁the,round6
+nauseated,end_He,string,He nauseated.,,v4_piletrain_llama,0,False,940 302 1071 630 29889,▁He|▁n|ause|ated|.,round6
+nauseated,obj_She,string,She nauseated the,,v4_piletrain_llama,0,False,2296 302 1071 630 278,▁She|▁n|ause|ated|▁the,round6
+nauseated,end_She,string,She nauseated.,,v4_piletrain_llama,0,False,2296 302 1071 630 29889,▁She|▁n|ause|ated|.,round6
+nauseated,obj_They,string,They nauseated the,,v4_piletrain_llama,1,False,2688 302 1071 630 278,▁They|▁n|ause|ated|▁the,round6
+nauseated,end_They,string,They nauseated.,,v4_piletrain_llama,0,False,2688 302 1071 630 29889,▁They|▁n|ause|ated|.,round6
+obeyed,overall,string,obeyed,,v4_piletrain_llama,421060,False,26449 287,▁obey|ed,round6
+obeyed,be_was,string,was obeyed,,v4_piletrain_llama,6951,False,471 26449 287,▁was|▁obey|ed,round6
+obeyed,be_were,string,were obeyed,,v4_piletrain_llama,3603,False,892 26449 287,▁were|▁obey|ed,round6
+obeyed,be_been,string,been obeyed,,v4_piletrain_llama,3635,False,1063 26449 287,▁been|▁obey|ed,round6
+obeyed,obj_he,string,he obeyed the,,v4_piletrain_llama,2461,False,540 26449 287 278,▁he|▁obey|ed|▁the,round6
+obeyed,end_he,string,he obeyed.,,v4_piletrain_llama,3020,False,540 26449 287 29889,▁he|▁obey|ed|.,round6
+obeyed,obj_she,string,she obeyed the,,v4_piletrain_llama,806,False,1183 26449 287 278,▁she|▁obey|ed|▁the,round6
+obeyed,end_she,string,she obeyed.,,v4_piletrain_llama,2252,False,1183 26449 287 29889,▁she|▁obey|ed|.,round6
+obeyed,obj_they,string,they obeyed the,,v4_piletrain_llama,1901,False,896 26449 287 278,▁they|▁obey|ed|▁the,round6
+obeyed,end_they,string,they obeyed.,,v4_piletrain_llama,1834,False,896 26449 287 29889,▁they|▁obey|ed|.,round6
+obeyed,obj_He,string,He obeyed the,,v4_piletrain_llama,774,False,940 26449 287 278,▁He|▁obey|ed|▁the,round6
+obeyed,end_He,string,He obeyed.,,v4_piletrain_llama,583,False,940 26449 287 29889,▁He|▁obey|ed|.,round6
+obeyed,obj_She,string,She obeyed the,,v4_piletrain_llama,210,False,2296 26449 287 278,▁She|▁obey|ed|▁the,round6
+obeyed,end_She,string,She obeyed.,,v4_piletrain_llama,412,False,2296 26449 287 29889,▁She|▁obey|ed|.,round6
+obeyed,obj_They,string,They obeyed the,,v4_piletrain_llama,442,False,2688 26449 287 278,▁They|▁obey|ed|▁the,round6
+obeyed,end_They,string,They obeyed.,,v4_piletrain_llama,286,False,2688 26449 287 29889,▁They|▁obey|ed|.,round6
+obstructed,overall,string,obstructed,,v4_piletrain_llama,286620,False,704 4984 287,▁ob|struct|ed,round6
+obstructed,be_was,string,was obstructed,,v4_piletrain_llama,11563,False,471 704 4984 287,▁was|▁ob|struct|ed,round6
+obstructed,be_were,string,were obstructed,,v4_piletrain_llama,3408,False,892 704 4984 287,▁were|▁ob|struct|ed,round6
+obstructed,be_been,string,been obstructed,,v4_piletrain_llama,3412,False,1063 704 4984 287,▁been|▁ob|struct|ed,round6
+obstructed,obj_he,string,he obstructed the,,v4_piletrain_llama,351,False,540 704 4984 287 278,▁he|▁ob|struct|ed|▁the,round6
+obstructed,end_he,string,he obstructed.,,v4_piletrain_llama,23,False,540 704 4984 287 29889,▁he|▁ob|struct|ed|.,round6
+obstructed,obj_she,string,she obstructed the,,v4_piletrain_llama,47,False,1183 704 4984 287 278,▁she|▁ob|struct|ed|▁the,round6
+obstructed,end_she,string,she obstructed.,,v4_piletrain_llama,11,False,1183 704 4984 287 29889,▁she|▁ob|struct|ed|.,round6
+obstructed,obj_they,string,they obstructed the,,v4_piletrain_llama,279,False,896 704 4984 287 278,▁they|▁ob|struct|ed|▁the,round6
+obstructed,end_they,string,they obstructed.,,v4_piletrain_llama,20,False,896 704 4984 287 29889,▁they|▁ob|struct|ed|.,round6
+obstructed,obj_He,string,He obstructed the,,v4_piletrain_llama,18,False,940 704 4984 287 278,▁He|▁ob|struct|ed|▁the,round6
+obstructed,end_He,string,He obstructed.,,v4_piletrain_llama,0,False,940 704 4984 287 29889,▁He|▁ob|struct|ed|.,round6
+obstructed,obj_She,string,She obstructed the,,v4_piletrain_llama,6,False,2296 704 4984 287 278,▁She|▁ob|struct|ed|▁the,round6
+obstructed,end_She,string,She obstructed.,,v4_piletrain_llama,0,False,2296 704 4984 287 29889,▁She|▁ob|struct|ed|.,round6
+obstructed,obj_They,string,They obstructed the,,v4_piletrain_llama,74,False,2688 704 4984 287 278,▁They|▁ob|struct|ed|▁the,round6
+obstructed,end_They,string,They obstructed.,,v4_piletrain_llama,1,False,2688 704 4984 287 29889,▁They|▁ob|struct|ed|.,round6
+overawed,overall,string,overawed,,v4_piletrain_llama,18869,False,975 1450 287,▁over|aw|ed,round6
+overawed,be_was,string,was overawed,,v4_piletrain_llama,1216,False,471 975 1450 287,▁was|▁over|aw|ed,round6
+overawed,be_were,string,were overawed,,v4_piletrain_llama,812,False,892 975 1450 287,▁were|▁over|aw|ed,round6
+overawed,be_been,string,been overawed,,v4_piletrain_llama,531,False,1063 975 1450 287,▁been|▁over|aw|ed,round6
+overawed,obj_he,string,he overawed the,,v4_piletrain_llama,43,False,540 975 1450 287 278,▁he|▁over|aw|ed|▁the,round6
+overawed,end_he,string,he overawed.,,v4_piletrain_llama,0,False,540 975 1450 287 29889,▁he|▁over|aw|ed|.,round6
+overawed,obj_she,string,she overawed the,,v4_piletrain_llama,1,False,1183 975 1450 287 278,▁she|▁over|aw|ed|▁the,round6
+overawed,end_she,string,she overawed.,,v4_piletrain_llama,0,False,1183 975 1450 287 29889,▁she|▁over|aw|ed|.,round6
+overawed,obj_they,string,they overawed the,,v4_piletrain_llama,11,False,896 975 1450 287 278,▁they|▁over|aw|ed|▁the,round6
+overawed,end_they,string,they overawed.,,v4_piletrain_llama,0,False,896 975 1450 287 29889,▁they|▁over|aw|ed|.,round6
+overawed,obj_He,string,He overawed the,,v4_piletrain_llama,11,False,940 975 1450 287 278,▁He|▁over|aw|ed|▁the,round6
+overawed,end_He,string,He overawed.,,v4_piletrain_llama,0,False,940 975 1450 287 29889,▁He|▁over|aw|ed|.,round6
+overawed,obj_She,string,She overawed the,,v4_piletrain_llama,0,False,2296 975 1450 287 278,▁She|▁over|aw|ed|▁the,round6
+overawed,end_She,string,She overawed.,,v4_piletrain_llama,0,False,2296 975 1450 287 29889,▁She|▁over|aw|ed|.,round6
+overawed,obj_They,string,They overawed the,,v4_piletrain_llama,0,False,2688 975 1450 287 278,▁They|▁over|aw|ed|▁the,round6
+overawed,end_They,string,They overawed.,,v4_piletrain_llama,0,False,2688 975 1450 287 29889,▁They|▁over|aw|ed|.,round6
+peeled,overall,string,peeled,,v4_piletrain_llama,836310,False,1236 29872 839,▁pe|e|led,round6
+peeled,be_was,string,was peeled,,v4_piletrain_llama,9591,False,471 1236 29872 839,▁was|▁pe|e|led,round6
+peeled,be_were,string,were peeled,,v4_piletrain_llama,6191,False,892 1236 29872 839,▁were|▁pe|e|led,round6
+peeled,be_been,string,been peeled,,v4_piletrain_llama,5793,False,1063 1236 29872 839,▁been|▁pe|e|led,round6
+peeled,obj_he,string,he peeled the,,v4_piletrain_llama,1255,False,540 1236 29872 839 278,▁he|▁pe|e|led|▁the,round6
+peeled,end_he,string,he peeled.,,v4_piletrain_llama,15,False,540 1236 29872 839 29889,▁he|▁pe|e|led|.,round6
+peeled,obj_she,string,she peeled the,,v4_piletrain_llama,949,False,1183 1236 29872 839 278,▁she|▁pe|e|led|▁the,round6
+peeled,end_she,string,she peeled.,,v4_piletrain_llama,12,False,1183 1236 29872 839 29889,▁she|▁pe|e|led|.,round6
+peeled,obj_they,string,they peeled the,,v4_piletrain_llama,214,False,896 1236 29872 839 278,▁they|▁pe|e|led|▁the,round6
+peeled,end_they,string,they peeled.,,v4_piletrain_llama,12,False,896 1236 29872 839 29889,▁they|▁pe|e|led|.,round6
+peeled,obj_He,string,He peeled the,,v4_piletrain_llama,860,False,940 1236 29872 839 278,▁He|▁pe|e|led|▁the,round6
+peeled,end_He,string,He peeled.,,v4_piletrain_llama,1,False,940 1236 29872 839 29889,▁He|▁pe|e|led|.,round6
+peeled,obj_She,string,She peeled the,,v4_piletrain_llama,663,False,2296 1236 29872 839 278,▁She|▁pe|e|led|▁the,round6
+peeled,end_She,string,She peeled.,,v4_piletrain_llama,0,False,2296 1236 29872 839 29889,▁She|▁pe|e|led|.,round6
+peeled,obj_They,string,They peeled the,,v4_piletrain_llama,69,False,2688 1236 29872 839 278,▁They|▁pe|e|led|▁the,round6
+peeled,end_They,string,They peeled.,,v4_piletrain_llama,0,False,2688 1236 29872 839 29889,▁They|▁pe|e|led|.,round6
+pencilled,overall,string,pencilled,,v4_piletrain_llama,24778,False,282 3977 24455,▁p|enc|illed,round6
+pencilled,be_was,string,was pencilled,,v4_piletrain_llama,1067,False,471 282 3977 24455,▁was|▁p|enc|illed,round6
+pencilled,be_were,string,were pencilled,,v4_piletrain_llama,329,False,892 282 3977 24455,▁were|▁p|enc|illed,round6
+pencilled,be_been,string,been pencilled,,v4_piletrain_llama,1165,False,1063 282 3977 24455,▁been|▁p|enc|illed,round6
+pencilled,obj_he,string,he pencilled the,,v4_piletrain_llama,58,False,540 282 3977 24455 278,▁he|▁p|enc|illed|▁the,round6
+pencilled,end_he,string,he pencilled.,,v4_piletrain_llama,0,False,540 282 3977 24455 29889,▁he|▁p|enc|illed|.,round6
+pencilled,obj_she,string,she pencilled the,,v4_piletrain_llama,3,False,1183 282 3977 24455 278,▁she|▁p|enc|illed|▁the,round6
+pencilled,end_she,string,she pencilled.,,v4_piletrain_llama,0,False,1183 282 3977 24455 29889,▁she|▁p|enc|illed|.,round6
+pencilled,obj_they,string,they pencilled the,,v4_piletrain_llama,3,False,896 282 3977 24455 278,▁they|▁p|enc|illed|▁the,round6
+pencilled,end_they,string,they pencilled.,,v4_piletrain_llama,0,False,896 282 3977 24455 29889,▁they|▁p|enc|illed|.,round6
+pencilled,obj_He,string,He pencilled the,,v4_piletrain_llama,16,False,940 282 3977 24455 278,▁He|▁p|enc|illed|▁the,round6
+pencilled,end_He,string,He pencilled.,,v4_piletrain_llama,0,False,940 282 3977 24455 29889,▁He|▁p|enc|illed|.,round6
+pencilled,obj_She,string,She pencilled the,,v4_piletrain_llama,1,False,2296 282 3977 24455 278,▁She|▁p|enc|illed|▁the,round6
+pencilled,end_She,string,She pencilled.,,v4_piletrain_llama,0,False,2296 282 3977 24455 29889,▁She|▁p|enc|illed|.,round6
+pencilled,obj_They,string,They pencilled the,,v4_piletrain_llama,0,False,2688 282 3977 24455 278,▁They|▁p|enc|illed|▁the,round6
+pencilled,end_They,string,They pencilled.,,v4_piletrain_llama,0,False,2688 282 3977 24455 29889,▁They|▁p|enc|illed|.,round6
+penned,overall,string,penned,,v4_piletrain_llama,337231,False,282 2108 287,▁p|enn|ed,round6
+penned,be_was,string,was penned,,v4_piletrain_llama,14492,False,471 282 2108 287,▁was|▁p|enn|ed,round6
+penned,be_were,string,were penned,,v4_piletrain_llama,11109,False,892 282 2108 287,▁were|▁p|enn|ed,round6
+penned,be_been,string,been penned,,v4_piletrain_llama,6212,False,1063 282 2108 287,▁been|▁p|enn|ed,round6
+penned,obj_he,string,he penned the,,v4_piletrain_llama,2407,False,540 282 2108 287 278,▁he|▁p|enn|ed|▁the,round6
+penned,end_he,string,he penned.,,v4_piletrain_llama,315,False,540 282 2108 287 29889,▁he|▁p|enn|ed|.,round6
+penned,obj_she,string,she penned the,,v4_piletrain_llama,513,False,1183 282 2108 287 278,▁she|▁p|enn|ed|▁the,round6
+penned,end_she,string,she penned.,,v4_piletrain_llama,116,False,1183 282 2108 287 29889,▁she|▁p|enn|ed|.,round6
+penned,obj_they,string,they penned the,,v4_piletrain_llama,272,False,896 282 2108 287 278,▁they|▁p|enn|ed|▁the,round6
+penned,end_they,string,they penned.,,v4_piletrain_llama,64,False,896 282 2108 287 29889,▁they|▁p|enn|ed|.,round6
+penned,obj_He,string,He penned the,,v4_piletrain_llama,574,False,940 282 2108 287 278,▁He|▁p|enn|ed|▁the,round6
+penned,end_He,string,He penned.,,v4_piletrain_llama,0,False,940 282 2108 287 29889,▁He|▁p|enn|ed|.,round6
+penned,obj_She,string,She penned the,,v4_piletrain_llama,110,False,2296 282 2108 287 278,▁She|▁p|enn|ed|▁the,round6
+penned,end_She,string,She penned.,,v4_piletrain_llama,1,False,2296 282 2108 287 29889,▁She|▁p|enn|ed|.,round6
+penned,obj_They,string,They penned the,,v4_piletrain_llama,29,False,2688 282 2108 287 278,▁They|▁p|enn|ed|▁the,round6
+penned,end_They,string,They penned.,,v4_piletrain_llama,0,False,2688 282 2108 287 29889,▁They|▁p|enn|ed|.,round6
+predominated,overall,string,predominated,,v4_piletrain_llama,95882,False,758 24130 630,▁pre|domin|ated,round6
+predominated,be_was,string,was predominated,,v4_piletrain_llama,1121,False,471 758 24130 630,▁was|▁pre|domin|ated,round6
+predominated,be_were,string,were predominated,,v4_piletrain_llama,906,False,892 758 24130 630,▁were|▁pre|domin|ated,round6
+predominated,be_been,string,been predominated,,v4_piletrain_llama,98,False,1063 758 24130 630,▁been|▁pre|domin|ated,round6
+predominated,obj_he,string,he predominated the,,v4_piletrain_llama,0,False,540 758 24130 630 278,▁he|▁pre|domin|ated|▁the,round6
+predominated,end_he,string,he predominated.,,v4_piletrain_llama,0,False,540 758 24130 630 29889,▁he|▁pre|domin|ated|.,round6
+predominated,obj_she,string,she predominated the,,v4_piletrain_llama,0,False,1183 758 24130 630 278,▁she|▁pre|domin|ated|▁the,round6
+predominated,end_she,string,she predominated.,,v4_piletrain_llama,0,False,1183 758 24130 630 29889,▁she|▁pre|domin|ated|.,round6
+predominated,obj_they,string,they predominated the,,v4_piletrain_llama,12,False,896 758 24130 630 278,▁they|▁pre|domin|ated|▁the,round6
+predominated,end_they,string,they predominated.,,v4_piletrain_llama,44,False,896 758 24130 630 29889,▁they|▁pre|domin|ated|.,round6
+predominated,obj_He,string,He predominated the,,v4_piletrain_llama,0,False,940 758 24130 630 278,▁He|▁pre|domin|ated|▁the,round6
+predominated,end_He,string,He predominated.,,v4_piletrain_llama,0,False,940 758 24130 630 29889,▁He|▁pre|domin|ated|.,round6
+predominated,obj_She,string,She predominated the,,v4_piletrain_llama,0,False,2296 758 24130 630 278,▁She|▁pre|domin|ated|▁the,round6
+predominated,end_She,string,She predominated.,,v4_piletrain_llama,0,False,2296 758 24130 630 29889,▁She|▁pre|domin|ated|.,round6
+predominated,obj_They,string,They predominated the,,v4_piletrain_llama,5,False,2688 758 24130 630 278,▁They|▁pre|domin|ated|▁the,round6
+predominated,end_They,string,They predominated.,,v4_piletrain_llama,0,False,2688 758 24130 630 29889,▁They|▁pre|domin|ated|.,round6
+presided,overall,string,presided,,v4_piletrain_llama,347223,False,2225 2618,▁pres|ided,round6
+presided,be_was,string,was presided,,v4_piletrain_llama,11831,False,471 2225 2618,▁was|▁pres|ided,round6
+presided,be_were,string,were presided,,v4_piletrain_llama,1863,False,892 2225 2618,▁were|▁pres|ided,round6
+presided,be_been,string,been presided,,v4_piletrain_llama,542,False,1063 2225 2618,▁been|▁pres|ided,round6
+presided,obj_he,string,he presided the,,v4_piletrain_llama,260,False,540 2225 2618 278,▁he|▁pres|ided|▁the,round6
+presided,end_he,string,he presided.,,v4_piletrain_llama,978,False,540 2225 2618 29889,▁he|▁pres|ided|.,round6
+presided,obj_she,string,she presided the,,v4_piletrain_llama,38,False,1183 2225 2618 278,▁she|▁pres|ided|▁the,round6
+presided,end_she,string,she presided.,,v4_piletrain_llama,179,False,1183 2225 2618 29889,▁she|▁pres|ided|.,round6
+presided,obj_they,string,they presided the,,v4_piletrain_llama,0,False,896 2225 2618 278,▁they|▁pres|ided|▁the,round6
+presided,end_they,string,they presided.,,v4_piletrain_llama,207,False,896 2225 2618 29889,▁they|▁pres|ided|.,round6
+presided,obj_He,string,He presided the,,v4_piletrain_llama,165,False,940 2225 2618 278,▁He|▁pres|ided|▁the,round6
+presided,end_He,string,He presided.,,v4_piletrain_llama,7,False,940 2225 2618 29889,▁He|▁pres|ided|.,round6
+presided,obj_She,string,She presided the,,v4_piletrain_llama,26,False,2296 2225 2618 278,▁She|▁pres|ided|▁the,round6
+presided,end_She,string,She presided.,,v4_piletrain_llama,5,False,2296 2225 2618 29889,▁She|▁pres|ided|.,round6
+presided,obj_They,string,They presided the,,v4_piletrain_llama,0,False,2688 2225 2618 278,▁They|▁pres|ided|▁the,round6
+presided,end_They,string,They presided.,,v4_piletrain_llama,0,False,2688 2225 2618 29889,▁They|▁pres|ided|.,round6
+prevailed,overall,string,prevailed,,v4_piletrain_llama,616577,False,758 1564 2356,▁pre|va|iled,round6
+prevailed,be_was,string,was prevailed,,v4_piletrain_llama,4710,False,471 758 1564 2356,▁was|▁pre|va|iled,round6
+prevailed,be_were,string,were prevailed,,v4_piletrain_llama,887,False,892 758 1564 2356,▁were|▁pre|va|iled,round6
+prevailed,be_been,string,been prevailed,,v4_piletrain_llama,1996,False,1063 758 1564 2356,▁been|▁pre|va|iled,round6
+prevailed,obj_he,string,he prevailed the,,v4_piletrain_llama,3,False,540 758 1564 2356 278,▁he|▁pre|va|iled|▁the,round6
+prevailed,end_he,string,he prevailed.,,v4_piletrain_llama,1016,False,540 758 1564 2356 29889,▁he|▁pre|va|iled|.,round6
+prevailed,obj_she,string,she prevailed the,,v4_piletrain_llama,1,False,1183 758 1564 2356 278,▁she|▁pre|va|iled|▁the,round6
+prevailed,end_she,string,she prevailed.,,v4_piletrain_llama,488,False,1183 758 1564 2356 29889,▁she|▁pre|va|iled|.,round6
+prevailed,obj_they,string,they prevailed the,,v4_piletrain_llama,18,False,896 758 1564 2356 278,▁they|▁pre|va|iled|▁the,round6
+prevailed,end_they,string,they prevailed.,,v4_piletrain_llama,1040,False,896 758 1564 2356 29889,▁they|▁pre|va|iled|.,round6
+prevailed,obj_He,string,He prevailed the,,v4_piletrain_llama,2,False,940 758 1564 2356 278,▁He|▁pre|va|iled|▁the,round6
+prevailed,end_He,string,He prevailed.,,v4_piletrain_llama,89,False,940 758 1564 2356 29889,▁He|▁pre|va|iled|.,round6
+prevailed,obj_She,string,She prevailed the,,v4_piletrain_llama,0,False,2296 758 1564 2356 278,▁She|▁pre|va|iled|▁the,round6
+prevailed,end_She,string,She prevailed.,,v4_piletrain_llama,35,False,2296 758 1564 2356 29889,▁She|▁pre|va|iled|.,round6
+prevailed,obj_They,string,They prevailed the,,v4_piletrain_llama,0,False,2688 758 1564 2356 278,▁They|▁pre|va|iled|▁the,round6
+prevailed,end_They,string,They prevailed.,,v4_piletrain_llama,35,False,2688 758 1564 2356 29889,▁They|▁pre|va|iled|.,round6
+pummeled,overall,string,pummeled,,v4_piletrain_llama,54692,False,282 398 1004 839,▁p|um|me|led,round6
+pummeled,be_was,string,was pummeled,,v4_piletrain_llama,2886,False,471 282 398 1004 839,▁was|▁p|um|me|led,round6
+pummeled,be_were,string,were pummeled,,v4_piletrain_llama,1230,False,892 282 398 1004 839,▁were|▁p|um|me|led,round6
+pummeled,be_been,string,been pummeled,,v4_piletrain_llama,2762,False,1063 282 398 1004 839,▁been|▁p|um|me|led,round6
+pummeled,obj_he,string,he pummeled the,,v4_piletrain_llama,218,False,540 282 398 1004 839 278,▁he|▁p|um|me|led|▁the,round6
+pummeled,end_he,string,he pummeled.,,v4_piletrain_llama,10,False,540 282 398 1004 839 29889,▁he|▁p|um|me|led|.,round6
+pummeled,obj_she,string,she pummeled the,,v4_piletrain_llama,64,False,1183 282 398 1004 839 278,▁she|▁p|um|me|led|▁the,round6
+pummeled,end_she,string,she pummeled.,,v4_piletrain_llama,2,False,1183 282 398 1004 839 29889,▁she|▁p|um|me|led|.,round6
+pummeled,obj_they,string,they pummeled the,,v4_piletrain_llama,145,False,896 282 398 1004 839 278,▁they|▁p|um|me|led|▁the,round6
+pummeled,end_they,string,they pummeled.,,v4_piletrain_llama,1,False,896 282 398 1004 839 29889,▁they|▁p|um|me|led|.,round6
+pummeled,obj_He,string,He pummeled the,,v4_piletrain_llama,73,False,940 282 398 1004 839 278,▁He|▁p|um|me|led|▁the,round6
+pummeled,end_He,string,He pummeled.,,v4_piletrain_llama,1,False,940 282 398 1004 839 29889,▁He|▁p|um|me|led|.,round6
+pummeled,obj_She,string,She pummeled the,,v4_piletrain_llama,26,False,2296 282 398 1004 839 278,▁She|▁p|um|me|led|▁the,round6
+pummeled,end_She,string,She pummeled.,,v4_piletrain_llama,0,False,2296 282 398 1004 839 29889,▁She|▁p|um|me|led|.,round6
+pummeled,obj_They,string,They pummeled the,,v4_piletrain_llama,32,False,2688 282 398 1004 839 278,▁They|▁p|um|me|led|▁the,round6
+pummeled,end_They,string,They pummeled.,,v4_piletrain_llama,0,False,2688 282 398 1004 839 29889,▁They|▁p|um|me|led|.,round6
+purloined,overall,string,purloined,,v4_piletrain_llama,23021,False,3708 417 1312,▁pur|lo|ined,round6
+purloined,be_was,string,was purloined,,v4_piletrain_llama,438,False,471 3708 417 1312,▁was|▁pur|lo|ined,round6
+purloined,be_were,string,were purloined,,v4_piletrain_llama,297,False,892 3708 417 1312,▁were|▁pur|lo|ined,round6
+purloined,be_been,string,been purloined,,v4_piletrain_llama,877,False,1063 3708 417 1312,▁been|▁pur|lo|ined,round6
+purloined,obj_he,string,he purloined the,,v4_piletrain_llama,42,False,540 3708 417 1312 278,▁he|▁pur|lo|ined|▁the,round6
+purloined,end_he,string,he purloined.,,v4_piletrain_llama,19,False,540 3708 417 1312 29889,▁he|▁pur|lo|ined|.,round6
+purloined,obj_she,string,she purloined the,,v4_piletrain_llama,8,False,1183 3708 417 1312 278,▁she|▁pur|lo|ined|▁the,round6
+purloined,end_she,string,she purloined.,,v4_piletrain_llama,0,False,1183 3708 417 1312 29889,▁she|▁pur|lo|ined|.,round6
+purloined,obj_they,string,they purloined the,,v4_piletrain_llama,11,False,896 3708 417 1312 278,▁they|▁pur|lo|ined|▁the,round6
+purloined,end_they,string,they purloined.,,v4_piletrain_llama,8,False,896 3708 417 1312 29889,▁they|▁pur|lo|ined|.,round6
+purloined,obj_He,string,He purloined the,,v4_piletrain_llama,4,False,940 3708 417 1312 278,▁He|▁pur|lo|ined|▁the,round6
+purloined,end_He,string,He purloined.,,v4_piletrain_llama,0,False,940 3708 417 1312 29889,▁He|▁pur|lo|ined|.,round6
+purloined,obj_She,string,She purloined the,,v4_piletrain_llama,7,False,2296 3708 417 1312 278,▁She|▁pur|lo|ined|▁the,round6
+purloined,end_She,string,She purloined.,,v4_piletrain_llama,0,False,2296 3708 417 1312 29889,▁She|▁pur|lo|ined|.,round6
+purloined,obj_They,string,They purloined the,,v4_piletrain_llama,0,False,2688 3708 417 1312 278,▁They|▁pur|lo|ined|▁the,round6
+purloined,end_They,string,They purloined.,,v4_piletrain_llama,0,False,2688 3708 417 1312 29889,▁They|▁pur|lo|ined|.,round6
+quarrelled,overall,string,quarrelled,,v4_piletrain_llama,47195,False,20089 2674 839,▁quar|rel|led,round6
+quarrelled,be_was,string,was quarrelled,,v4_piletrain_llama,23,False,471 20089 2674 839,▁was|▁quar|rel|led,round6
+quarrelled,be_were,string,were quarrelled,,v4_piletrain_llama,1,False,892 20089 2674 839,▁were|▁quar|rel|led,round6
+quarrelled,be_been,string,been quarrelled,,v4_piletrain_llama,11,False,1063 20089 2674 839,▁been|▁quar|rel|led,round6
+quarrelled,obj_he,string,he quarrelled the,,v4_piletrain_llama,4,False,540 20089 2674 839 278,▁he|▁quar|rel|led|▁the,round6
+quarrelled,end_he,string,he quarrelled.,,v4_piletrain_llama,31,False,540 20089 2674 839 29889,▁he|▁quar|rel|led|.,round6
+quarrelled,obj_she,string,she quarrelled the,,v4_piletrain_llama,0,False,1183 20089 2674 839 278,▁she|▁quar|rel|led|▁the,round6
+quarrelled,end_she,string,she quarrelled.,,v4_piletrain_llama,3,False,1183 20089 2674 839 29889,▁she|▁quar|rel|led|.,round6
+quarrelled,obj_they,string,they quarrelled the,,v4_piletrain_llama,9,False,896 20089 2674 839 278,▁they|▁quar|rel|led|▁the,round6
+quarrelled,end_they,string,they quarrelled.,,v4_piletrain_llama,355,False,896 20089 2674 839 29889,▁they|▁quar|rel|led|.,round6
+quarrelled,obj_He,string,He quarrelled the,,v4_piletrain_llama,4,False,940 20089 2674 839 278,▁He|▁quar|rel|led|▁the,round6
+quarrelled,end_He,string,He quarrelled.,,v4_piletrain_llama,0,False,940 20089 2674 839 29889,▁He|▁quar|rel|led|.,round6
+quarrelled,obj_She,string,She quarrelled the,,v4_piletrain_llama,0,False,2296 20089 2674 839 278,▁She|▁quar|rel|led|▁the,round6
+quarrelled,end_She,string,She quarrelled.,,v4_piletrain_llama,0,False,2296 20089 2674 839 29889,▁She|▁quar|rel|led|.,round6
+quarrelled,obj_They,string,They quarrelled the,,v4_piletrain_llama,3,False,2688 20089 2674 839 278,▁They|▁quar|rel|led|▁the,round6
+quarrelled,end_They,string,They quarrelled.,,v4_piletrain_llama,61,False,2688 20089 2674 839 29889,▁They|▁quar|rel|led|.,round6
+ransacked,overall,string,ransacked,,v4_piletrain_llama,86398,False,364 550 547 287,▁r|ans|ack|ed,round6
+ransacked,be_was,string,was ransacked,,v4_piletrain_llama,8184,False,471 364 550 547 287,▁was|▁r|ans|ack|ed,round6
+ransacked,be_were,string,were ransacked,,v4_piletrain_llama,4250,False,892 364 550 547 287,▁were|▁r|ans|ack|ed,round6
+ransacked,be_been,string,been ransacked,,v4_piletrain_llama,11088,False,1063 364 550 547 287,▁been|▁r|ans|ack|ed,round6
+ransacked,obj_he,string,he ransacked the,,v4_piletrain_llama,488,False,540 364 550 547 287 278,▁he|▁r|ans|ack|ed|▁the,round6
+ransacked,end_he,string,he ransacked.,,v4_piletrain_llama,5,False,540 364 550 547 287 29889,▁he|▁r|ans|ack|ed|.,round6
+ransacked,obj_she,string,she ransacked the,,v4_piletrain_llama,103,False,1183 364 550 547 287 278,▁she|▁r|ans|ack|ed|▁the,round6
+ransacked,end_she,string,she ransacked.,,v4_piletrain_llama,0,False,1183 364 550 547 287 29889,▁she|▁r|ans|ack|ed|.,round6
+ransacked,obj_they,string,they ransacked the,,v4_piletrain_llama,951,False,896 364 550 547 287 278,▁they|▁r|ans|ack|ed|▁the,round6
+ransacked,end_they,string,they ransacked.,,v4_piletrain_llama,37,False,896 364 550 547 287 29889,▁they|▁r|ans|ack|ed|.,round6
+ransacked,obj_He,string,He ransacked the,,v4_piletrain_llama,211,False,940 364 550 547 287 278,▁He|▁r|ans|ack|ed|▁the,round6
+ransacked,end_He,string,He ransacked.,,v4_piletrain_llama,0,False,940 364 550 547 287 29889,▁He|▁r|ans|ack|ed|.,round6
+ransacked,obj_She,string,She ransacked the,,v4_piletrain_llama,44,False,2296 364 550 547 287 278,▁She|▁r|ans|ack|ed|▁the,round6
+ransacked,end_She,string,She ransacked.,,v4_piletrain_llama,0,False,2296 364 550 547 287 29889,▁She|▁r|ans|ack|ed|.,round6
+ransacked,obj_They,string,They ransacked the,,v4_piletrain_llama,473,False,2688 364 550 547 287 278,▁They|▁r|ans|ack|ed|▁the,round6
+ransacked,end_They,string,They ransacked.,,v4_piletrain_llama,0,False,2688 364 550 547 287 29889,▁They|▁r|ans|ack|ed|.,round6
+razed,overall,string,razed,,v4_piletrain_llama,96106,False,8006 287,▁raz|ed,round6
+razed,be_was,string,was razed,,v4_piletrain_llama,18384,False,471 8006 287,▁was|▁raz|ed,round6
+razed,be_were,string,were razed,,v4_piletrain_llama,8283,False,892 8006 287,▁were|▁raz|ed,round6
+razed,be_been,string,been razed,,v4_piletrain_llama,8302,False,1063 8006 287,▁been|▁raz|ed,round6
+razed,obj_he,string,he razed the,,v4_piletrain_llama,239,False,540 8006 287 278,▁he|▁raz|ed|▁the,round6
+razed,end_he,string,he razed.,,v4_piletrain_llama,13,False,540 8006 287 29889,▁he|▁raz|ed|.,round6
+razed,obj_she,string,she razed the,,v4_piletrain_llama,17,False,1183 8006 287 278,▁she|▁raz|ed|▁the,round6
+razed,end_she,string,she razed.,,v4_piletrain_llama,1,False,1183 8006 287 29889,▁she|▁raz|ed|.,round6
+razed,obj_they,string,they razed the,,v4_piletrain_llama,246,False,896 8006 287 278,▁they|▁raz|ed|▁the,round6
+razed,end_they,string,they razed.,,v4_piletrain_llama,11,False,896 8006 287 29889,▁they|▁raz|ed|.,round6
+razed,obj_He,string,He razed the,,v4_piletrain_llama,87,False,940 8006 287 278,▁He|▁raz|ed|▁the,round6
+razed,end_He,string,He razed.,,v4_piletrain_llama,3,False,940 8006 287 29889,▁He|▁raz|ed|.,round6
+razed,obj_She,string,She razed the,,v4_piletrain_llama,15,False,2296 8006 287 278,▁She|▁raz|ed|▁the,round6
+razed,end_She,string,She razed.,,v4_piletrain_llama,0,False,2296 8006 287 29889,▁She|▁raz|ed|.,round6
+razed,obj_They,string,They razed the,,v4_piletrain_llama,108,False,2688 8006 287 278,▁They|▁raz|ed|▁the,round6
+razed,end_They,string,They razed.,,v4_piletrain_llama,0,False,2688 8006 287 29889,▁They|▁raz|ed|.,round6
+regained,overall,string,regained,,v4_piletrain_llama,490388,False,1072 7114,▁reg|ained,round6
+regained,be_was,string,was regained,,v4_piletrain_llama,6403,False,471 1072 7114,▁was|▁reg|ained,round6
+regained,be_were,string,were regained,,v4_piletrain_llama,1173,False,892 1072 7114,▁were|▁reg|ained,round6
+regained,be_been,string,been regained,,v4_piletrain_llama,1879,False,1063 1072 7114,▁been|▁reg|ained,round6
+regained,obj_he,string,he regained the,,v4_piletrain_llama,2674,False,540 1072 7114 278,▁he|▁reg|ained|▁the,round6
+regained,end_he,string,he regained.,,v4_piletrain_llama,30,False,540 1072 7114 29889,▁he|▁reg|ained|.,round6
+regained,obj_she,string,she regained the,,v4_piletrain_llama,835,False,1183 1072 7114 278,▁she|▁reg|ained|▁the,round6
+regained,end_she,string,she regained.,,v4_piletrain_llama,13,False,1183 1072 7114 29889,▁she|▁reg|ained|.,round6
+regained,obj_they,string,they regained the,,v4_piletrain_llama,1359,False,896 1072 7114 278,▁they|▁reg|ained|▁the,round6
+regained,end_they,string,they regained.,,v4_piletrain_llama,12,False,896 1072 7114 29889,▁they|▁reg|ained|.,round6
+regained,obj_He,string,He regained the,,v4_piletrain_llama,903,False,940 1072 7114 278,▁He|▁reg|ained|▁the,round6
+regained,end_He,string,He regained.,,v4_piletrain_llama,0,False,940 1072 7114 29889,▁He|▁reg|ained|.,round6
+regained,obj_She,string,She regained the,,v4_piletrain_llama,184,False,2296 1072 7114 278,▁She|▁reg|ained|▁the,round6
+regained,end_She,string,She regained.,,v4_piletrain_llama,0,False,2296 1072 7114 29889,▁She|▁reg|ained|.,round6
+regained,obj_They,string,They regained the,,v4_piletrain_llama,261,False,2688 1072 7114 278,▁They|▁reg|ained|▁the,round6
+regained,end_They,string,They regained.,,v4_piletrain_llama,0,False,2688 1072 7114 29889,▁They|▁reg|ained|.,round6
+renovated,overall,string,renovated,,v4_piletrain_llama,410203,False,25615 630,▁renov|ated,round6
+renovated,be_was,string,was renovated,,v4_piletrain_llama,45081,False,471 25615 630,▁was|▁renov|ated,round6
+renovated,be_were,string,were renovated,,v4_piletrain_llama,7659,False,892 25615 630,▁were|▁renov|ated,round6
+renovated,be_been,string,been renovated,,v4_piletrain_llama,26576,False,1063 25615 630,▁been|▁renov|ated,round6
+renovated,obj_he,string,he renovated the,,v4_piletrain_llama,441,False,540 25615 630 278,▁he|▁renov|ated|▁the,round6
+renovated,end_he,string,he renovated.,,v4_piletrain_llama,45,False,540 25615 630 29889,▁he|▁renov|ated|.,round6
+renovated,obj_she,string,she renovated the,,v4_piletrain_llama,82,False,1183 25615 630 278,▁she|▁renov|ated|▁the,round6
+renovated,end_she,string,she renovated.,,v4_piletrain_llama,9,False,1183 25615 630 29889,▁she|▁renov|ated|.,round6
+renovated,obj_they,string,they renovated the,,v4_piletrain_llama,419,False,896 25615 630 278,▁they|▁renov|ated|▁the,round6
+renovated,end_they,string,they renovated.,,v4_piletrain_llama,85,False,896 25615 630 29889,▁they|▁renov|ated|.,round6
+renovated,obj_He,string,He renovated the,,v4_piletrain_llama,457,False,940 25615 630 278,▁He|▁renov|ated|▁the,round6
+renovated,end_He,string,He renovated.,,v4_piletrain_llama,1,False,940 25615 630 29889,▁He|▁renov|ated|.,round6
+renovated,obj_She,string,She renovated the,,v4_piletrain_llama,40,False,2296 25615 630 278,▁She|▁renov|ated|▁the,round6
+renovated,end_She,string,She renovated.,,v4_piletrain_llama,0,False,2296 25615 630 29889,▁She|▁renov|ated|.,round6
+renovated,obj_They,string,They renovated the,,v4_piletrain_llama,246,False,2688 25615 630 278,▁They|▁renov|ated|▁the,round6
+renovated,end_They,string,They renovated.,,v4_piletrain_llama,3,False,2688 25615 630 29889,▁They|▁renov|ated|.,round6
+rented,obj_he,string,he rented the,,v4_piletrain_llama,3718,False,540 364 14927 278,▁he|▁r|ented|▁the,round6
+rented,end_he,string,he rented.,,v4_piletrain_llama,608,False,540 364 14927 29889,▁he|▁r|ented|.,round6
+rented,obj_she,string,she rented the,,v4_piletrain_llama,1134,False,1183 364 14927 278,▁she|▁r|ented|▁the,round6
+rented,end_she,string,she rented.,,v4_piletrain_llama,286,False,1183 364 14927 29889,▁she|▁r|ented|.,round6
+rented,obj_they,string,they rented the,,v4_piletrain_llama,1137,False,896 364 14927 278,▁they|▁r|ented|▁the,round6
+rented,end_they,string,they rented.,,v4_piletrain_llama,446,False,896 364 14927 29889,▁they|▁r|ented|.,round6
+rented,obj_He,string,He rented the,,v4_piletrain_llama,804,False,940 364 14927 278,▁He|▁r|ented|▁the,round6
+rented,end_He,string,He rented.,,v4_piletrain_llama,3,False,940 364 14927 29889,▁He|▁r|ented|.,round6
+rented,obj_She,string,She rented the,,v4_piletrain_llama,297,False,2296 364 14927 278,▁She|▁r|ented|▁the,round6
+rented,end_She,string,She rented.,,v4_piletrain_llama,2,False,2296 364 14927 29889,▁She|▁r|ented|.,round6
+rented,obj_They,string,They rented the,,v4_piletrain_llama,536,False,2688 364 14927 278,▁They|▁r|ented|▁the,round6
+rented,end_They,string,They rented.,,v4_piletrain_llama,8,False,2688 364 14927 29889,▁They|▁r|ented|.,round6
+repudiated,overall,string,repudiated,,v4_piletrain_llama,118605,False,1634 4749 630,▁rep|udi|ated,round6
+repudiated,be_was,string,was repudiated,,v4_piletrain_llama,4232,False,471 1634 4749 630,▁was|▁rep|udi|ated,round6
+repudiated,be_were,string,were repudiated,,v4_piletrain_llama,1172,False,892 1634 4749 630,▁were|▁rep|udi|ated,round6
+repudiated,be_been,string,been repudiated,,v4_piletrain_llama,5112,False,1063 1634 4749 630,▁been|▁rep|udi|ated,round6
+repudiated,obj_he,string,he repudiated the,,v4_piletrain_llama,1114,False,540 1634 4749 630 278,▁he|▁rep|udi|ated|▁the,round6
+repudiated,end_he,string,he repudiated.,,v4_piletrain_llama,86,False,540 1634 4749 630 29889,▁he|▁rep|udi|ated|.,round6
+repudiated,obj_she,string,she repudiated the,,v4_piletrain_llama,198,False,1183 1634 4749 630 278,▁she|▁rep|udi|ated|▁the,round6
+repudiated,end_she,string,she repudiated.,,v4_piletrain_llama,11,False,1183 1634 4749 630 29889,▁she|▁rep|udi|ated|.,round6
+repudiated,obj_they,string,they repudiated the,,v4_piletrain_llama,350,False,896 1634 4749 630 278,▁they|▁rep|udi|ated|▁the,round6
+repudiated,end_they,string,they repudiated.,,v4_piletrain_llama,19,False,896 1634 4749 630 29889,▁they|▁rep|udi|ated|.,round6
+repudiated,obj_He,string,He repudiated the,,v4_piletrain_llama,341,False,940 1634 4749 630 278,▁He|▁rep|udi|ated|▁the,round6
+repudiated,end_He,string,He repudiated.,,v4_piletrain_llama,0,False,940 1634 4749 630 29889,▁He|▁rep|udi|ated|.,round6
+repudiated,obj_She,string,She repudiated the,,v4_piletrain_llama,30,False,2296 1634 4749 630 278,▁She|▁rep|udi|ated|▁the,round6
+repudiated,end_She,string,She repudiated.,,v4_piletrain_llama,0,False,2296 1634 4749 630 29889,▁She|▁rep|udi|ated|.,round6
+repudiated,obj_They,string,They repudiated the,,v4_piletrain_llama,110,False,2688 1634 4749 630 278,▁They|▁rep|udi|ated|▁the,round6
+repudiated,end_They,string,They repudiated.,,v4_piletrain_llama,0,False,2688 1634 4749 630 29889,▁They|▁rep|udi|ated|.,round6
+resorted,overall,string,resorted,,v4_piletrain_llama,321197,False,620 18054,▁res|orted,round6
+resorted,be_was,string,was resorted,,v4_piletrain_llama,3681,False,471 620 18054,▁was|▁res|orted,round6
+resorted,be_were,string,were resorted,,v4_piletrain_llama,2513,False,892 620 18054,▁were|▁res|orted,round6
+resorted,be_been,string,been resorted,,v4_piletrain_llama,3442,False,1063 620 18054,▁been|▁res|orted,round6
+resorted,obj_he,string,he resorted the,,v4_piletrain_llama,4,False,540 620 18054 278,▁he|▁res|orted|▁the,round6
+resorted,end_he,string,he resorted.,,v4_piletrain_llama,22,False,540 620 18054 29889,▁he|▁res|orted|.,round6
+resorted,obj_she,string,she resorted the,,v4_piletrain_llama,2,False,1183 620 18054 278,▁she|▁res|orted|▁the,round6
+resorted,end_she,string,she resorted.,,v4_piletrain_llama,15,False,1183 620 18054 29889,▁she|▁res|orted|.,round6
+resorted,obj_they,string,they resorted the,,v4_piletrain_llama,5,False,896 620 18054 278,▁they|▁res|orted|▁the,round6
+resorted,end_they,string,they resorted.,,v4_piletrain_llama,25,False,896 620 18054 29889,▁they|▁res|orted|.,round6
+resorted,obj_He,string,He resorted the,,v4_piletrain_llama,0,False,940 620 18054 278,▁He|▁res|orted|▁the,round6
+resorted,end_He,string,He resorted.,,v4_piletrain_llama,0,False,940 620 18054 29889,▁He|▁res|orted|.,round6
+resorted,obj_She,string,She resorted the,,v4_piletrain_llama,0,False,2296 620 18054 278,▁She|▁res|orted|▁the,round6
+resorted,end_She,string,She resorted.,,v4_piletrain_llama,0,False,2296 620 18054 29889,▁She|▁res|orted|.,round6
+resorted,obj_They,string,They resorted the,,v4_piletrain_llama,0,False,2688 620 18054 278,▁They|▁res|orted|▁the,round6
+resorted,end_They,string,They resorted.,,v4_piletrain_llama,0,False,2688 620 18054 29889,▁They|▁res|orted|.,round6
+retreated,overall,string,retreated,,v4_piletrain_llama,523528,False,22162 630,▁retre|ated,round6
+retreated,be_was,string,was retreated,,v4_piletrain_llama,1099,False,471 22162 630,▁was|▁retre|ated,round6
+retreated,be_were,string,were retreated,,v4_piletrain_llama,3533,False,892 22162 630,▁were|▁retre|ated,round6
+retreated,be_been,string,been retreated,,v4_piletrain_llama,274,False,1063 22162 630,▁been|▁retre|ated,round6
+retreated,obj_he,string,he retreated the,,v4_piletrain_llama,69,False,540 22162 630 278,▁he|▁retre|ated|▁the,round6
+retreated,end_he,string,he retreated.,,v4_piletrain_llama,1744,False,540 22162 630 29889,▁he|▁retre|ated|.,round6
+retreated,obj_she,string,she retreated the,,v4_piletrain_llama,25,False,1183 22162 630 278,▁she|▁retre|ated|▁the,round6
+retreated,end_she,string,she retreated.,,v4_piletrain_llama,765,False,1183 22162 630 29889,▁she|▁retre|ated|.,round6
+retreated,obj_they,string,they retreated the,,v4_piletrain_llama,71,False,896 22162 630 278,▁they|▁retre|ated|▁the,round6
+retreated,end_they,string,they retreated.,,v4_piletrain_llama,2541,False,896 22162 630 29889,▁they|▁retre|ated|.,round6
+retreated,obj_He,string,He retreated the,,v4_piletrain_llama,24,False,940 22162 630 278,▁He|▁retre|ated|▁the,round6
+retreated,end_He,string,He retreated.,,v4_piletrain_llama,202,False,940 22162 630 29889,▁He|▁retre|ated|.,round6
+retreated,obj_She,string,She retreated the,,v4_piletrain_llama,3,False,2296 22162 630 278,▁She|▁retre|ated|▁the,round6
+retreated,end_She,string,She retreated.,,v4_piletrain_llama,104,False,2296 22162 630 29889,▁She|▁retre|ated|.,round6
+retreated,obj_They,string,They retreated the,,v4_piletrain_llama,4,False,2688 22162 630 278,▁They|▁retre|ated|▁the,round6
+retreated,end_They,string,They retreated.,,v4_piletrain_llama,106,False,2688 22162 630 29889,▁They|▁retre|ated|.,round6
+sapped,overall,string,sapped,,v4_piletrain_llama,45644,False,872 2986,▁sa|pped,round6
+sapped,be_was,string,was sapped,,v4_piletrain_llama,1537,False,471 872 2986,▁was|▁sa|pped,round6
+sapped,be_were,string,were sapped,,v4_piletrain_llama,329,False,892 872 2986,▁were|▁sa|pped,round6
+sapped,be_been,string,been sapped,,v4_piletrain_llama,2344,False,1063 872 2986,▁been|▁sa|pped,round6
+sapped,obj_he,string,he sapped the,,v4_piletrain_llama,18,False,540 872 2986 278,▁he|▁sa|pped|▁the,round6
+sapped,end_he,string,he sapped.,,v4_piletrain_llama,0,False,540 872 2986 29889,▁he|▁sa|pped|.,round6
+sapped,obj_she,string,she sapped the,,v4_piletrain_llama,9,False,1183 872 2986 278,▁she|▁sa|pped|▁the,round6
+sapped,end_she,string,she sapped.,,v4_piletrain_llama,0,False,1183 872 2986 29889,▁she|▁sa|pped|.,round6
+sapped,obj_they,string,they sapped the,,v4_piletrain_llama,77,False,896 872 2986 278,▁they|▁sa|pped|▁the,round6
+sapped,end_they,string,they sapped.,,v4_piletrain_llama,2,False,896 872 2986 29889,▁they|▁sa|pped|.,round6
+sapped,obj_He,string,He sapped the,,v4_piletrain_llama,4,False,940 872 2986 278,▁He|▁sa|pped|▁the,round6
+sapped,end_He,string,He sapped.,,v4_piletrain_llama,0,False,940 872 2986 29889,▁He|▁sa|pped|.,round6
+sapped,obj_She,string,She sapped the,,v4_piletrain_llama,2,False,2296 872 2986 278,▁She|▁sa|pped|▁the,round6
+sapped,end_She,string,She sapped.,,v4_piletrain_llama,0,False,2296 872 2986 29889,▁She|▁sa|pped|.,round6
+sapped,obj_They,string,They sapped the,,v4_piletrain_llama,12,False,2688 872 2986 278,▁They|▁sa|pped|▁the,round6
+sapped,end_They,string,They sapped.,,v4_piletrain_llama,0,False,2688 872 2986 29889,▁They|▁sa|pped|.,round6
+sectioned,overall,string,sectioned,,v4_piletrain_llama,230191,False,4004 287,▁section|ed,round6
+sectioned,be_was,string,was sectioned,,v4_piletrain_llama,15027,False,471 4004 287,▁was|▁section|ed,round6
+sectioned,be_were,string,were sectioned,,v4_piletrain_llama,48511,False,892 4004 287,▁were|▁section|ed,round6
+sectioned,be_been,string,been sectioned,,v4_piletrain_llama,2496,False,1063 4004 287,▁been|▁section|ed,round6
+sectioned,obj_he,string,he sectioned the,,v4_piletrain_llama,27,False,540 4004 287 278,▁he|▁section|ed|▁the,round6
+sectioned,end_he,string,he sectioned.,,v4_piletrain_llama,1,False,540 4004 287 29889,▁he|▁section|ed|.,round6
+sectioned,obj_she,string,she sectioned the,,v4_piletrain_llama,7,False,1183 4004 287 278,▁she|▁section|ed|▁the,round6
+sectioned,end_she,string,she sectioned.,,v4_piletrain_llama,0,False,1183 4004 287 29889,▁she|▁section|ed|.,round6
+sectioned,obj_they,string,they sectioned the,,v4_piletrain_llama,14,False,896 4004 287 278,▁they|▁section|ed|▁the,round6
+sectioned,end_they,string,they sectioned.,,v4_piletrain_llama,2,False,896 4004 287 29889,▁they|▁section|ed|.,round6
+sectioned,obj_He,string,He sectioned the,,v4_piletrain_llama,21,False,940 4004 287 278,▁He|▁section|ed|▁the,round6
+sectioned,end_He,string,He sectioned.,,v4_piletrain_llama,0,False,940 4004 287 29889,▁He|▁section|ed|.,round6
+sectioned,obj_She,string,She sectioned the,,v4_piletrain_llama,7,False,2296 4004 287 278,▁She|▁section|ed|▁the,round6
+sectioned,end_She,string,She sectioned.,,v4_piletrain_llama,0,False,2296 4004 287 29889,▁She|▁section|ed|.,round6
+sectioned,obj_They,string,They sectioned the,,v4_piletrain_llama,16,False,2688 4004 287 278,▁They|▁section|ed|▁the,round6
+sectioned,end_They,string,They sectioned.,,v4_piletrain_llama,0,False,2688 4004 287 29889,▁They|▁section|ed|.,round6
+shaded,overall,string,shaded,,v4_piletrain_llama,703648,False,528 11932,▁sh|aded,round6
+shaded,be_was,string,was shaded,,v4_piletrain_llama,6204,False,471 528 11932,▁was|▁sh|aded,round6
+shaded,be_were,string,were shaded,,v4_piletrain_llama,4505,False,892 528 11932,▁were|▁sh|aded,round6
+shaded,be_been,string,been shaded,,v4_piletrain_llama,1773,False,1063 528 11932,▁been|▁sh|aded,round6
+shaded,obj_he,string,he shaded the,,v4_piletrain_llama,86,False,540 528 11932 278,▁he|▁sh|aded|▁the,round6
+shaded,end_he,string,he shaded.,,v4_piletrain_llama,2,False,540 528 11932 29889,▁he|▁sh|aded|.,round6
+shaded,obj_she,string,she shaded the,,v4_piletrain_llama,50,False,1183 528 11932 278,▁she|▁sh|aded|▁the,round6
+shaded,end_she,string,she shaded.,,v4_piletrain_llama,3,False,1183 528 11932 29889,▁she|▁sh|aded|.,round6
+shaded,obj_they,string,they shaded the,,v4_piletrain_llama,96,False,896 528 11932 278,▁they|▁sh|aded|▁the,round6
+shaded,end_they,string,they shaded.,,v4_piletrain_llama,20,False,896 528 11932 29889,▁they|▁sh|aded|.,round6
+shaded,obj_He,string,He shaded the,,v4_piletrain_llama,68,False,940 528 11932 278,▁He|▁sh|aded|▁the,round6
+shaded,end_He,string,He shaded.,,v4_piletrain_llama,2,False,940 528 11932 29889,▁He|▁sh|aded|.,round6
+shaded,obj_She,string,She shaded the,,v4_piletrain_llama,47,False,2296 528 11932 278,▁She|▁sh|aded|▁the,round6
+shaded,end_She,string,She shaded.,,v4_piletrain_llama,1,False,2296 528 11932 29889,▁She|▁sh|aded|.,round6
+shaded,obj_They,string,They shaded the,,v4_piletrain_llama,24,False,2688 528 11932 278,▁They|▁sh|aded|▁the,round6
+shaded,end_They,string,They shaded.,,v4_piletrain_llama,0,False,2688 528 11932 29889,▁They|▁sh|aded|.,round6
+slumbered,overall,string,slumbered,,v4_piletrain_llama,20128,False,2243 2807 287,▁sl|umber|ed,round6
+slumbered,be_was,string,was slumbered,,v4_piletrain_llama,0,False,471 2243 2807 287,▁was|▁sl|umber|ed,round6
+slumbered,be_were,string,were slumbered,,v4_piletrain_llama,2,False,892 2243 2807 287,▁were|▁sl|umber|ed,round6
+slumbered,be_been,string,been slumbered,,v4_piletrain_llama,4,False,1063 2243 2807 287,▁been|▁sl|umber|ed,round6
+slumbered,obj_he,string,he slumbered the,,v4_piletrain_llama,10,False,540 2243 2807 287 278,▁he|▁sl|umber|ed|▁the,round6
+slumbered,end_he,string,he slumbered.,,v4_piletrain_llama,202,False,540 2243 2807 287 29889,▁he|▁sl|umber|ed|.,round6
+slumbered,obj_she,string,she slumbered the,,v4_piletrain_llama,3,False,1183 2243 2807 287 278,▁she|▁sl|umber|ed|▁the,round6
+slumbered,end_she,string,she slumbered.,,v4_piletrain_llama,159,False,1183 2243 2807 287 29889,▁she|▁sl|umber|ed|.,round6
+slumbered,obj_they,string,they slumbered the,,v4_piletrain_llama,1,False,896 2243 2807 287 278,▁they|▁sl|umber|ed|▁the,round6
+slumbered,end_they,string,they slumbered.,,v4_piletrain_llama,71,False,896 2243 2807 287 29889,▁they|▁sl|umber|ed|.,round6
+slumbered,obj_He,string,He slumbered the,,v4_piletrain_llama,0,False,940 2243 2807 287 278,▁He|▁sl|umber|ed|▁the,round6
+slumbered,end_He,string,He slumbered.,,v4_piletrain_llama,0,False,940 2243 2807 287 29889,▁He|▁sl|umber|ed|.,round6
+slumbered,obj_She,string,She slumbered the,,v4_piletrain_llama,0,False,2296 2243 2807 287 278,▁She|▁sl|umber|ed|▁the,round6
+slumbered,end_She,string,She slumbered.,,v4_piletrain_llama,2,False,2296 2243 2807 287 29889,▁She|▁sl|umber|ed|.,round6
+slumbered,obj_They,string,They slumbered the,,v4_piletrain_llama,0,False,2688 2243 2807 287 278,▁They|▁sl|umber|ed|▁the,round6
+slumbered,end_They,string,They slumbered.,,v4_piletrain_llama,1,False,2688 2243 2807 287 29889,▁They|▁sl|umber|ed|.,round6
+solicited,overall,string,solicited,,v4_piletrain_llama,255560,False,26978 1573,▁solic|ited,round6
+solicited,be_was,string,was solicited,,v4_piletrain_llama,10026,False,471 26978 1573,▁was|▁solic|ited,round6
+solicited,be_were,string,were solicited,,v4_piletrain_llama,10550,False,892 26978 1573,▁were|▁solic|ited,round6
+solicited,be_been,string,been solicited,,v4_piletrain_llama,5338,False,1063 26978 1573,▁been|▁solic|ited,round6
+solicited,obj_he,string,he solicited the,,v4_piletrain_llama,922,False,540 26978 1573 278,▁he|▁solic|ited|▁the,round6
+solicited,end_he,string,he solicited.,,v4_piletrain_llama,133,False,540 26978 1573 29889,▁he|▁solic|ited|.,round6
+solicited,obj_she,string,she solicited the,,v4_piletrain_llama,187,False,1183 26978 1573 278,▁she|▁solic|ited|▁the,round6
+solicited,end_she,string,she solicited.,,v4_piletrain_llama,41,False,1183 26978 1573 29889,▁she|▁solic|ited|.,round6
+solicited,obj_they,string,they solicited the,,v4_piletrain_llama,285,False,896 26978 1573 278,▁they|▁solic|ited|▁the,round6
+solicited,end_they,string,they solicited.,,v4_piletrain_llama,77,False,896 26978 1573 29889,▁they|▁solic|ited|.,round6
+solicited,obj_He,string,He solicited the,,v4_piletrain_llama,229,False,940 26978 1573 278,▁He|▁solic|ited|▁the,round6
+solicited,end_He,string,He solicited.,,v4_piletrain_llama,0,False,940 26978 1573 29889,▁He|▁solic|ited|.,round6
+solicited,obj_She,string,She solicited the,,v4_piletrain_llama,39,False,2296 26978 1573 278,▁She|▁solic|ited|▁the,round6
+solicited,end_She,string,She solicited.,,v4_piletrain_llama,0,False,2296 26978 1573 29889,▁She|▁solic|ited|.,round6
+solicited,obj_They,string,They solicited the,,v4_piletrain_llama,75,False,2688 26978 1573 278,▁They|▁solic|ited|▁the,round6
+solicited,end_They,string,They solicited.,,v4_piletrain_llama,0,False,2688 26978 1573 29889,▁They|▁solic|ited|.,round6
+sorrowed,overall,string,sorrowed,,v4_piletrain_llama,5713,False,28543 287,▁sorrow|ed,round6
+sorrowed,be_was,string,was sorrowed,,v4_piletrain_llama,53,False,471 28543 287,▁was|▁sorrow|ed,round6
+sorrowed,be_were,string,were sorrowed,,v4_piletrain_llama,12,False,892 28543 287,▁were|▁sorrow|ed,round6
+sorrowed,be_been,string,been sorrowed,,v4_piletrain_llama,9,False,1063 28543 287,▁been|▁sorrow|ed,round6
+sorrowed,obj_he,string,he sorrowed the,,v4_piletrain_llama,0,False,540 28543 287 278,▁he|▁sorrow|ed|▁the,round6
+sorrowed,end_he,string,he sorrowed.,,v4_piletrain_llama,30,False,540 28543 287 29889,▁he|▁sorrow|ed|.,round6
+sorrowed,obj_she,string,she sorrowed the,,v4_piletrain_llama,0,False,1183 28543 287 278,▁she|▁sorrow|ed|▁the,round6
+sorrowed,end_she,string,she sorrowed.,,v4_piletrain_llama,22,False,1183 28543 287 29889,▁she|▁sorrow|ed|.,round6
+sorrowed,obj_they,string,they sorrowed the,,v4_piletrain_llama,0,False,896 28543 287 278,▁they|▁sorrow|ed|▁the,round6
+sorrowed,end_they,string,they sorrowed.,,v4_piletrain_llama,6,False,896 28543 287 29889,▁they|▁sorrow|ed|.,round6
+sorrowed,obj_He,string,He sorrowed the,,v4_piletrain_llama,0,False,940 28543 287 278,▁He|▁sorrow|ed|▁the,round6
+sorrowed,end_He,string,He sorrowed.,,v4_piletrain_llama,1,False,940 28543 287 29889,▁He|▁sorrow|ed|.,round6
+sorrowed,obj_She,string,She sorrowed the,,v4_piletrain_llama,0,False,2296 28543 287 278,▁She|▁sorrow|ed|▁the,round6
+sorrowed,end_She,string,She sorrowed.,,v4_piletrain_llama,0,False,2296 28543 287 29889,▁She|▁sorrow|ed|.,round6
+sorrowed,obj_They,string,They sorrowed the,,v4_piletrain_llama,0,False,2688 28543 287 278,▁They|▁sorrow|ed|▁the,round6
+sorrowed,end_They,string,They sorrowed.,,v4_piletrain_llama,0,False,2688 28543 287 29889,▁They|▁sorrow|ed|.,round6
+staged,obj_he,string,he staged the,,v4_piletrain_llama,1354,False,540 380 4063 278,▁he|▁st|aged|▁the,round6
+staged,end_he,string,he staged.,,v4_piletrain_llama,71,False,540 380 4063 29889,▁he|▁st|aged|.,round6
+staged,obj_she,string,she staged the,,v4_piletrain_llama,398,False,1183 380 4063 278,▁she|▁st|aged|▁the,round6
+staged,end_she,string,she staged.,,v4_piletrain_llama,12,False,1183 380 4063 29889,▁she|▁st|aged|.,round6
+staged,obj_they,string,they staged the,,v4_piletrain_llama,756,False,896 380 4063 278,▁they|▁st|aged|▁the,round6
+staged,end_they,string,they staged.,,v4_piletrain_llama,50,False,896 380 4063 29889,▁they|▁st|aged|.,round6
+staged,obj_He,string,He staged the,,v4_piletrain_llama,267,False,940 380 4063 278,▁He|▁st|aged|▁the,round6
+staged,end_He,string,He staged.,,v4_piletrain_llama,0,False,940 380 4063 29889,▁He|▁st|aged|.,round6
+staged,obj_She,string,She staged the,,v4_piletrain_llama,54,False,2296 380 4063 278,▁She|▁st|aged|▁the,round6
+staged,end_She,string,She staged.,,v4_piletrain_llama,0,False,2296 380 4063 29889,▁She|▁st|aged|.,round6
+staged,obj_They,string,They staged the,,v4_piletrain_llama,143,False,2688 380 4063 278,▁They|▁st|aged|▁the,round6
+staged,end_They,string,They staged.,,v4_piletrain_llama,0,False,2688 380 4063 29889,▁They|▁st|aged|.,round6
+thwarted,overall,string,thwarted,,v4_piletrain_llama,261736,False,266 10305 287,▁th|wart|ed,round6
+thwarted,be_was,string,was thwarted,,v4_piletrain_llama,27286,False,471 266 10305 287,▁was|▁th|wart|ed,round6
+thwarted,be_were,string,were thwarted,,v4_piletrain_llama,16023,False,892 266 10305 287,▁were|▁th|wart|ed,round6
+thwarted,be_been,string,been thwarted,,v4_piletrain_llama,18801,False,1063 266 10305 287,▁been|▁th|wart|ed,round6
+thwarted,obj_he,string,he thwarted the,,v4_piletrain_llama,159,False,540 266 10305 287 278,▁he|▁th|wart|ed|▁the,round6
+thwarted,end_he,string,he thwarted.,,v4_piletrain_llama,18,False,540 266 10305 287 29889,▁he|▁th|wart|ed|.,round6
+thwarted,obj_she,string,she thwarted the,,v4_piletrain_llama,38,False,1183 266 10305 287 278,▁she|▁th|wart|ed|▁the,round6
+thwarted,end_she,string,she thwarted.,,v4_piletrain_llama,12,False,1183 266 10305 287 29889,▁she|▁th|wart|ed|.,round6
+thwarted,obj_they,string,they thwarted the,,v4_piletrain_llama,146,False,896 266 10305 287 278,▁they|▁th|wart|ed|▁the,round6
+thwarted,end_they,string,they thwarted.,,v4_piletrain_llama,5,False,896 266 10305 287 29889,▁they|▁th|wart|ed|.,round6
+thwarted,obj_He,string,He thwarted the,,v4_piletrain_llama,46,False,940 266 10305 287 278,▁He|▁th|wart|ed|▁the,round6
+thwarted,end_He,string,He thwarted.,,v4_piletrain_llama,0,False,940 266 10305 287 29889,▁He|▁th|wart|ed|.,round6
+thwarted,obj_She,string,She thwarted the,,v4_piletrain_llama,7,False,2296 266 10305 287 278,▁She|▁th|wart|ed|▁the,round6
+thwarted,end_She,string,She thwarted.,,v4_piletrain_llama,0,False,2296 266 10305 287 29889,▁She|▁th|wart|ed|.,round6
+thwarted,obj_They,string,They thwarted the,,v4_piletrain_llama,15,False,2688 266 10305 287 278,▁They|▁th|wart|ed|▁the,round6
+thwarted,end_They,string,They thwarted.,,v4_piletrain_llama,0,False,2688 266 10305 287 29889,▁They|▁th|wart|ed|.,round6
+tolerated,obj_he,string,he tolerated the,,v4_piletrain_llama,564,False,540 20341 630 278,▁he|▁toler|ated|▁the,round6
+tolerated,end_he,string,he tolerated.,,v4_piletrain_llama,76,False,540 20341 630 29889,▁he|▁toler|ated|.,round6
+tolerated,obj_she,string,she tolerated the,,v4_piletrain_llama,368,False,1183 20341 630 278,▁she|▁toler|ated|▁the,round6
+tolerated,end_she,string,she tolerated.,,v4_piletrain_llama,69,False,1183 20341 630 29889,▁she|▁toler|ated|.,round6
+tolerated,obj_they,string,they tolerated the,,v4_piletrain_llama,464,False,896 20341 630 278,▁they|▁toler|ated|▁the,round6
+tolerated,end_they,string,they tolerated.,,v4_piletrain_llama,38,False,896 20341 630 29889,▁they|▁toler|ated|.,round6
+tolerated,obj_He,string,He tolerated the,,v4_piletrain_llama,681,False,940 20341 630 278,▁He|▁toler|ated|▁the,round6
+tolerated,end_He,string,He tolerated.,,v4_piletrain_llama,4,False,940 20341 630 29889,▁He|▁toler|ated|.,round6
+tolerated,obj_She,string,She tolerated the,,v4_piletrain_llama,641,False,2296 20341 630 278,▁She|▁toler|ated|▁the,round6
+tolerated,end_She,string,She tolerated.,,v4_piletrain_llama,0,False,2296 20341 630 29889,▁She|▁toler|ated|.,round6
+tolerated,obj_They,string,They tolerated the,,v4_piletrain_llama,132,False,2688 20341 630 278,▁They|▁toler|ated|▁the,round6
+tolerated,end_They,string,They tolerated.,,v4_piletrain_llama,2,False,2688 20341 630 29889,▁They|▁toler|ated|.,round6
+unclipped,overall,string,unclipped,,v4_piletrain_llama,20505,False,443 11303 2986,▁un|cli|pped,round6
+unclipped,be_was,string,was unclipped,,v4_piletrain_llama,101,False,471 443 11303 2986,▁was|▁un|cli|pped,round6
+unclipped,be_were,string,were unclipped,,v4_piletrain_llama,73,False,892 443 11303 2986,▁were|▁un|cli|pped,round6
+unclipped,be_been,string,been unclipped,,v4_piletrain_llama,40,False,1063 443 11303 2986,▁been|▁un|cli|pped,round6
+unclipped,obj_he,string,he unclipped the,,v4_piletrain_llama,270,False,540 443 11303 2986 278,▁he|▁un|cli|pped|▁the,round6
+unclipped,end_he,string,he unclipped.,,v4_piletrain_llama,8,False,540 443 11303 2986 29889,▁he|▁un|cli|pped|.,round6
+unclipped,obj_she,string,she unclipped the,,v4_piletrain_llama,167,False,1183 443 11303 2986 278,▁she|▁un|cli|pped|▁the,round6
+unclipped,end_she,string,she unclipped.,,v4_piletrain_llama,5,False,1183 443 11303 2986 29889,▁she|▁un|cli|pped|.,round6
+unclipped,obj_they,string,they unclipped the,,v4_piletrain_llama,9,False,896 443 11303 2986 278,▁they|▁un|cli|pped|▁the,round6
+unclipped,end_they,string,they unclipped.,,v4_piletrain_llama,2,False,896 443 11303 2986 29889,▁they|▁un|cli|pped|.,round6
+unclipped,obj_He,string,He unclipped the,,v4_piletrain_llama,450,False,940 443 11303 2986 278,▁He|▁un|cli|pped|▁the,round6
+unclipped,end_He,string,He unclipped.,,v4_piletrain_llama,0,False,940 443 11303 2986 29889,▁He|▁un|cli|pped|.,round6
+unclipped,obj_She,string,She unclipped the,,v4_piletrain_llama,180,False,2296 443 11303 2986 278,▁She|▁un|cli|pped|▁the,round6
+unclipped,end_She,string,She unclipped.,,v4_piletrain_llama,2,False,2296 443 11303 2986 29889,▁She|▁un|cli|pped|.,round6
+unclipped,obj_They,string,They unclipped the,,v4_piletrain_llama,7,False,2688 443 11303 2986 278,▁They|▁un|cli|pped|▁the,round6
+unclipped,end_They,string,They unclipped.,,v4_piletrain_llama,0,False,2688 443 11303 2986 29889,▁They|▁un|cli|pped|.,round6
