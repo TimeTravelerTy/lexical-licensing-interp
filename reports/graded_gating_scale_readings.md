@@ -116,3 +116,21 @@ plain (89), passive *by*, the C1 / MA joint draws.
   differ, so nothing is read from the trend.
 - **Not run at scale:** the other constructions, LEACE and the mechanism. Wording: "the passive transfer and its
   dependence replicate in Pythia-6.9B and 12B at the same relative depth".
+
+## FG-MA in three models: the model's own behaviour depends on the coordinate in every construction
+
+Share of each construction's natural T − I contrast removed by mean-ablating the v2 coordinate at the first rule site
+(eval plain, 8 contexts per pair; `reports/construction_ablation.md`; random directions 0.00 ± 0.01 everywhere):
+
+| model | passive (*by*) | active (O) | OR (L_OR) | TC (L_TC) |
+|---|---|---|---|---|
+| Pythia 8 | 0.38 [0.27, 0.64] | 0.65 [0.60, 0.70] | 0.62 [0.56, 0.70] | 0.59 [0.51, 0.68] |
+| Gemma 5 | 0.80 [0.49, 1.72] | 0.66 [0.58, 0.75] | 0.35 [0.27, 0.44] | 0.23 [0.06, 0.40] |
+| OLMo 9 | 0.20 [0.14, 0.39] | 0.66 [0.61, 0.71] | 0.38 [0.34, 0.42] | 0.33 [0.28, 0.41] |
+
+- **Every declared cell holds (12 of 12).** Pythia's rerun reproduces FG's readouts exactly (max |Δ| 0).
+- **The active object contrast is the most stable:** 0.65–0.66 in all three models. Passive *by* varies most (0.20–0.80;
+  Gemma's natural gap is small).
+- **For §4:** "Setting one coordinate at the verb to its mean removes 0.2–0.8 of the model's own T − I contrast in every
+  construction tested, in all three models (random directions 0)." This replaces the passive-only headline. Passive
+  *by* becomes one row.
