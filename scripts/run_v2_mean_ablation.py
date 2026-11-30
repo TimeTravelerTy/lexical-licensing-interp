@@ -101,6 +101,10 @@ def run(a):
     R = R.sort_values(["split", "fold", "side", "item_id"]).reset_index(drop=True)
     R["row"] = np.arange(len(R))
     U = np.unique(R.pid.to_numpy())
+    # mu weights: each item's good and bad prompt once (occurrences, not unique strings)
+    occ = pd.Series(np.r_[ii.good_prompt.map(pid).to_numpy(), ii.bad_prompt.map(pid).to_numpy()]).value_counts()
+    wU = occ.reindex(U).to_numpy(float)
+    assert np.isfinite(wU).all() and wU.sum() == 2 * len(it)
     sites = list(cfg["sites"])
     log(f"{it.pair_id.nunique()} pairs, {len(it)} items, {len(R)} rows, {len(U)} prompts")
 
@@ -115,6 +119,7 @@ def run(a):
             rr = torch.arange(len(anc), device=dev)
             S[torch.as_tensor(ids, device=dev)] = torch.stack([o.hidden_states[s][rr, anc].float() for s in sites], 1)
     Uix = torch.as_tensor(U, device=dev)
+    wUt = torch.as_tensor(wU / wU.sum(), dtype=torch.float32, device=dev)
     log("natural states done")
 
     ZERO = torch.zeros(d, 1, device=dev)
@@ -145,7 +150,8 @@ def run(a):
                 B, h, dn = load_bases(dpath, cfg["folds"], torch, dev)
                 checks["sha256"][f"{name}_site{site}"] = h
                 checks["unit_norm_max_dev"][f"{name}_site{site}"] = dn
-                mu = {k: float((Su @ B[k][:, 0]).mean()) for k in B}
+                mu = {k: float(wUt @ (Su @ B[k][:, 0])) for k in B}
+                sd = {k: float((Su @ B[k][:, 0]).std()) for k in B}
                 mus += [{"site": site, "instrument": name, "split": k[0], "fold": k[1], "mu": v} for k, v in mu.items()]
                 res = forward_rows(site, lambda k: B[k], lambda k, n: (mu[k] * B[k][:, 0])[None].expand(n, d))
                 out_rows.append(pd.DataFrame({"row": R.row, "site": site, "instrument": name, **res}))
@@ -159,6 +165,22 @@ def run(a):
                 m0, p0 = runner.patched(pp, hb, site, ZERO, full=True)
                 checks["identity_max_abs"][f"{name}_site{site}"] = max(
                     [float((m1 - m0).abs().max())] + [float((p1[k] - p0[k]).abs().max()) for k in READS])
+                # achieved mu: the written state's projection, read at the next layer's input
+                got = {}
+
+                def grab(m, args, kwargs):
+                    h = args[0] if args else kwargs["hidden_states"]
+                    got["h"] = h[torch.arange(len(anc), device=dev), anc].float()
+
+                hk = runner.layers[site].register_forward_pre_hook(grab, with_kwargs=True)
+                try:
+                    runner.patched(pp, (mu[key] * B[key][:, 0])[None].expand(len(pp), d), site, B[key])
+                finally:
+                    hk.remove()
+                pj = got["h"] @ B[key][:, 0]
+                checks.setdefault("achieved_mu", {})[f"{name}_site{site}"] = {
+                    "mean_bias_sd": float((pj.mean() - mu[key]) / sd[key]),
+                    "max_abs_dev_sd": float((pj - mu[key]).abs().max() / sd[key])}
                 log(f"site {site} {name}: done (identity {checks['identity_max_abs'][f'{name}_site{site}']:.4f})")
     A = pd.concat(out_rows, ignore_index=True)
     checks["finite"] = bool(np.isfinite(A[["M"] + list(READS)].to_numpy(float)).all())

@@ -18,6 +18,7 @@ Outputs (--out-dir): keys.parquet (one row per key with all readouts), meta.json
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -32,12 +33,15 @@ from run_passive_test import PassiveRunner
 CFG = {
     "pythia": dict(hf="EleutherAI/pythia-1.4b", passive="data/verb_expansion/eval/passive_test",
                    cons="data/verb_expansion/eval/constructions", site=8,
+                   folds="results/das_round2/final_strict/pairs_folds.csv",
                    v2="results/pythia/das_v2/final_strict_site8"),
     "gemma": dict(hf="google/gemma-3-1b-pt", passive="results/gemma/expanded_eval/passive_test",
                   cons="results/gemma/expanded_eval/constructions_data", site=5,
+                  folds="results/gemma/das/transfer/final_strict/pairs_folds.csv",
                   v2="results/gemma/das_v2/final_strict_site5"),
     "olmo": dict(hf="allenai/OLMo-2-0425-1B", passive="results/olmo/expanded_eval/passive_test",
                  cons="results/olmo/expanded_eval/constructions_data", site=9,
+                 folds="results/olmo/das/transfer/final_strict/pairs_folds.csv",
                  v2="results/olmo/das_v2/final_strict_site9"),
 }
 FRAMES = ("passive", "OR", "TC", "active")
@@ -55,61 +59,74 @@ def clamp_modules(model):
 
 
 def build_keys(a, cfg, tok):
+    """Keys matched across frames: per (pair, slot j), one fold f (the das_pair's split-0 fold for fold-protected
+    pairs, else drawn), the DAS pairs held out in fold f (minus the pair's own das_pair) as donor pairs, and one
+    subject per (pair, j, donor pair). Slot j of every frame gets the same fold, donors and subjects."""
     rng = np.random.default_rng(a.seed)
     fz = pd.read_csv(a.frozen)
     ev = set(fz[fz.eval_v2.astype(bool)].pair_id)
     pit = pd.read_csv(Path(cfg["passive"]) / "items.csv", low_memory=False)
     pP = pd.read_csv(Path(cfg["passive"]) / "prompts.csv")
-    pplan = pd.read_csv(Path(cfg["passive"]) / "plan.csv.gz",
-                        usecols=["item_id", "split", "fold", "side", "cond", "donor", "donor_pair"])
+    pplan = pd.read_csv(Path(cfg["passive"]) / "plan.csv.gz", usecols=["side", "cond", "donor", "donor_pair"])
     cit = pd.read_csv(Path(cfg["cons"]) / "items.csv")
     cP = pd.read_csv(Path(cfg["cons"]) / "prompts.csv")
-    cplan = pd.read_csv(Path(cfg["cons"]) / "plan.csv.gz", usecols=["item_id", "split", "fold"]).drop_duplicates()
-    pfold = pplan[pplan.split == 0].drop_duplicates("item_id").set_index("item_id").fold
-    cfold = cplan[cplan.split == 0].drop_duplicates("item_id").set_index("item_id").fold
+    folds = pd.read_csv(cfg["folds"]).set_index("pair_id").fold_split0
+    nf = int(folds.max()) + 1
     pit = pit[(pit.bad_class == "plain") & pit.pair_id.isin(ev)]
     pairs = sorted(pit.pair_id.unique())
     if a.max_pairs:
         pairs = pairs[:a.max_pairs]
     pr = pit.drop_duplicates("pair_id").set_index("pair_id").loc[pairs]
-    # donors: the DAS donor pairs of the passive plan; their active prompts (all subjects) from the construction prompts
+    # donor pairs: the plan's DAS donor pairs; their active prompts (every subject) from the construction prompts
     dp = pplan[(pplan.side == "bad") & pplan.cond.isin(["T", "I"])][["cond", "donor", "donor_pair"]].drop_duplicates()
     dlem = dp.assign(lemma=pP.lemma.values[dp.donor.to_numpy()]).groupby(["donor_pair", "cond"]).lemma.unique()
     act = cP[cP.kind == "active"]
     actd = {(r.lemma, r.subject): r.prompt for r in act.itertuples()}
     subjects = sorted(act.subject.unique())
     qs = sorted(dp.donor_pair.astype(str).unique())
+    assert set(qs) <= set(folds.index), "donor pairs missing from the fold file"
     donors = {}
     for q in qs:
         lt, li = dlem[(q, "T")], dlem[(q, "I")]
         assert len(lt) == 1 and len(li) == 1, (q, lt, li)
         donors[q] = {s: (actd[(lt[0], s)], actd[(li[0], s)]) for s in subjects}
+    nslot = max(a.contexts, len(subjects))
+    slot = {}
+    for p in pairs:
+        own = pr.loc[p, "das_pair"]
+        own = own if isinstance(own, str) and own in folds.index else None
+        for j in range(nslot):
+            f = int(folds[own]) if own else int(rng.integers(nf))
+            held = [q for q in qs if int(folds[q]) == f and q != own]
+            slot[(p, j)] = (f, {q: subjects[int(rng.integers(len(subjects)))] for q in held})
     rows = []
     for fr in FRAMES:
         for p in pairs:
             band = pr.loc[p, "band"]
             if fr == "passive":
                 g = pit[pit.pair_id == p]
-                g = g.iloc[rng.choice(len(g), min(a.contexts, len(g)), replace=False)]
-                bases = [(r.context_id, r.bad_prompt, r.good_prompt, int(pfold[r.item_id])) for r in g.itertuples()]
+                g = g.iloc[np.sort(rng.choice(len(g), min(a.contexts, len(g)), replace=False))]
+                bases = [(r.context_id, r.bad_prompt, r.good_prompt) for r in g.itertuples()]
             elif fr in ("OR", "TC"):
                 g = cit[(cit.pair_id == p) & (cit.construction == fr) & (cit.bad_class == "plain")]
                 assert len(g), (fr, p)
-                g = g.iloc[rng.choice(len(g), min(a.contexts, len(g)), replace=False)]
-                bases = [(r.context_id, r.bad_prompt, r.good_prompt, int(cfold[r.item_id])) for r in g.itertuples()]
+                g = g.iloc[np.sort(rng.choice(len(g), min(a.contexts, len(g)), replace=False))]
+                bases = [(r.context_id, r.bad_prompt, r.good_prompt) for r in g.itertuples()]
             else:
                 gl, bl = pr.loc[p, "good_lemma"], pr.loc[p, "bad_lemma"]
-                f0 = int(pplan[(pplan.split == 0) & pplan.item_id.isin(set(pit[pit.pair_id == p].item_id))]
-                         .drop_duplicates("item_id").fold.mode().iloc[0])
-                bases = [(f"active/{s}", actd[(bl, s)], actd[(gl, s)], f0) for s in subjects]
-            for ctx, bad, good, fold in bases:
-                for q in qs:
-                    s = subjects[int(rng.integers(len(subjects)))]
+                bases = [(f"active/{s}", actd[(bl, s)], actd[(gl, s)]) for s in subjects]
+            for j, (ctx, bad, good) in enumerate(bases):
+                f, held = slot[(p, j)]
+                for q, s in held.items():
                     tp, ip = donors[q][s]
-                    rows.append({"frame": fr, "pair_id": p, "band": band, "context_id": ctx, "base": bad,
-                                 "good": good, "fold": fold, "donor_pair": q, "donor_subject": s, "T": tp, "I": ip})
+                    rows.append({"frame": fr, "pair_id": p, "band": band, "slot": j, "context_id": ctx, "base": bad,
+                                 "good": good, "fold": f, "donor_pair": q, "donor_subject": s, "T": tp, "I": ip})
     K = pd.DataFrame(rows)
     K["ntok"] = [len(tok(x, add_special_tokens=False).input_ids) for x in K.base]
+    K["clamp_check"] = False
+    for fr in FRAMES:  # random keys per frame (all lengths and folds) for the real-clamp check
+        ix = K.index[K.frame == fr].to_numpy()
+        K.loc[rng.choice(ix, min(a.clamp_check, len(ix)), replace=False), "clamp_check"] = True
     return K, qs
 
 
@@ -202,7 +219,8 @@ def run(a):
             for k in ("by", "logit", "logZ", "O")}
     cols["xnorm_II"] = np.full(len(K), np.nan, np.float32)
     cols["dc"] = np.full(len(K), np.nan, np.float32)
-    checks = {"head_max_abs_by": 0.0, "self_patch_max_abs_by": {}, "clamp_max_abs_by": {}, "nat_vs_stored": None}
+    checks = {"head_max_abs_by": 0.0, "self_patch_max_abs_by": {}, "clamp_max_abs_by": {}, "nat_vs_stored": None,
+              "bases_sha256": hashlib.sha256((Path(cfg["v2"]) / "bases.pt").read_bytes()).hexdigest()}
     # unedited bases and good prompts: once per prompt; self-patch on the first batch of each frame's bases
     natr = {}
     with torch.no_grad():
@@ -223,18 +241,21 @@ def run(a):
             cols[f"{c}_{k}"][:] = [natr[p_][k] for p_ in K[colname]]
     log("natural pass done")
     order = K.sort_values(["frame", "ntok"]).index.to_numpy()
-    seen = {f: 0 for f in FRAMES}
+
+    def edit_inputs(g):
+        dv = torch.stack([bases[int(f)] for f in g.fold])
+        sT = torch.stack([dstate[p] for p in g["T"]])
+        sI = torch.stack([dstate[p] for p in g["I"]])
+        return dv, sT, sI
+
     with torch.no_grad():
         for i in range(0, len(order), a.batch):
             ix = order[i:i + a.batch]
             g = K.loc[ix]
-            dv = torch.stack([bases[int(f)] for f in g.fold])
-            sT = torch.stack([dstate[p] for p in g["T"]])
-            sI = torch.stack([dstate[p] for p in g["I"]])
+            dv, sT, sI = edit_inputs(g)
             base = g.base.tolist()
             zT, cT = fwd(base, sT, dv)
-            want_clamp = any(seen[f] < a.clamp_check for f in g.frame.unique())
-            zI, cI = fwd(base, sI, dv, capture="comps" if want_clamp else False)
+            zI, cI = fwd(base, sI, dv)
             dc = ((sT - sI) * dv).sum(-1)
             delta = dc[:, None] * dv
             zRI, zRT = head_of(cI["x"] + delta), head_of(cT["x"] - delta)
@@ -246,16 +267,28 @@ def run(a):
                     cols[f"{c}_{k}"][ix] = v.cpu().numpy()
             cols["xnorm_II"][ix] = cI["x"].norm(dim=-1).cpu().numpy()
             cols["dc"][ix] = dc.cpu().numpy()
-            if want_clamp:  # real clamp: TT with every residual-added output at the anchor set to II's
-                tgt = {k: v for k, v in cI.items() if isinstance(k, tuple)}
-                zC, _ = fwd(base, sT, dv, clamp=tgt)
-                dif = (reads(zC)["by"] - reads(zRI)["by"]).abs()
-                for f in g.frame.unique():
-                    m = torch.as_tensor((g.frame == f).to_numpy(), device=dev)
-                    checks["clamp_max_abs_by"][f] = max(checks["clamp_max_abs_by"].get(f, 0.0), float(dif[m].max()))
-                    seen[f] += int(m.sum())
             if (i // a.batch) % 20 == 0:
                 log(f"{i + len(ix)} / {len(K)}")
+        # real clamp on random keys of each frame: TT with every residual-added output at the anchor set to II's
+        checks["clamp_x_rel_max"] = {}
+        for fr in FRAMES:
+            cix = K.index[(K.frame == fr) & K.clamp_check].to_numpy()
+            for i in range(0, len(cix), a.batch):
+                ix = cix[i:i + a.batch]
+                g = K.loc[ix]
+                dv, sT, sI = edit_inputs(g)
+                base = g.base.tolist()
+                _, cI = fwd(base, sI, dv, capture="comps")
+                tgt = {k: v for k, v in cI.items() if isinstance(k, tuple)}
+                zC, cC = fwd(base, sT, dv, clamp=tgt)
+                delta = ((sT - sI) * dv).sum(-1)[:, None] * dv
+                zRI = head_of(cI["x"] + delta)
+                d_by = float((reads(zC)["by"] - reads(zRI)["by"]).abs().max())
+                d_x = float(((cC["x"] - cI["x"] - delta).abs().max(-1).values / delta.abs().max(-1).values.clamp_min(1e-12)).max())
+                checks["clamp_max_abs_by"][fr] = max(checks["clamp_max_abs_by"].get(fr, 0.0), d_by)
+                checks["clamp_x_rel_max"][fr] = max(checks["clamp_x_rel_max"].get(fr, 0.0), d_x)
+            checks.setdefault("clamp_keys", {})[fr] = {"n": int(len(cix)), "ntok": sorted(K.loc[cix, "ntok"].unique().tolist()),
+                                                      "folds": sorted(K.loc[cix, "fold"].unique().tolist())}
     for k, v in cols.items():
         K[k] = v
     checks["finite"] = bool(np.isfinite(K[list(cols)].to_numpy(float)).all())

@@ -151,3 +151,32 @@ in actives; the final-norm scale per frame.
   identical to, C1's D.
 - The OR / TC *by* numbers that motivated DP were read before these rules (stored runs). DP's frames and keys are new
   forward passes.
+
+## Amendments (Nov 30, after Codex's pre-run review; before any full run)
+A 3-pair smoke per model had run to test the code. Its tables (3 pairs, CIs undefined or wide) were seen and are not
+evidence. Changes:
+- **DP donors are held out from the basis, as in the passive plan.** The declared keys used all 29 DAS donor pairs
+  under an arbitrary fold, so some donors were training pairs of the basis. Now, per (pair, slot j):
+  - one fold f: the das_pair's split-0 fold for the 8 fold-protected pairs, otherwise drawn;
+  - the donor pairs are the DAS pairs held out in fold f, minus the pair's own das_pair;
+  - one donor subject per donor pair.
+  Slot j of every frame gets the same fold, donors and subjects, so the injected edits match across frames; only the
+  base context differs. Gemma has 28 DAS pairs, not 29.
+- **The DP bootstrap is presence-weighted** over each pair's held-out donor pairs.
+- **The DP real-clamp check** runs on 256 random keys per frame, covering every length and fold, not the shortest
+  ones. It also checks the final-norm input directly: max |x_clamp − (x_II + δ)| / max |δ| ≤ 1e-3.
+- **DP1** is gated on lo95(Dr(passive)) > 0 and tests Dr(F) − 0.5 · Dr(passive) on joint draws, in place of the ratio
+  CI. Frames whose direct part reverses sign (hi95(Dr(F)) < 0) are listed.
+- **DP2** reports three things separately per frame:
+  - positive: lo95(D(F)) > 0;
+  - within ±0.2 G(passive);
+  - larger in passives: lo95(E(F)) > 0.
+  §3 says "larger in passives" only on the third. The C1 / C2 wording rules above apply with these.
+- **DP reports** P(by) baselines (unedited and under II) and absolute probability changes beside the nats. The
+  stored-gap check uses one row per pair and context, and the v2 bases' sha256 must equal the passive run's.
+- **MA's μ** weights each item's good and bad prompt once (occurrences), not each unique string.
+- **MA's fail-closed checks** now also cover:
+  - exact coverage of every row under every instrument × site;
+  - finite stored joins;
+  - u_md's sha256 against its stored passive run;
+  - the achieved coordinate after ablation, read at the next layer's input: mean bias within 0.05 sd of h·u.

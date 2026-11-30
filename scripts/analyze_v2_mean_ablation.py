@@ -55,13 +55,25 @@ def main(a):
         if n == "v2":
             ok = checks["sha256"][k] == v2meta["bases_sha256"][s]
         elif n == "umd":
-            ok = True  # u_md site dirs have no control_meta; the sha is recorded in meta.json
+            um = json.loads(Path(f"results/{a.model}/expanded_eval/passive_umd/run_meta.json").read_text())
+            ok = checks["sha256"][k] == um["bases_sha256"][s]
         else:
             cm = json.loads(Path(f"results/{a.model}/das_v2/c1_controls/bases/{n}_site{s}/control_meta.json").read_text())
             ok = checks["sha256"][k] == cm["sha256"]
         if not ok:
             bad.append(f"sha256 {k}")
+    for k, v in checks.get("achieved_mu", {}).items():
+        if not abs(v["mean_bias_sd"]) <= 0.05:
+            bad.append(f"achieved mu {k}")
+    # exact coverage: every row under none and every expected instrument x site, all finite
+    for k in ["none_site0"] + sorted(expected):
+        n, s_ = k.rsplit("_site", 1)
+        sub = A[(A.instrument == n) & (A.site == int(s_))]
+        if len(sub) != len(R) or not sub.row.sort_values().reset_index(drop=True).equals(R.row.sort_values().reset_index(drop=True)):
+            bad.append(f"coverage {k}")
     nat = pd.read_parquet(Path(f"results/{a.model}/das_v2/expanded_eval/passive_rule/natural.parquet")).set_index("pid").by
+    if nat.reindex(R.pid).isna().any():
+        bad.append("stored natural join")
     none = A[A.instrument == "none"].set_index("row").by
     dif = np.abs(none.reindex(R.row).to_numpy() - nat.reindex(R.pid).to_numpy())
     checks["none_vs_stored_median_abs_by"] = float(np.nanmedian(dif))
