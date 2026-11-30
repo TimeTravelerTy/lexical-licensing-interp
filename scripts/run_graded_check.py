@@ -57,6 +57,12 @@ def run(a):
     runner = PassiveRunner(a)
     dev, site = runner.device, cfg["site"]
     V = eval_verbs(cfg, a.frozen)
+    if a.verbs:  # alternating verbs (reports/alternators_rules.md) + 10 T and 10 I GC verbs as a rerun check
+        A = pd.read_csv(a.verbs)
+        A = A[A.use == "test"][["part", "lemma", "type"]].rename(columns={"type": "subtype"}).assign(cls="ALT", pair_id="")
+        G = V.groupby("cls").head(10).assign(subtype=lambda d: "gc_check_" + d.cls)
+        V = pd.concat([A, G], ignore_index=True)[["part", "lemma", "pair_id", "cls", "subtype"]]
+        assert not V.part.duplicated().any(), "an alternating participle is also a GC verb"
     if a.max_verbs:
         V = V.groupby("cls").head(a.max_verbs).reset_index(drop=True)
     P = [(i, f"{s} {aux} {p}") for i, p in enumerate(V.part) for s, aux in SUBJECTS]
@@ -118,6 +124,7 @@ if __name__ == "__main__":
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--max-verbs", type=int, default=0)
+    ap.add_argument("--verbs", default="", help="alternating-verb list (data/alternators/verbs.csv) instead of GC's")
     ap.add_argument("--bos", action=argparse.BooleanOptionalAction, default=None)
     ap.add_argument("--fp32-unembed", action=argparse.BooleanOptionalAction, default=None)
     run(ap.parse_args())
