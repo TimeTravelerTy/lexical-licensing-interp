@@ -5,6 +5,7 @@ This file sits under `docs/paper_plan.md`. It maps each claim to the results tha
 **Writing conventions.**
 - The main text leads with claims and comparable effect sizes (D / G, S, nats with 95% CIs). Rule labels (A1, MA3, CA1, T3, ...) and the word "declared" are repo bookkeeping for tracing numbers to reports; they do not appear in the paper. The paper states method choices as method (sites picked by held-out interchange accuracy, not by transfer; margins defined up front) and marks the few analyses chosen after seeing results.
 - The model names are Pythia-1.4B, Gemma-3-1B and OLMo-2-1B. Not "v2" (repo history). Describe the instruments as the DAS direction and the class-mean direction; a short symbol for each where their formulas are introduced is fine.
+- Sites in the text. Claims about where an effect sits come from the full depth curves (passive *by*, active object and the regime profile, DAS direction). Analyses run at a fixed set of sites report every site run, not the best one; the two sites per model are anchors chosen by held-out active interchange accuracy, not by transfer. Analyses chosen after seeing results rest on agreement across models and on the pairs not inspected in earlier rounds, not on one cell's CI.
 - Readout priority: *by* in passives and closure (closure − preposition) in OR / TC are the licensing readouts and lead. The object readout in actives is the licensing readout there; in OR / TC it is the check that separates licensing-like from surface transfer, not a headline.
 
 ## Contribution and question
@@ -61,9 +62,9 @@ C4 is introduced as one look at how the edit is read in Pythia: where its effect
   - Its shuffled-label comparator (same recipe, labels shuffled; not a null, |cos| 0.70–0.76 to v2) and random directions.
   - The class-mean direction (u_md): the T − I difference of natural state means over the same training pool.
   - Cross-fitted rank-1 LEACE erasers, with 20 permuted-label erasers as control.
-- **Sites.** Depth curves over all layers. Two rule sites per model, the first layers where held-out active interchange accuracy reaches 0.8 and 0.9: Pythia 8 / 12, Gemma 5 / 8, OLMo 9 / 11.
+- **Sites.** Depth curves over all layers for passive *by* and the active object (DAS direction). OR / TC at the two sites below plus a few deeper ones (Pythia 17, Gemma 12 / 15, OLMo 12 / 13); filler-gap at the sites listed in §3; class-mean direction, shuffled comparator and mean ablation at the two sites only. Two sites per model, the first layers where held-out active interchange accuracy reaches 0.8 and 0.9: Pythia 8 / 12, Gemma 5 / 8, OLMo 9 / 11.
 - **Units.** D = effect of a T-donor swap minus an I-donor swap on I-verb (bad) bases; G = the model's own T − I gap on the same readout; D / G as the common scale. Mean ablation: S = 1 − g_abl / g. Bootstrap over pairs (within band), contexts and donor pairs (2,000 draws), 95% CIs throughout.
-- **Analysis choices (one or two sentences, no rules language).** Sites, margins and readouts were fixed before each analysis; the few chosen after seeing results are marked where they appear (the equivalence-first classifier order, the filler-gap closure readout, the object-per-closure ratio).
+- **Analysis choices (one or two sentences, no rules language).** Sites, margins and readouts were fixed before each analysis; every site run is reported; the few analyses chosen after seeing results are marked where they appear (the equivalence-first classifier order, the filler-gap closure readout, the object-per-closure ratio).
 
 ## Claims and evidence
 
