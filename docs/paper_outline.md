@@ -1,6 +1,11 @@
-# Paper outline: which results carry which claim (Nov 24, revised after Codex review; C1 + C2 updated Nov 25 to v2 on the expanded set; C4 updated Nov 26 to v2; C5 restructured Nov 26; question, page plan, verb-position figure, §5 and dynamics revised Nov 26; shuffled-label framing and C5 cut Nov 26, the latter after the advisor meeting; Nov 30 fixes after independent Codex / Gemini reads of phase 1b: C4 scope, n5407 wording, controls' coupling, cosine "floor", §4 / §5 pages, *by* outside passives)
+# Paper outline (writing version, Dec 1)
 
-This file sits under `docs/paper_plan.md`. It maps each claim to the results that carry it in the main text, the ones that go to the appendix, and the experiments still worth running before the Dec 11 freeze. Anything not listed as main or appendix is cut from this paper (it stays in the thesis).
+This file sits under `docs/paper_plan.md`. It maps each claim to the results that carry it in the main text and the ones that go to the appendix. Anything not listed as main or appendix is cut from this paper (it stays in the thesis). Freeze Dec 11; ARR submission Jan 4. Revision history: `git log docs/paper_outline.md`.
+
+**Writing conventions.**
+- The main text leads with claims and comparable effect sizes (D / G, S, nats with 95% CIs). Rule labels (A1, MA3, CA1, T3, ...) and "declared" are for tracing numbers to reports; in the paper they appear once, in the rules paragraph of §2, and in the appendix pass / fail table.
+- The model names are Pythia-1.4B, Gemma-3-1B and OLMo-2-1B; "v2" is called "the DAS direction" and "u_md" "the class-mean direction" in the text.
+- Readout priority: *by* in passives and closure (closure − preposition) in OR / TC are the licensing readouts and lead. The object readout in actives is the licensing readout there; in OR / TC it is the check that separates licensing-like from surface transfer, not a headline.
 
 ## Contribution and question
 
@@ -10,7 +15,8 @@ This file sits under `docs/paper_plan.md`. It maps each claim to the results tha
 
 ## Thesis, with the limits next to it
 
-- A verb-site coordinate associated with transitivity, sensitive to surface NP cues (nonce, R4-C9), supports interventions that transfer across several constructions. On the held-out evaluation set (224 pairs; 89 plain primary) the v2 edit moves passive *by* by about the natural gap at the first rule site of Pythia and OLMo (D / G 1.05, 0.89; a shuffled-label DAS comparator 0.71, 0.66), and by more than the gap in Gemma (1.8–2.5× from site 8). The object side is model- and construction-dependent: the edit matches the natural object-relative profile only at the first OR site of Pythia and OLMo, and overshoots the natural object effect elsewhere.
+- A verb-site coordinate associated with transitivity, sensitive to surface NP cues (nonce, R4-C9), supports interventions that transfer across several constructions. On the held-out evaluation set (224 pairs; 89 plain primary) the v2 edit moves passive *by* by about the natural gap at the first rule site of Pythia and OLMo (D / G 1.05, 0.89; a shuffled-label DAS comparator 0.71, 0.66), and by more than the gap in Gemma (1.8–2.5× from site 8). The object side is model- and construction-dependent: the edit matches the natural object-relative profile only at the first OR site of Pythia and OLMo, and overshoots the natural object effect elsewhere. A class-mean direction fit on the same verbs without DAS optimization transfers too (0.89–1.09 of the DAS direction's passive *by* effect) and keeps the object within the natural gap in OR at every rule site, so the overshoot comes with the fit.
+- Setting the coordinate at the verb to its mean removes 0.2–0.8 of the model's own T − I contrast in passives, actives, object relatives and tough constructions in all three models (random directions 0). The class-mean coordinate removes comparable shares on the licensing readouts (somewhat less at the first rule site, as much or more at the second); what the DAS coordinate carries in addition is the object contrast.
 - Erasers fit on other verbs reduce the passive *by* gap by 0.53 [0.44, 0.67] (Pythia), 0.83 [0.61, 1.22] (Gemma) and 0.57 [0.45, 0.74] (OLMo). These are pooled reductions of a T − I gap, not per-verb fractions. Say "about half or more", never "at least half" (the Pythia and OLMo lower bounds are below 0.5).
 - In Pythia, a passive-conjunction set in MLPs 11 / 14, selected with v2 on half the held-out pairs, carries 0.62 [0.58, 0.66] of those layers' edit-induced *by* switch on the other half. Clamping it mediates 0.19 [0.15, 0.23] of the edit's T − I effect on *by* (activation-matched neurons 0.01; all of MLPs 11 + 14 0.26). u_md (class means on the same pool, no DAS optimization) passes the same four tests on the frozen set (switch 0.64, mediated 0.15, restored 0.22). Most of the edit's effect reaches the output through the residual stream itself (0.58 with every component at the participle clamped). Swapping only the v2 coordinate between natural paired sentences removes 0.14 of the model's own gap, and P mediates 0.27 of that; P's neuron swap alone does not detectably carry the natural gap.
 
@@ -23,7 +29,7 @@ Words to avoid: "one feature" (rank-1 success is not uniqueness; class informati
 | 1 | Introduction | 0.75 | Question, contributions |
 | 2 | Setup | 1.0 | Minimal pairs, 3 models, instruments (the DAS direction v2 with its shuffled-label comparator, u_md, LEACE), D / natural gap as the common unit, rules in one paragraph |
 | 3 | Reusable class information: transfer and context | 2.0 | C1 + C2 (verb positions and the graded check late in the section, before nonce) |
-| 4 | How much of the preference it carries | 1.5 | C3 + the v2 mean ablation (rank-k to the appendix) |
+| 4 | How much of the preference it carries | 1.5 | C3 + mean ablation per construction, DAS and class-mean coordinates (rank-k to the appendix) |
 | 5 | How Pythia reads it | 1.0 | C4 (NM1 / NM2 failed, so the page rule's 0.8–1.0 applies) |
 | 6 | Related work, discussion, limitations | 1.25 | |
 | | reserve | 0.5 | |
@@ -31,6 +37,33 @@ Words to avoid: "one feature" (rank-1 success is not uniqueness; class informati
 The page §6 (rare verbs) had goes to §3 (+0.25, graded check), §4 (+0.5, mean ablation beside LEACE) and the reserve (+0.25); see "Cut from this paper". §5 is back to 1.0 after phase 1b (Nov 30).
 
 C4 is introduced as one look at how the edit is read in Pythia: where its effect goes, how much of the model's own gap runs through the coordinate, and what the neurons that read it respond to. The direct-path check gives it a frame link at the component level: the coordinate's direct write to the output is the same in every frame, and the components at the participle add to it in passives and cancel it in OR / TC / actives. The neurons do not carry that link on their own (NM1 / NM2), and D1 is an activation result, so C4 does not claim the neurons explain the frame differences.
+
+## §1 Introduction (skeleton, 0.75 page)
+
+1. **Hook.** A verb licenses its arguments: *devour* takes an object and passivizes ("was devoured by"); *arrive* takes none and does not. A model that tracks this needs the verb's transitivity in a form it can reuse in any construction. Do LMs have such a form, or construction-specific patterns?
+2. **Question** (as in "Contribution and question" above): shared across verbs and constructions; how much behavior depends on it; how it is read.
+3. **Approach, one paragraph.** One rank-1 DAS direction at the verb, fit only on active sentences and only on training verbs, then tested on held-out verbs in four constructions it never saw (passive, object relative, tough, filler-gap), each read on its own construction-appropriate continuation against the model's own T − I gap. Beside it: a class-mean direction fit on the same verbs without DAS optimization; cross-fitted erasure and mean ablation for dependence; Pythia's readers.
+4. **Why this answers the DAS-overfitting worry** (Kumon & Yanaka) in one sentence: transfer out of the training construction is itself an out-of-distribution test, and the class-mean direction transfers too.
+5. **Contributions** (3–4 bullets; numbers only in the body):
+   - transfer across held-out verbs and constructions in three models, with construction-appropriate effects (*by* in passives, clause closure in OR / TC, object in actives) and an object check that separates licensing-like from surface transfer;
+   - dependence: one coordinate at the verb carries 0.2–0.8 of the model's own contrast per construction; erasers fit on other verbs remove about half or more of a new verb's passive *by* gap;
+   - the coordinate is graded: within class it tracks passive share (and object bias in two models), and alternating verbs sit between the classes, ordered by object bias;
+   - in Pythia, MLP readers shared across constructions, and passive-participle neurons that mediate part of the edit but not detectably the model's own contrast.
+6. **Methodological aside** (one sentence, optional): DAS optimization adds object push that the class difference does not, so object readouts of DAS edits need a fit-free comparator.
+
+## §2 Setup (skeleton, 1.0 page)
+
+- **Verbs and pairs.** Transitive (T) / intransitive (I) minimal pairs, the same sentence frame with only the verb changed. Training pool: 73 candidate pairs (per model, those passing a behavior filter: Pythia 72, Gemma 68, OLMo 71). Held-out evaluation: 224 pairs never used in fitting: 89 plain (primary), 128 whose I verb takes a prepositional object (reported apart), 7 excluded as contaminated. 23 of the 89 plain pairs are lemma-fresh (cleanest generalization row, appendix). Graded check and verb positions: 425 held-out verbs. Alternating verbs: 75 causative / inchoative and 98 unspecified-object verbs (FreqBLiMP lists), never in any fit or evaluation set.
+- **Constructions and readouts.** Passive ("The N was V-ed") → log P(*by*). Active ("SUBJ has V-ed") → log P(object set). Object relative (OR) → closure readout (main-clause continuation) − preposition; tough construction (TC) → end-of-clause − preposition. Filler-gap, embedded and matrix questions → the filler interaction of the object push and closure in the filled frame. *By* outside passives: the same edits in all four frames (direct-path check, three models).
+- **Models.** Pythia-1.4B, Gemma-3-1B, OLMo-2-1B; Pythia-6.9B / 12B for the scale sentence.
+- **Instruments.**
+  - The DAS direction (v2): rank-1 at the participle's last token, trained by interchange on active sentences to move the object-vs-intransitive margin; 15 cross-fitted bases (3 splits × 5 folds), each evaluated only on pairs outside its training fold.
+  - Its shuffled-label comparator (same recipe, labels shuffled; not a null, |cos| 0.70–0.76 to v2) and random directions.
+  - The class-mean direction (u_md): the T − I difference of natural state means over the same training pool.
+  - Cross-fitted rank-1 LEACE erasers, with 20 permuted-label erasers as control.
+- **Sites.** Depth curves over all layers. Two rule sites per model, the first layers where held-out active interchange accuracy reaches 0.8 and 0.9: Pythia 8 / 12, Gemma 5 / 8, OLMo 9 / 11.
+- **Units.** D = effect of a T-donor swap minus an I-donor swap on I-verb (bad) bases; G = the model's own T − I gap on the same readout; D / G as the common scale. Mean ablation: S = 1 − g_abl / g. Bootstrap over pairs (within band), contexts and donor pairs (2,000 draws), 95% CIs throughout.
+- **Rules paragraph.** Every test reported as holding or failing was written down before it was run (commit-dated rule files); the appendix lists each with its outcome. Analyses chosen after seeing output are labelled as such (the equivalence-first classifier order, the filler-gap closure readout, the object-per-closure ratio).
 
 ## Claims and evidence
 
@@ -44,7 +77,7 @@ Source: `reports/v2_expanded_readings.md` (v2, 224 held-out pairs, primary 89 pl
   - Deepest sites (Pythia 17, OLMo 12–13): *by* falls while O rises 3.6–4.1 nats. This is the object-next regime and belongs on the same curve.
   - Prepositional pairs (128) as their own panel or sentence: *by* RISE at every first and second rule site.
 - **Main, depth profile (same figure):** *by* rise with small O, then both, then O with *by* suppressed, in depth order in Pythia (A 1–9, M 11–14, S− 16–17) and OLMo (A 1–4, M 6–11, S− 12–15). Gemma shows the first two regimes only (A 0–4, M 5–15). "Abstract" = O inside the small-effect margin, not zero: Pythia 8 O +0.29 [0.23, 0.36], 12% of the edit's active O effect. Disclose in methods that the equivalence-first classifier order was adopted after the output was read; OLMo's S1 holds only under it (frozen order in the appendix).
-- **Main, OR / TC (Figure 1b), read against each construction's natural profile:**
+- **Main, OR / TC (Figure 1b), read against each construction's natural profile.** Lead with closure; the object is the check:
   - At the first rule sites the edit raises the closure readout itself (OR +1.60 / +0.46 / +1.40 nats; TC +0.87 / +0.25 / +0.65, Pythia / Gemma / OLMo) and lowers PREP, so L rises in every model.
   - No detected object overshoot only for OR at Pythia 8 and OLMo 9 (D_O − G_O [−0.27, +0.21] and [−0.02, +0.50]; not equivalence). Elsewhere the object push exceeds the construction's natural O gap. (Appendix: the post-v pairs alone overshoot slightly even at those two cells.)
   - At the deepest sites L rises only because PREP falls faster than closure; do not call it licensing there.
@@ -108,16 +141,43 @@ Source: `reports/v2_expanded_readings.md` (v2, 224 held-out pairs, primary 89 pl
 - **v's set, now covered:** the wh-gap reading (R5-C9) is replaced by the declared filler test above; Pile-text labels (R5-B7) carry over because the top 5 are the same neurons and the labels do not depend on the instrument; natural necessity is replaced by the natural mediation run. Heads (R3-B7, R4-D10) deferred: at most one labelled appendix sentence on v. No serial head → neuron → *by* claim.
 - **Appendix:** dose (R2-dose), persistence (R3-A2), *got* frames (R3-B6), previous-token check (R4-A5), v / v2 set overlap (1,918 shared, Jaccard 0.50), control distributions and ranks (P first in all 60 control sets, both instruments).
 
+## §6 Related work, discussion, limitations (skeleton, 1.25 pages)
+
+**Related work** (from `paper_plan.md`; add the standard method citations: DAS, LEACE, interchange intervention, argument-structure / subcategorization probing):
+- Kumon & Yanaka (ACL 2026): DAS overfits narrow linguistic data. Our answers: cross-construction transfer is out of distribution by design, and the class-mean direction transfers too; the one thing the fit adds is object push.
+- Boguraev, Potts & Mahowald (EMNLP 2025): transitivity as a control task for filler-gap; here it is the object of study.
+- Desai & Nair (Findings ACL 2026): filler-gap sharing "shared, yet item-sensitive" across BabyLM checkpoints; close to our shared + graded picture.
+- (COMPASS only if a dynamics sentence survives; dynamics are cut.)
+
+**Discussion paragraphs:**
+1. *What the coordinate is.* Graded, not a class bit: closer to "how transitive and passivizable the verb is"; alternating verbs sit between the classes; novel verbs are placed by context (nonce).
+2. *Suppression reading.* The model's *by* gap closes mostly from the intransitive side (mean ablation, LEACE, the coordinate swap's asymmetry): class information mainly suppresses *by* after intransitives.
+3. *DAS vs class mean.* Both transfer; the fit adds object push in actives and OR. Object readouts of DAS edits need a fit-free comparator.
+4. *Edit vs natural mechanism.* The edit recruits a route (n5407) with no detectable natural class response; the model's own contrast is carried more diffusely. Reading a mechanism through an edit has this limit.
+5. *Lookup vs computation* (one paragraph, no verdict): what the cross-fitted and per-construction results do and do not say.
+
+**Limitations (consolidated; each also stated where its result appears):**
+- Rank-1 success is not uniqueness: class information survives rank-1 erasure (about half of the *by* gap remains), so "a coordinate", never "the feature".
+- Selectivity: the permutation control shows class information beyond an arbitrary verb partition, not selectivity for licensing over correlated properties; position tracks passive share in all three models.
+- Object overshoot: the DAS edit pushes the object past the natural gap in OR / TC except OR at Pythia 8 and OLMo 9; the class-mean edit stays within it in OR but overshoots in TC too.
+- Filler-gap: licensing-like only in Gemma and OLMo matrix questions at mid depth, not in Pythia, embedded only marginally; dependence (mean ablation) is not measured there.
+- Gemma's natural passive *by* gap is small (0.39 nats): wide CIs, the class-mean ablation there is not resolved, and deep-site transfer is partly a general *by* push.
+- Small natural links: swapping only the coordinate removes 0.14 of the gap; the neuron chain carries about 0.04 of G; the neurons are not detectably needed for the model's own contrast.
+- Mechanism in Pythia-1.4B only; scale (6.9B / 12B) for passive *by* only.
+- Prior exposure: 59 of the 89 plain evaluation pairs were inspected in earlier rounds (never fit); the lemma-fresh row is the cleanest test.
+- Corpus proxies are approximate (object bias from "V-ed the" vs "V-ed."; passive share includes adjectival uses).
+- English only; three 1B-class model families.
+
 ## Figures
 
-1. Transfer and context: passive *by* D / G depth curves (v2, three models, rule sites marked, staging regimes shaded; the shuffled-label comparator at the first two rule sites, random at the first), OR / TC against natural. Nonce in the text, no panel.
+1. Transfer and context. (a) Passive *by* D / G depth curves (v2, three models, rule sites marked, staging regimes shaded; the shuffled-label comparator at the first two rule sites, random at the first; **u_md as points at the two rule sites**, the only sites it was run at). (b) OR / TC at the rule sites against each construction's natural gap: **v2 and u_md side by side**, closure (L / G_L) as the bars, the object (D_O / G_O) as a marker against the natural line at 1. Nonce in the text, no panel.
 2. Verb positions along the direction (T / I, Pile count; v2, three models): draft `reports/figures/verb_positions_v2.png` (`scripts/plot_verb_positions_v2.py`, 425 held-out verbs, 73a2d60). Alternating verbs drawn in grey by type if AM1 holds in at least two models (`reports/alternators_rules.md`).
 3. Erasure: cross-fitted share remaining against the 20 permuted-label erasers, three models (one compact panel; in-sample in the appendix).
 4. Pythia readers (v2): the edit's path (residual-only vs grouped components), the core neurons with labels, edit vs natural shares and frame profiles, the coordinate swap with P held fixed, then the set's switch share, mediated and restored shares against matched controls, with MLP 11 + 14 total beside them; u_md bars.
 
 No separate summary table if it repeats the figures; the pass / fail table against declared rules is in the appendix.
 
-## Still to run, by what it buys (17 days to freeze)
+## Run status (freeze Dec 11)
 
 | Priority | Experiment | Buys | Cost |
 |---|---|---|---|
@@ -136,6 +196,7 @@ No separate summary table if it repeats the figures; the pass / fail table again
 | done | u_md refit on v2's pool, 3 models (`reports/umd_v2pool.md`): passive, OR / TC and filler-gap transfer (audited readouts), MA, GC, alternators, Pythia frozen-set U1 / U2 / M1 / M2 (all hold) | Like-for-like v2 vs u_md (same pool; only the fit differs) | done |
 | done | Pythia-6.9B / 12B: v2-recipe DAS, shuffled comparator, u_md; transfer and mean ablation (declared SC; all hold) | Scale | done GPU-hours |
 | done | Pile counts for the remaining draft verbs (c155cc1); the expanded and ambitransitive verbs still need them | Count axis and passive share for Figure 2 and the graded check | API queries |
+| not run (decided Dec 1) | Mean ablation in the filler-gap frames: the interaction share mostly averages the per-frame shares already measured (unfilled ≈ active object, filled ≈ OR closure) | — (one limitation clause instead) | — |
 | — | Second-model conjunction neurons | Optional; not a substitute for the mediation test | ~1 GPU-hour + porting |
 
 ## Cut from this paper
@@ -144,4 +205,4 @@ No separate summary table if it repeats the figures; the pass / fail table again
 
 - **Replacing v: decided (Nov 24), v2 replaces v** in the core chain of all three models (`reports/v2_retrain_rules.md`; declared IIA gate passed at every rule site, `reports/v2/instrument_measures.md`). The Nov 24 threshold readings (Gemma T1 failing by 0.02 nats, T3 by the "not above T" ceiling) are superseded by the audited criteria (`reports/criteria_audit.md`), under which *by* is read on the natural-gap scale and T3 by the frame interaction. The Pythia site-8 mechanism tail stays on v unless ported (decide by Dec 4).
 - **Split edit** moves to the appendix (Nov 25); it no longer serves as the main-text illusion defense.
-- DAS at 6.9B and at checkpoints; alternating verbs; SAE lookup; further direction-check suites; staging as a headline claim; embedded wh beyond one limitation sentence.
+- DAS at checkpoints; SAE lookup; further direction-check suites; staging as a headline claim; embedded wh beyond one limitation sentence.
