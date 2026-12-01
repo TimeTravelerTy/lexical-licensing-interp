@@ -115,4 +115,5 @@ estimate is about 1–2 GPU-hours per model.
   cites v2's on-axis numbers, they need the same refit first (a `--umd` source pointing at u_md^v2), declared as an
   addendum here.
 - **Scale (SC):** already fit on v2's pool.
-- **Per-construction ablation (`reports/construction_ablation.md`):** it has no u_md column.
+- **Per-construction ablation (`reports/construction_ablation.md`):** it has no u_md column. Added Dec 1 under its own declaration
+  (`reports/construction_ablation_umd_rules.md`).
