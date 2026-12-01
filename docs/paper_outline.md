@@ -3,8 +3,8 @@
 This file sits under `docs/paper_plan.md`. It maps each claim to the results that carry it in the main text and the ones that go to the appendix. Anything not listed as main or appendix is cut from this paper (it stays in the thesis). Freeze Dec 11; ARR submission Jan 4. Revision history: `git log docs/paper_outline.md`.
 
 **Writing conventions.**
-- The main text leads with claims and comparable effect sizes (D / G, S, nats with 95% CIs). Rule labels (A1, MA3, CA1, T3, ...) and "declared" are for tracing numbers to reports; in the paper they appear once, in the rules paragraph of §2, and in the appendix pass / fail table.
-- The model names are Pythia-1.4B, Gemma-3-1B and OLMo-2-1B; "v2" is called "the DAS direction" and "u_md" "the class-mean direction" in the text.
+- The main text leads with claims and comparable effect sizes (D / G, S, nats with 95% CIs). Rule labels (A1, MA3, CA1, T3, ...) and the word "declared" are repo bookkeeping for tracing numbers to reports; they do not appear in the paper. The paper states method choices as method (sites picked by held-out interchange accuracy, not by transfer; margins defined up front) and marks the few analyses chosen after seeing results.
+- The model names are Pythia-1.4B, Gemma-3-1B and OLMo-2-1B. Not "v2" (repo history). Describe the instruments as the DAS direction and the class-mean direction; a short symbol for each where their formulas are introduced is fine.
 - Readout priority: *by* in passives and closure (closure − preposition) in OR / TC are the licensing readouts and lead. The object readout in actives is the licensing readout there; in OR / TC it is the check that separates licensing-like from surface transfer, not a headline.
 
 ## Contribution and question
@@ -27,7 +27,7 @@ Words to avoid: "one feature" (rank-1 success is not uniqueness; class informati
 | § | Title (working) | Pages | Carries |
 |---|---|---|---|
 | 1 | Introduction | 0.75 | Question, contributions |
-| 2 | Setup | 1.0 | Minimal pairs, 3 models, instruments (the DAS direction v2 with its shuffled-label comparator, u_md, LEACE), D / natural gap as the common unit, rules in one paragraph |
+| 2 | Setup | 1.0 | Minimal pairs, 3 models, instruments (the DAS direction with its shuffled-label comparator, the class-mean direction, LEACE), D / natural gap as the common unit |
 | 3 | Reusable class information: transfer and context | 2.0 | C1 + C2 (verb positions and the graded check late in the section, before nonce) |
 | 4 | How much of the preference it carries | 1.5 | C3 + mean ablation per construction, DAS and class-mean coordinates (rank-k to the appendix) |
 | 5 | How Pythia reads it | 1.0 | C4 (NM1 / NM2 failed, so the page rule's 0.8–1.0 applies) |
@@ -63,7 +63,7 @@ C4 is introduced as one look at how the edit is read in Pythia: where its effect
   - Cross-fitted rank-1 LEACE erasers, with 20 permuted-label erasers as control.
 - **Sites.** Depth curves over all layers. Two rule sites per model, the first layers where held-out active interchange accuracy reaches 0.8 and 0.9: Pythia 8 / 12, Gemma 5 / 8, OLMo 9 / 11.
 - **Units.** D = effect of a T-donor swap minus an I-donor swap on I-verb (bad) bases; G = the model's own T − I gap on the same readout; D / G as the common scale. Mean ablation: S = 1 − g_abl / g. Bootstrap over pairs (within band), contexts and donor pairs (2,000 draws), 95% CIs throughout.
-- **Rules paragraph.** Every test reported as holding or failing was written down before it was run (commit-dated rule files); the appendix lists each with its outcome. Analyses chosen after seeing output are labelled as such (the equivalence-first classifier order, the filler-gap closure readout, the object-per-closure ratio).
+- **Analysis choices (one or two sentences, no rules language).** Sites, margins and readouts were fixed before each analysis; the few chosen after seeing results are marked where they appear (the equivalence-first classifier order, the filler-gap closure readout, the object-per-closure ratio).
 
 ## Claims and evidence
 
@@ -175,7 +175,7 @@ Source: `reports/v2_expanded_readings.md` (v2, 224 held-out pairs, primary 89 pl
 3. Erasure: cross-fitted share remaining against the 20 permuted-label erasers, three models (one compact panel; in-sample in the appendix).
 4. Pythia readers (v2): the edit's path (residual-only vs grouped components), the core neurons with labels, edit vs natural shares and frame profiles, the coordinate swap with P held fixed, then the set's switch share, mediated and restored shares against matched controls, with MLP 11 + 14 total beside them; u_md bars.
 
-No separate summary table if it repeats the figures; the pass / fail table against declared rules is in the appendix.
+No separate summary table if it repeats the figures. No pass / fail table in the paper; the per-test outcomes stay in the repo.
 
 ## Run status (freeze Dec 11)
 
@@ -203,6 +203,6 @@ No separate summary table if it repeats the figures; the pass / fail table again
 
 - **Rare verbs (old C5 / §6), training dynamics and the output-row edit (decided Nov 26 with the advisor):** out of this paper, kept for the thesis. This covers frequent ↔ rare transfer, classify-from-z (R6-C4), the output-row deficit (R5-A1 / A2 / A4 / A5, R5-D10b), R4-E13 / E13T, R4-D12 and the R7-A8 dynamics. At most one appendix sentence, and only if the paper keeps a claim about the training frequency range: a direction fit on rare verbs only transfers to frequent verbs' passive *by* at 0.94–1.00 of v (Pythia, Settled 15), beside the shuffled-label comparator (0.67 of v2 at site 8; a different reference direction and different draws, so not a matched comparison). No new runs.
 
-- **Replacing v: decided (Nov 24), v2 replaces v** in the core chain of all three models (`reports/v2_retrain_rules.md`; declared IIA gate passed at every rule site, `reports/v2/instrument_measures.md`). The Nov 24 threshold readings (Gemma T1 failing by 0.02 nats, T3 by the "not above T" ceiling) are superseded by the audited criteria (`reports/criteria_audit.md`), under which *by* is read on the natural-gap scale and T3 by the frame interaction. The Pythia site-8 mechanism tail stays on v unless ported (decide by Dec 4).
+- **Replacing v: decided (Nov 24), v2 replaces v** in the core chain of all three models (`reports/v2_retrain_rules.md`; declared IIA gate passed at every rule site, `reports/v2/instrument_measures.md`). The Nov 24 threshold readings (Gemma T1 failing by 0.02 nats, T3 by the "not above T" ceiling) are superseded by the audited criteria (`reports/criteria_audit.md`), under which *by* is read on the natural-gap scale and T3 by the frame interaction.
 - **Split edit** moves to the appendix (Nov 25); it no longer serves as the main-text illusion defense.
 - DAS at checkpoints; SAE lookup; further direction-check suites; staging as a headline claim; embedded wh beyond one limitation sentence.
