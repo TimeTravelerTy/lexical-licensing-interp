@@ -1,0 +1,145 @@
+{
+ "INVALID": [],
+ "decisions": {
+  "pythia": {
+   "passive": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "active": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "OR": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "TC": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   }
+  },
+  "gemma": {
+   "passive": {
+    "CA1": false,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "active": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "OR": {
+    "CA1": true,
+    "CA2": "not resolved",
+    "FGMA_v2_recheck": true
+   },
+   "TC": {
+    "CA1": true,
+    "CA2": "not resolved",
+    "FGMA_v2_recheck": true
+   }
+  },
+  "olmo": {
+   "passive": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "active": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "OR": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   },
+   "TC": {
+    "CA1": true,
+    "CA2": "v2 removes more",
+    "FGMA_v2_recheck": true
+   }
+  }
+ },
+ "checks": {
+  "pythia_site8": {
+   "unit_norm_v2": true,
+   "unit_norm_umd": true,
+   "folds_equal_v2_umd": true,
+   "unit_norm_shuffled": true,
+   "folds_equal_v2_shuffled": true,
+   "umd_sha_equals_fit_meta": true,
+   "keys_equal_dp": true,
+   "finite": true,
+   "stored_rows_matched": 2759,
+   "stored_rows": 2759,
+   "natural_vs_stored_max": 0.0,
+   "ablated_vs_stored_max": 0.0
+  },
+  "pythia_site12": {
+   "unit_norm_v2": true,
+   "unit_norm_umd": true,
+   "folds_equal_v2_umd": true,
+   "unit_norm_shuffled": true,
+   "folds_equal_v2_shuffled": true,
+   "umd_sha_equals_fit_meta": true,
+   "keys_equal_dp": true,
+   "finite": true
+  },
+  "gemma_site5": {
+   "unit_norm_v2": true,
+   "unit_norm_umd": true,
+   "folds_equal_v2_umd": true,
+   "unit_norm_shuffled": true,
+   "folds_equal_v2_shuffled": true,
+   "umd_sha_equals_fit_meta": true,
+   "keys_equal_dp": true,
+   "finite": true,
+   "stored_rows_matched": 2759,
+   "stored_rows": 2759,
+   "natural_vs_stored_max": 0.0,
+   "ablated_vs_stored_max": 0.0
+  },
+  "gemma_site8": {
+   "unit_norm_v2": true,
+   "unit_norm_umd": true,
+   "folds_equal_v2_umd": true,
+   "unit_norm_shuffled": true,
+   "folds_equal_v2_shuffled": true,
+   "umd_sha_equals_fit_meta": true,
+   "keys_equal_dp": true,
+   "finite": true
+  },
+  "olmo_site9": {
+   "unit_norm_v2": true,
+   "unit_norm_umd": true,
+   "folds_equal_v2_umd": true,
+   "unit_norm_shuffled": true,
+   "folds_equal_v2_shuffled": true,
+   "umd_sha_equals_fit_meta": true,
+   "keys_equal_dp": true,
+   "finite": true,
+   "stored_rows_matched": 2759,
+   "stored_rows": 2759,
+   "natural_vs_stored_max": 0.0,
+   "ablated_vs_stored_max": 0.0
+  },
+  "olmo_site11": {
+   "unit_norm_v2": true,
+   "unit_norm_umd": true,
+   "folds_equal_v2_umd": true,
+   "unit_norm_shuffled": true,
+   "folds_equal_v2_shuffled": true,
+   "umd_sha_equals_fit_meta": true,
+   "keys_equal_dp": true,
+   "finite": true
+  }
+ }
+}

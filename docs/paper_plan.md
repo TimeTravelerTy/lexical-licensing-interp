@@ -137,6 +137,10 @@ From here the claims, numbers and wording live in `docs/paper_outline.md`; each 
     - Passive *by*: 0.89–1.09 of v2's D at the first rule sites. Frozen set: U1, U2, M1 and M2 hold (0.64 / 0.15 / 0.22).
     - OR is licensing-like under u_md at all six rule-site cells, so v2's object overshoot comes with the DAS fit. Filler-gap: v2's licensing-like cells plus three more.
     - The GC and AM sentences stand (u_md has no within-T OB association; it does not order the alternators in Gemma). MA 0.31 / 0.26 / 0.16.
+31. **Per-construction mean ablation with u_md (Dec 1; `reports/construction_ablation_umd_rules.md`, `reports/construction_ablation_umd.md`).**
+    - CA1: u_md's coordinate removes part of the model's own contrast in 11 of 12 cells (not Gemma passive, whose *by* gap is small).
+    - On licensing readouts the two coordinates carry comparable shares (v2 a little more at the first rule site, u_md as much or more at the second). v2's extra is the object contrast, in actives and in OR.
+    - Interchange: v2 pushes the object harder per unit of closure than u_md in all 16 readable OR / TC cells (CA5, a check of a seen pattern). u_md keeps the object within the natural gap, but its ratio is still above 1 in most cells.
 
 ## Work, ordered by risk
 
