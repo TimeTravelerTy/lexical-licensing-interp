@@ -7,11 +7,17 @@ T prompt (good) and I prompt (bad base) per row, every eval plain pair. Mean abl
 along v2's split-0 basis of the row's fold and 3 random directions per fold (seed 41); mu = the occurrence-weighted
 mean of h.u over the frame's T and I prompts per basis. Readouts: by, O, L_OR (MAIN - PREP), L_TC (END - PREP).
 Output (--out-dir): natural.parquet, meta.json.
+
+--site and --instruments (reports/construction_ablation_umd_rules.md): any rule site; instruments v2
+(final_strict_site{s}), umd (u_md^v2, das_v2/umd_v2/umd_site{s}; sha256 must equal fit_meta.json's), shuffled
+(c1_controls/bases/shuffled_site{s}), random (the seed-41 directions). umd's and shuffled's pairs_folds.csv must equal
+v2's. Defaults reproduce FG-MA (first rule site, v2 and random).
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -25,6 +31,12 @@ from run_das_round2 import normalize_output, replace_output
 from run_v2_direct_path import CFG, FRAMES, build_keys
 
 RD = ("by", "O", "LOR", "LTC")
+FCOLS = ["pair_id", "fold_split0", "fold_split1", "fold_split2"]
+
+
+def inst_dirs(m, site):
+    return {"v2": f"results/{m}/das_v2/final_strict_site{site}", "umd": f"results/{m}/das_v2/umd_v2/umd_site{site}",
+            "shuffled": f"results/{m}/das_v2/c1_controls/bases/shuffled_site{site}"}
 
 
 def run(a):
@@ -37,15 +49,34 @@ def run(a):
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     runner = ConsRunner(a)
-    model, dev, site = runner.model, runner.device, cfg["site"]
+    model, dev = runner.model, runner.device
+    site = a.site or cfg["site"]
     L = ma.layer_modules(model)
     ids = runner.ids
-    raw = torch.load(Path(cfg["v2"]) / "bases.pt")
-    bases = {int(k.split("_f")[1]): v.float().to(dev)[:, 0] for k, v in raw.items() if k.startswith("r1_s0_")}
+    insts = a.instruments.split(",")
+    dirs = inst_dirs(a.model_name, site)
+    assert site != cfg["site"] or Path(dirs["v2"]) == Path(cfg["v2"]), (dirs["v2"], cfg["v2"])
+    checks, shas, B = {}, {}, {}
+    fold0 = pd.read_csv(Path(dirs["v2"]) / "pairs_folds.csv")[FCOLS].sort_values("pair_id").reset_index(drop=True)
+    for n in [i for i in insts if i != "random"]:
+        d = Path(dirs[n])
+        raw = torch.load(d / "bases.pt")
+        B[n] = {int(k.split("_f")[1]): v.float().to(dev)[:, 0] for k, v in raw.items() if k.startswith("r1_s0_")}
+        assert sorted(B[n]) == list(range(5)), (n, sorted(B[n]))
+        checks[f"unit_norm_{n}"] = max(abs(float(v.norm()) - 1) for v in B[n].values()) <= 1e-4
+        shas[n] = hashlib.sha256((d / "bases.pt").read_bytes()).hexdigest()
+        if n != "v2":
+            fo = pd.read_csv(d / "pairs_folds.csv")[FCOLS].sort_values("pair_id").reset_index(drop=True)
+            checks[f"folds_equal_v2_{n}"] = bool(fo.equals(fold0))
+    if "umd" in B:
+        fit = json.loads(Path(f"results/{a.model_name}/das_v2/umd_v2/fit_meta.json").read_text())
+        checks["umd_sha_equals_fit_meta"] = shas["umd"] == fit[f"site{site}"]["bases_sha256"]
+    bad = [k for k, v in checks.items() if v is False]
+    if bad:
+        raise SystemExit(f"INVALID: {bad}")
     a.clamp_check, mp_ = 256, a.max_pairs
     a.max_pairs = 0
     K, _ = build_keys(a, cfg, runner.tok)
-    checks = {}
     dpk = Path(f"results/{a.model_name}/das_v2/direct_path/keys.parquet")
     if dpk.exists():
         st = pd.read_parquet(dpk)
@@ -101,19 +132,20 @@ def run(a):
             put(nm, ix, y)
             for p_, fr, v in zip(pp, g.frame, cap["s"]):
                 sstate[(fr, p_)] = v
+    names = [n for n in insts if n != "random"] + ([f"random_{j}" for j in range(3)] if "random" in insts else [])
+    vec = lambda n, f: RND[(f, int(n[-1]))] if n.startswith("random_") else B[n][f]
     mu = {}
     for fr in FRAMES:
         g = NP[NP.frame == fr]
         X = torch.stack([sstate[(fr, p_)] for p_ in list(g.good) + list(g.base)])
         for f in range(5):
-            mu[(fr, "v2", f)] = float((X @ bases[f]).mean())
-            for j in range(3):
-                mu[(fr, f"random_{j}", f)] = float((X @ RND[(f, j)]).mean())
+            for n in names:
+                mu[(fr, n, f)] = float((X @ vec(n, f)).mean())
     for i in range(0, len(NP), a.batch):
         g = NP.iloc[i:i + a.batch]
         ix = np.arange(i, i + len(g))
-        for inst in ["v2"] + [f"random_{j}" for j in range(3)]:
-            dv = torch.stack([bases[int(f)] if inst == "v2" else RND[(int(f), int(inst[-1]))] for f in g.fold])
+        for inst in names:
+            dv = torch.stack([vec(inst, int(f)) for f in g.fold])
             m_ = torch.as_tensor([mu[(fr, inst, int(f))] for fr, f in zip(g.frame, g.fold)], device=dev)
             for nm, pp in (("T", g.good.tolist()), ("I", g.base.tolist())):
                 y, _ = fwd(pp, site_set=(dv, m_))
@@ -122,6 +154,7 @@ def run(a):
     checks["finite"] = bool(np.isfinite(natural[list(cols)].to_numpy(float)).all())
     natural.to_parquet(out / "natural.parquet", index=False)
     meta = {"args": vars(a), "runner_settings": runner.settings, "site": site, "rows": len(NP), "checks": checks,
+            "instruments": names, "bases_sha256": shas,
             "mu": {str(k): v for k, v in mu.items()}, "minutes": round((time.time() - t0) / 60, 1)}
     (out / "meta.json").write_text(json.dumps(meta, indent=2, default=str) + "\n")
     print(json.dumps(checks), flush=True)
@@ -137,6 +170,8 @@ if __name__ == "__main__":
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--batch", type=int, default=256)
     ap.add_argument("--max-pairs", type=int, default=0)
+    ap.add_argument("--site", type=int, default=0, help="0 = the model's first rule site (FG-MA)")
+    ap.add_argument("--instruments", default="v2,random", help="comma list of v2, umd, shuffled, random")
     ap.add_argument("--bos", action=argparse.BooleanOptionalAction, default=None)
     ap.add_argument("--fp32-unembed", action=argparse.BooleanOptionalAction, default=None)
     run(ap.parse_args())

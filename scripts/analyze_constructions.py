@@ -102,6 +102,8 @@ def run(args):
             # bootstrap draws (row 0 = point estimate) of D_bad for O and L; seeded, so two runs on the same plan
             # share the draws and a ratio between them is paired
             draws[f"{cons}_site{site}_D_bad"] = S["D_bad"][:, [R.index("O"), R.index("L")]].astype(np.float32)
+            # the natural gap's draws too (reports/construction_ablation_umd_rules.md, CA5); same columns
+            draws[f"{cons}_site{site}_nat_gap"] = S["nat_gap"][:, [R.index("O"), R.index("L")]].astype(np.float32)
             jL = R.index("L")
             dL = 0.2 * float(S["nat_gap"][0, jL])
             for k, s in S.items():
