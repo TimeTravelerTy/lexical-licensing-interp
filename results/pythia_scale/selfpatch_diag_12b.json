@@ -1,0 +1,15 @@
+{
+ "model": "EleutherAI/pythia-12b",
+ "site": 12,
+ "a_stored_natural_vs_unpatched_sample_batch": {
+  "max": 0.23195362091064453,
+  "mean": 0.0053038448095321655
+ },
+ "b_unpatched_vs_selfpatched_same_batch": {
+  "max": 0.0,
+  "mean": 0.0
+ },
+ "stored_check_equivalent_selfpatch_vs_stored": {
+  "max": 0.23195362091064453
+ }
+}

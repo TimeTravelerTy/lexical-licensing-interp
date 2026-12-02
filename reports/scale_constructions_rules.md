@@ -67,3 +67,35 @@ sentence stays passive *by* only and says so.
 - Added Dec 2 during drafting, after the 1.4B OR / TC and per-construction results were known (they motivate it);
   the scale sites, fits, data and criteria were all fixed before this note, so nothing here is chosen on scale
   outputs.
+
+## Amendment (Dec 2, after the outputs were produced and read)
+
+**The self-patch check failed as declared and was not enforced by the run.** `run_construction_test.py` records the
+self-patch value but does not stop on it, and `scale_constructions.py analyze` did not test it, so the outputs were
+produced and read before the failure was noticed. Values: 6.9B 0.32–0.62, 12B 0.23–0.35 nats (max |ΔM| over 256
+prompts, per instrument) against the declared ≤ 0.1. Pythia-1.4B's run gives exactly 0.
+
+**Diagnostic** (`scripts/diagnose_selfpatch.py`, `results/pythia_scale/selfpatch_diag_{6.9b,12b,1.4b}.json`; the
+check's own 256-prompt sample, DAS basis s0_f0):
+- unpatched vs self-patched forward of the same batch: max 0.0 at both scales, so the patch is an exact identity;
+- stored natural M (consecutive natural-pass batches) vs an unpatched forward of the sample batch: max 0.58 / 0.23,
+  mean 0.007 / 0.005 nats (6.9B / 12B); Pythia-1.4B 0.0.
+
+So the failure is bf16 batch-composition noise in the larger models' forward pass (different padding and kernel
+shapes), not the intervention. The check as written compares across batch compositions; at 1.4B that noise is 0,
+which is why it never fired. It enters D only through the natural rows, which cancel in the T − I contrast on the
+same base, and the random directions' D is 0.00 in every cell.
+
+**Decision:** the self-patch check is read as the same-batch identity (passes, 0.0), and the outputs stand. Disclosed
+as a post-output amendment. The paper's scale sentence does not depend on it beyond this note.
+
+## Result (Dec 2; `reports/scale/scale_constructions.md`, `results/pythia_scale/scale_constructions*.{csv,json}`)
+
+Every declared test holds at both scales: ST1 and ST-A1 in OR and TC, SA1 and SA1-umd in all four frames.
+- OR / TC transfer, DAS (D_L / G_L): OR 0.78 (6.9B) / 0.66 (12B), licensing-like (object within the natural gap);
+  TC 0.99 / 0.89, licensing plus overshoot (D_O − G_O lo95 +0.22 / +0.18). u_md licensing-like in all four cells;
+  the shuffled comparator lower (DAS − shuffled D_L lo95 > 0 everywhere). Random 0.00.
+- Per-construction mean ablation, S (DAS; passive / active / OR / TC): 6.9B 0.23 / 0.49 / 0.38 / 0.41,
+  12B 0.31 / 0.46 / 0.35 / 0.39; u_md 0.20 / 0.24 / 0.25 / 0.27 and 0.24 / 0.19 / 0.17 / 0.23; random 0.00.
+  DAS removes more than u_md in every frame, most on the active object (+0.25 / +0.27), as at 1.4B.
+- Passive S agrees with SC's own mean ablation (0.24 / 0.34; different item sets, descriptive).

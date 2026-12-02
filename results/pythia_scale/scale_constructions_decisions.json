@@ -1,0 +1,158 @@
+{
+ "6.9b": {
+  "ST": {
+   "OR": {
+    "ST1": true,
+    "random_within_0.1G": true,
+    "ST_A1": true,
+    "das_minus_shuffled_DL": {
+     "est": 0.8132305145263672,
+     "lo95": 0.7003004550933838,
+     "hi95": 0.9330410957336426
+    },
+    "readings": {
+     "das": "licensing-like",
+     "umd": "licensing-like",
+     "shuffled": "licensing-like",
+     "random_0": "unresolved",
+     "random_1": "unresolved",
+     "random_2": "unresolved"
+    }
+   },
+   "TC": {
+    "ST1": true,
+    "random_within_0.1G": true,
+    "ST_A1": true,
+    "das_minus_shuffled_DL": {
+     "est": 0.505132794380188,
+     "lo95": 0.41720983386039734,
+     "hi95": 0.601334810256958
+    },
+    "readings": {
+     "das": "licensing plus overshoot",
+     "umd": "licensing-like",
+     "shuffled": "licensing plus overshoot",
+     "random_0": "unresolved (gate)",
+     "random_1": "unresolved (gate)",
+     "random_2": "unresolved (gate)"
+    }
+   }
+  },
+  "SA": {
+   "passive": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.03269970831940794,
+     "lo95": 0.009158442388805544,
+     "hi95": 0.0808108372943509
+    }
+   },
+   "active": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.24729533284105,
+     "lo95": 0.22481643518926223,
+     "hi95": 0.27118313705681674
+    }
+   },
+   "OR": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.1357527879751046,
+     "lo95": 0.1180191616318597,
+     "hi95": 0.1564101832646941
+    }
+   },
+   "TC": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.14566020888037756,
+     "lo95": 0.12051988053246343,
+     "hi95": 0.17858905876072112
+    }
+   }
+  }
+ },
+ "12b": {
+  "ST": {
+   "OR": {
+    "ST1": true,
+    "random_within_0.1G": true,
+    "ST_A1": true,
+    "das_minus_shuffled_DL": {
+     "est": 0.652129054069519,
+     "lo95": 0.54215407371521,
+     "hi95": 0.7697992324829102
+    },
+    "readings": {
+     "das": "licensing-like",
+     "umd": "licensing-like",
+     "shuffled": "licensing-like",
+     "random_0": "unresolved",
+     "random_1": "unresolved",
+     "random_2": "unresolved"
+    }
+   },
+   "TC": {
+    "ST1": true,
+    "random_within_0.1G": true,
+    "ST_A1": true,
+    "das_minus_shuffled_DL": {
+     "est": 0.43131548166275024,
+     "lo95": 0.3450515866279602,
+     "hi95": 0.522246778011322
+    },
+    "readings": {
+     "das": "licensing plus overshoot",
+     "umd": "licensing-like",
+     "shuffled": "licensing plus overshoot",
+     "random_0": "unresolved (gate)",
+     "random_1": "unresolved (gate)",
+     "random_2": "unresolved (gate)"
+    }
+   }
+  },
+  "SA": {
+   "passive": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.0685870131598143,
+     "lo95": 0.03799668985597411,
+     "hi95": 0.12763753766703753
+    }
+   },
+   "active": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.2682289661779559,
+     "lo95": 0.2445963958092939,
+     "hi95": 0.29199535892053274
+    }
+   },
+   "OR": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.17482137934303021,
+     "lo95": 0.15406229252184916,
+     "hi95": 0.19938373900550857
+    }
+   },
+   "TC": {
+    "SA1": true,
+    "SA1_umd": true,
+    "das_minus_umd": {
+     "est": 0.16727259508068948,
+     "lo95": 0.13916122523805335,
+     "hi95": 0.20299832790638003
+    }
+   }
+  }
+ }
+}
