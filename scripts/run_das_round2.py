@@ -141,11 +141,12 @@ class Runner:
                 reps.append(torch.stack([h[rows, anchors].float() for h in out.hidden_states], 1))
         return torch.cat(ms), {k: torch.cat(v) for k, v in parts.items()}, torch.cat(reps)
 
-    def patched(self, prompts, src_h, site, basis, full=False, match_norm=None):
+    def patched(self, prompts, src_h, site, basis, full=False, match_norm=None, norm_checks=None):
         """Forward the base prompts with the last-token state at `site` interchanged along `basis`.
 
         match_norm: optional reference basis; the displacement is rescaled to the norm of the
         displacement the reference basis would produce (norm-matched random control).
+        norm_checks: optional list receiving batch norm errors and realized norms after dtype conversion.
         """
         torch = self.torch
         enc, anchors = self.encode(prompts)
@@ -158,6 +159,14 @@ class Runner:
             if match_norm is not None:
                 ref = ((src_h - base) @ match_norm) @ match_norm.T
                 delta = delta * (ref.norm(dim=-1, keepdim=True) / delta.norm(dim=-1, keepdim=True).clamp_min(1e-6))
+                if norm_checks is not None:
+                    realized_ref = (base + ref).to(hidden.dtype).float() - base
+                    realized_delta = (base + delta).to(hidden.dtype).float() - base
+                    norm_checks.append((
+                        float((ref.norm(dim=-1) - delta.norm(dim=-1)).abs().max()),
+                        float(realized_ref.norm(dim=-1).sum()),
+                        float(realized_delta.norm(dim=-1).sum()),
+                    ))
             h = h.clone()
             h[rows, anchors] = base + delta
             return h.to(hidden.dtype)
