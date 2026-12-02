@@ -158,7 +158,14 @@ class Runner:
             delta = ((src_h - base) @ basis) @ basis.T
             if match_norm is not None:
                 ref = ((src_h - base) @ match_norm) @ match_norm.T
-                delta = delta * (ref.norm(dim=-1, keepdim=True) / delta.norm(dim=-1, keepdim=True).clamp_min(1e-6))
+                target_norm = ref.norm(dim=-1, keepdim=True)
+                if basis.shape[1] == 1:
+                    # Preserve the donor direction. An exact projection tie
+                    # uses the sampled basis's orientation.
+                    sign = torch.where((src_h - base) @ basis < 0, -1., 1.)
+                    delta = target_norm * sign * (basis.T / basis.norm())
+                else:
+                    delta = delta * (target_norm / delta.norm(dim=-1, keepdim=True).clamp_min(1e-6))
                 if norm_checks is not None:
                     realized_ref = (base + ref).to(hidden.dtype).float() - base
                     realized_delta = (base + delta).to(hidden.dtype).float() - base
