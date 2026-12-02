@@ -83,10 +83,17 @@ def run(args):
     npz = np.load(args.bases)
     bases = {s: {k: torch.tensor(npz[f"das_site{s}_s{k[0]}_f{k[1]}"].reshape(-1, 1), dtype=torch.float32,
                                  device=runner.device) for k in KEYS} for s in SITES}
+    match = None  # --match-bases: each row's edit along --bases rescaled to the norm the reference edit would have
+    if args.match_bases:
+        mz = np.load(args.match_bases)
+        match = {s: {k: torch.tensor(mz[f"das_site{s}_s{k[0]}_f{k[1]}"].reshape(-1, 1), dtype=torch.float32,
+                                     device=runner.device) for k in KEYS} for s in SITES}
     meta = {"args": vars(args), "prompts": len(P), "plan_rows": len(plan), "union_tokens":
             [runner.tok.decode([int(i)]) for i in runner.union.tolist()], "checks": {},
             "bases_sha256": hashlib.sha256(Path(args.bases).read_bytes()).hexdigest(),
             "plan_sha256": hashlib.sha256(pd.util.hash_pandas_object(plan, index=False).values.tobytes()).hexdigest()}
+    if args.match_bases:
+        meta["match_bases_sha256"] = hashlib.sha256(Path(args.match_bases).read_bytes()).hexdigest()
     t0 = time.time()
     states = torch.empty(len(P), len(SITES), runner.model.config.hidden_size, device=runner.device)
     nat = {k: np.empty(len(P), np.float32) for k in READ}
@@ -123,6 +130,7 @@ def run(args):
         meta["checks"][str(site)] = {"self_patch_max_abs_dM": float(np.abs(m.cpu().numpy() - nat["M"][pick]).max())}
         res = {k: np.full(len(plan), np.nan, np.float32) for k in READ}
         ptok = np.full((len(tok_rows), len(runner.union)), np.nan, np.float32) if site in TOKEN_SITES else None
+        norm_checks = [] if match is not None else None
         with torch.no_grad():
             for key, g in groups.items():
                 rows, base, donor = g.row.to_numpy(), g.base.to_numpy(), g.donor.to_numpy()
@@ -130,7 +138,9 @@ def run(args):
                     sl = slice(i, i + args.batch)
                     m, parts = runner.patched([prompts[j] for j in base[sl]],
                                               states[torch.as_tensor(donor[sl], device=runner.device), si],
-                                              site, bases[site][key], full=True)
+                                              site, bases[site][key], full=True,
+                                              match_norm=None if match is None else match[site][key],
+                                              norm_checks=norm_checks)
                     res["M"][rows[sl]] = m.cpu().numpy()
                     for k in READ[1:]:
                         res[k][rows[sl]] = parts[k].cpu().numpy()
@@ -141,6 +151,13 @@ def run(args):
                                 ptok[tok_pos[int(r)]] = lpt[t]
         if np.isnan(res["M"]).any():
             raise SystemExit(f"site {site}: unfilled plan rows")
+        if match is not None:
+            nc = np.array(norm_checks)
+            err, ref_sum, rnd_sum = float(nc[:, 0].max()), float(nc[:, 1].sum()), float(nc[:, 2].sum())
+            meta["checks"][str(site)].update({"max_precast_norm_error": err, "mean_realized_ref_norm": ref_sum / len(plan),
+                                              "mean_realized_norm": rnd_sum / len(plan)})
+            if not (err < 2e-3 * max(1.0, ref_sum / len(plan)) and 0.95 < rnd_sum / ref_sum < 1.05):
+                raise SystemExit(f"site {site}: norm match failed {meta['checks'][str(site)]}")
         pd.DataFrame({"row": plan.row, **res}).to_parquet(out / f"patches_site{site}.parquet", index=False)
         if ptok is not None:
             np.savez_compressed(out / f"patch_tokens_site{site}.npz", rows=tok_rows, lp=ptok)
@@ -159,6 +176,8 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, default=1024)
     ap.add_argument("--sites", default="4,6,8,10,12,14,16,17", help="sites (default: the Pythia-1.4B sites; Gemma replication passes its own)")
     ap.add_argument("--token-sites", default="8,17", help="sites whose per-token log-probs are saved")
+    ap.add_argument("--match-bases", default="", help="reference bases npz (same keys as --bases): rescale each row's "
+                    "edit to the reference edit's displacement norm (size-matched random control)")
     a = ap.parse_args()
     SITES, TOKEN_SITES = tuple(int(s) for s in a.sites.split(",")), tuple(int(s) for s in a.token_sites.split(",") if s)
     run(a)
