@@ -47,7 +47,8 @@ def inputs(model):
 def score(a, prompts, plan, site, root, out):
     import torch
 
-    ref_dir = root / f"final_strict_site{site}"
+    stored_meta = json.loads((root / "expanded_eval/passive_rule/run_meta.json").read_text())
+    ref_dir = Path(stored_meta["args"]["site_dirs"][str(site)])  # Gemma 15 lives in final_strict
     random_dir = root / f"c1_controls/bases/random_{a.draw}_site{site}"
     runner = PassiveRunner(SimpleNamespace(model=MODELS[a.model], device="cuda", dtype="bfloat16"))
     args = SimpleNamespace(folds=str(ref_dir / "pairs_folds.csv"), site_dirs={str(site): str(ref_dir)})
@@ -55,6 +56,7 @@ def score(a, prompts, plan, site, root, out):
     args.site_dirs[str(site)] = str(random_dir)
     random, random_hash = site_bases(args, site)
     assert random_hash == json.loads((random_dir / "control_meta.json").read_text())["sha256"]
+    assert ref_hash == stored_meta["bases_sha256"][str(site)], "reference bases differ from the stored passive run"
     assert set(reference) == set(random) and len(reference) == 15
     reference = {k: v.to(runner.device) for k, v in reference.items()}
     random = {k: v.to(runner.device) for k, v in random.items()}
