@@ -1,0 +1,248 @@
+% Claude's draft (written independently of paper/main.tex). Numbers trace to docs/paper_outline.md and the reports it cites.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+% \usepackage{inconsolata} % not on TSUBAME TeX Live 2020
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+\newcommand{\by}{\textit{by}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\figbox}[1]{\fbox{\parbox[c][3.2cm][c]{0.92\linewidth}{\centering\small #1}}}
+
+\title{Language Models Reuse a Graded Transitivity Coordinate Across Constructions}
+
+\author{Anonymous}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A verb's transitivity decides what can follow it: \textit{devour} takes an object and passivizes, \textit{arrive} does neither. We ask whether language models store this property in a form they reuse across verbs and constructions, how much of their behavior depends on it, and how it is read. In Pythia-1.4B, Gemma-3-1B and OLMo-2-1B, we fit a single direction at the verb with distributed alignment search (DAS), using only active sentences and only training verbs. Moving 224 held-out verbs along this direction changes the model's predictions in four constructions it never saw during fitting, each in the way a transitive verb would: more \by{} after a passive participle, a closing clause instead of a stranded preposition in object relatives and tough constructions, and in two models, a closing filler-gap question. A direction computed as the difference between transitive and intransitive class means, with no optimization, transfers as well. Setting the coordinate to its mean removes 0.2--0.8 of each construction's own transitive--intransitive contrast, and erasers fit on other verbs remove about half or more of a new verb's passive \by{} preference. The coordinate is graded rather than binary: within each class it tracks how often a verb is passivized, and alternating verbs fall between the classes in order of how often they take an object. In Pythia, MLP neurons that detect passive participles and missing objects read the edit, though the model's own contrast is not detectably carried by them. The picture holds at 6.9B and 12B parameters.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Verbs license their arguments. A transitive verb such as \textit{devour} takes a direct object (``The lion devoured the meat''), and so it can be passivized (``The meat was devoured by the lion'') and can leave a gap that a filler fills (``the meat that the lion devoured \_\_''). An intransitive verb such as \textit{arrive} takes no object, so none of these continuations are open to it (``*The meat was arrived by\ldots''). A language model that predicts these continuations well must, in some form, know each verb's transitivity. The question is what form that knowledge takes. It could be one property of the verb that every construction consults, or a collection of construction-specific patterns (``\textit{was devoured} is often followed by \by{}'') learned separately.
+
+We ask three questions. \textbf{(1)~Is the information shared?} Can one representation of transitivity, fit on one construction and one set of verbs, change the model's predictions for new verbs in other constructions in the way the verb's class predicts? \textbf{(2)~How much does behavior depend on it?} If the shared part is removed, how much of the model's own transitive--intransitive difference disappears? \textbf{(3)~How is it read?} Which components turn the stored property into construction-specific predictions?
+
+Our approach is causal. We fit a one-dimensional subspace (a direction) at the verb's last token with distributed alignment search \citep[DAS;][]{geiger2024das}, training only on active sentences (``She has devoured'') to predict whether an object comes next, and only on training verbs. We then test the direction on 224 held-out verb pairs in four constructions it never saw: passives, object relatives, tough constructions and filler-gap questions. Each construction is read on its own diagnostic continuation (passive \by{}, closing a relative clause rather than stranding a preposition, and so on), and every effect is measured against the model's own natural difference between the transitive and the intransitive verb. Moving a verb along a direction fit only on actives and changing passive and relative-clause predictions is an out-of-distribution test, which addresses a known risk of DAS: that it overfits the distribution it is trained on \citep{makelov2024illusion,kumon2026shared}. We also compare it with a direction computed as a difference of class means, which involves no optimization.
+
+Our contributions:
+\begin{itemize}
+\item \textbf{Transfer.} In three 1B-parameter models, a single direction fit on actives transfers to held-out verbs in passives, object relatives and tough constructions, with the construction-appropriate effect in each, and to filler-gap questions in two models. An object-readout check separates transfer that looks like licensing from a general push toward an object (\S\ref{sec:transfer}).
+\item \textbf{Dependence.} Mean-ablating this one coordinate removes 0.2--0.8 of the model's own transitive--intransitive contrast in every construction; linear erasers fit on other verbs remove about half or more of a new verb's passive \by{} preference (\S\ref{sec:dependence}).
+\item \textbf{Graded content.} Within each class, a verb's position on the direction tracks how often it is passivized and, in two models, how often it takes an object; verbs that alternate between transitive and intransitive uses fall between the classes (\S\ref{sec:positions}).
+\item \textbf{Readers.} In Pythia-1.4B, the same MLP layers read the coordinate in all four constructions, and individual neurons that detect passive participles and missing objects mediate part of the edit's effect (\S\ref{sec:readers}).
+\end{itemize}
+A methodological point falls out along the way: DAS optimization adds a push toward an object that the class-mean direction does not, so object readouts of DAS edits need a comparison direction that was not optimized.
+
+%=====================================================================
+\section{Setup}
+\label{sec:setup}
+%=====================================================================
+
+\paragraph{Verb pairs and sentences.} Each item is a minimal pair: the same sentence with a transitive verb (T) or an intransitive verb (I) in the same slot (``The paper was \textit{cored}'' vs.\ ``The paper was \textit{despaired}''). The fitting pool has 73 candidate pairs; per model, we keep pairs whose verbs the model itself treats according to their class in actives (at least 4 of 7 subjects), leaving 72 (Pythia), 68 (Gemma) and 71 (OLMo). The evaluation set has 224 pairs never used in any fit: 89 pairs whose intransitive takes no prepositional object (\textit{arrive}; our primary set), 128 whose intransitive typically takes one (\textit{rely on}; reported separately, since ``was relied \by{}\ldots'' is possible), and 7 excluded as contaminated \todo{one-clause reason}. Verb lists draw on FreqBLiMP \citep{freqblimp} and BLiMP \citep{warstadt2020blimp} \todo{exact provenance sentence}. Each pair appears in many contexts (126 passive contexts per pair).
+
+\paragraph{Constructions and readouts.} All readouts are log-probabilities of the next token at the verb's last token, summed over a token set.
+\begin{itemize}
+\item \textbf{Active} (``She has \textit{V}-ed''): object onset (determiners and pronouns) vs.\ other continuations. This is the training construction.
+\item \textbf{Passive} (``The paper was \textit{V}-ed''): $\log P(\text{\by})$.
+\item \textbf{Object relative} (``The ship that Mary \textit{V}-ed''): \emph{closure}, $\log P(\text{main-clause verb}) - \log P(\text{preposition})$. After a transitive the clause can close (``\ldots immolated sank''); after an intransitive it needs a preposition to host the gap (``\ldots winced \textit{at}'').
+\item \textbf{Tough construction} (``The ship is hard to \textit{V}''): $\log P(\text{sentence end}) - \log P(\text{preposition})$.
+\item \textbf{Filler-gap questions}, embedded (``I remember what John \textit{V}-ed'') and matrix (``What will John \textit{V}''), each with a no-filler control (``\ldots that John \textit{V}-ed'', ``Will John \textit{V}'').
+\end{itemize}
+In object relatives and tough constructions we also record the object readout. Transitives raise it there too, but if an edit raises it well beyond the construction's own transitive--intransitive difference, the edit is pushing toward ``an object comes next'', which the gap makes ungrammatical. We use this as a check that separates licensing-like transfer from surface transfer.
+
+\paragraph{Models and sites.} Pythia-1.4B \citep{biderman2023pythia}, Gemma-3-1B \citep{gemma2025gemma3} and OLMo-2-1B \citep{olmo2024olmo2}, with Pythia-6.9B and 12B for a scale check. We intervene on the residual stream at the verb's last token. Depth curves cover every layer. Analyses that run at fixed layers use two per model, chosen without reference to any transfer result: the first layers at which held-out accuracy of the DAS intervention on active sentences reaches 0.8 and 0.9 (Pythia 8 and 12 of 24, Gemma 5 and 8 of 26, OLMo 9 and 11 of 16).
+
+\paragraph{The DAS direction.} At layer $\ell$, an interchange intervention along a unit vector $u$ replaces the base sentence's state $h$ with
+\begin{equation}
+h' = h + \big((h_{\text{src}} - h)^\top u\big)\, u,
+\end{equation}
+so the base takes the source sentence's coordinate along $u$ and keeps everything else. We train $u$ on active sentences so that this swap makes the base predict an object exactly when the source verb is transitive \citep{geiger2024das}. Training uses cross-fitting: 3 random splits $\times$ 5 folds of the verb pairs, 15 directions in all, and every evaluation item is edited only with directions whose fold did not contain it.
+
+\paragraph{Comparison directions.} (i) A \emph{class-mean direction}: the normalized difference between the mean states of transitive and intransitive training verbs, with no optimization. (ii) A \emph{shuffled-label direction}: the same DAS training with verb labels permuted. This is not a null: the training objective rewards any direction that moves the object-vs.-other margin, so the shuffled direction lands at $|\cos| \approx 0.7$ with the real one, which is close to what the objective yields when the labels carry no information. (iii) Random directions, both as is and rescaled so that each edit moves the state as far as the DAS edit does.
+
+\paragraph{The common unit.} For a readout $r$, the \emph{natural gap} $G = r(\text{T sentence}) - r(\text{I sentence})$ is the model's own preference, averaged over items. The \emph{edit effect} $D$ is measured on intransitive sentences: $r$ after swapping in a transitive donor's coordinate minus $r$ after swapping in an intransitive donor's coordinate. Donors are held-out verbs from fitting folds. We report $D/G$: a value of 1 means the edit alone produces a difference as large as the one between the two real verbs. Confidence intervals are 95\% bootstrap intervals over verb pairs, contexts and donors (2{,}000 draws). Sites, readouts and decision thresholds were fixed before each analysis; the few analyses chosen after seeing results are marked where they appear.
+
+%=====================================================================
+\section{One direction, many constructions}
+\label{sec:transfer}
+%=====================================================================
+
+\begin{figure*}[t]
+\centering
+\figbox{Figure 1 (to be drawn). (a) Passive \by{}: $D/G$ against layer depth for the DAS direction in three models, the two fixed layers marked, the three regimes shaded (early: \by{} rises with little object change; middle: both rise; late: object rises and \by{} falls). Class-mean, shuffled-label and size-matched random directions as points at the fixed layers. (b) Object relatives and tough constructions at the fixed layers: closure $D/G$ as bars, object $D/G$ as a marker against the natural line at 1; DAS and class-mean side by side.}
+\caption{Transfer of a direction fit on active sentences to constructions it never saw, on 89 held-out verb pairs.}
+\label{fig:transfer}
+\end{figure*}
+
+\paragraph{Passives.} Swapping a transitive verb's coordinate into an intransitive passive (``The paper was \textit{despaired}'') raises $\log P(\text{\by})$ by about the model's own gap in Pythia and OLMo, and by more in Gemma (Figure~\ref{fig:transfer}a, Table~\ref{tab:transfer}). At the first fixed layer, $D/G$ is 1.05 [0.77, 1.65] in Pythia and 0.89 [0.61, 1.70] in OLMo. Gemma's natural gap is small (0.39 nats [0.15, 0.62]), and its edit reaches 1.27, rising to 1.8--2.5 at deeper layers. The shuffled-label direction transfers less (paired difference in nats: Pythia +0.26 [0.21, 0.31], Gemma +0.18 [0.09, 0.27], OLMo +0.12 [0.10, 0.15]), and random directions transfer nothing. A random direction rescaled to the DAS edit's size moves \by{} by at most 0.01 of the DAS effect, except at Gemma's first fixed layer, where a push of that size alone produces 0.19 of it. Net of that push, Gemma's first-layer effect is about one natural gap, like the other two models; at its deeper layers the size-matched random effect is again $\leq 0.01$, so the larger-than-natural effect there is the direction's. For pairs whose intransitive takes a prepositional object, the edit also raises \by{}, at every fixed layer.
+
+\paragraph{The class-mean direction transfers too.} Without any optimization, the class-mean direction moves passive \by{} by 0.94 (Pythia), 1.38 (Gemma) and 0.82 (OLMo) natural gaps, 0.89--1.09 of the DAS direction's effect. Transfer is therefore not an artifact of DAS fitting a narrow distribution: the difference between the two classes' states already carries it.
+
+\paragraph{Depth.} Along the layers, the edit's effect on passives changes in a consistent order in Pythia and OLMo (Figure~\ref{fig:transfer}a). Early, it raises \by{} while barely moving the object readout (Pythia layer 8: object +0.29 nats [0.23, 0.36], 12\% of the same edit's effect on actives). In the middle, it raises both. Late, it raises the object readout by 3.6--4.1 nats and lowers \by{}: the coordinate there means ``an object comes next'', which is wrong after a passive participle. Gemma shows the first two stages only. We read the early stage as the most abstract form of the property: it changes what the construction licenses without forcing a particular next word.\footnote{The boundaries between stages use a classification of each layer's two effects, whose order of tests we fixed after first seeing the output; under the order fixed beforehand, OLMo's stages are less clean (Appendix~\ref{app:tables}).}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+& & Pythia & Gemma & OLMo \\
+\midrule
+\multicolumn{2}{l}{\textit{Passive \by{}}} & & & \\
+& DAS & 1.05 & 1.27 & 0.89 \\
+& class mean & 0.94 & 1.38 & 0.82 \\
+& shuffled labels & 0.71 & 0.80 & 0.66 \\
+& random, size-matched & 0.02 & 0.24 & 0.01 \\
+\midrule
+\multicolumn{2}{l}{\textit{Object relative: closure}} & & & \\
+& DAS & 0.89 & 0.53 & 0.78 \\
+& class mean & 0.81 & 0.49 & 0.66 \\
+\multicolumn{2}{l}{\textit{\quad object beyond natural?}} & & & \\
+& DAS & no & yes & no \\
+& class mean & no & no & no \\
+\midrule
+\multicolumn{2}{l}{\textit{Tough construction: closure}} & & & \\
+& DAS & 1.02 & 0.76 & 0.94 \\
+& class mean & 0.88 & 0.53 & 0.79 \\
+\bottomrule
+\end{tabular}
+\caption{Edit effect in units of the model's own transitive--intransitive gap ($D/G$) at the first fixed layer, 89 held-out pairs. ``Object beyond natural'': the lower 95\% bound of $D_O - G_O$ is above 0. Gemma's tough-construction class-mean value fails a check that the direction separates the verbs' base forms.}
+\label{tab:transfer}
+\end{table}
+
+\paragraph{Object relatives and tough constructions.} In ``The ship that Mary \textit{winced}'', an intransitive must strand a preposition to host the gap; a transitive closes the clause. The edit raises the closure readout in every model at the first fixed layer (Table~\ref{tab:transfer}; object relatives 0.53--0.89 natural gaps, tough constructions 0.76--1.02), and it does so by raising the closing continuation itself (object relatives +1.60 / +0.46 / +1.40 nats in Pythia / Gemma / OLMo), not only by lowering the preposition. The object check separates the cases. In object relatives at the first fixed layer of Pythia and OLMo, the edit's object effect stays within the construction's natural difference: this is transfer that looks like licensing. Elsewhere the edit also pushes the object readout past the natural difference, so part of its effect is a general ``object next'' push. The class-mean direction keeps the object within the natural difference in object relatives at every fixed layer in all three models, including the cells where DAS overshoots. Its object push per unit of closure is smaller than the DAS direction's in every cell where both can be measured (by a factor of 1.15--3.3). In tough constructions both directions overshoot, the class mean less so. So the overshoot comes with the DAS fit, not with the class difference itself. A random direction of the DAS edit's size moves closure and object by at most 0.06 of the DAS effect, again with the exception of Gemma's first fixed layer (closure 0.27 and 0.14 of the DAS effect in object relatives and tough constructions; net of it, closure still rises by 0.39 and 0.65 natural gaps).
+
+\paragraph{\By{} outside passives.} Does the edit simply add \by{} everywhere? It raises \by{} more in passives than in object relatives and tough constructions (in every model except Gemma's object relatives, where the difference is not resolved), and in probability it is passive-specific: $P(\text{\by})$ rises by 0.046--0.059 in passives and changes by $-0.005$ to $+0.002$ elsewhere, where \by{} is rare. In actives the same edit \emph{lowers} \by{} (by 0.54 / 1.65 / 0.58 nats) and raises the object readout by about the natural object gap, matching the direction of the natural difference between transitives and intransitives there.
+
+\paragraph{Filler-gap questions.} When \textit{what} fills the object gap, a transitive verb should no longer predict an object, and the question can end (``What did John devour?''). We read two quantities: whether the edit's object push is weaker with a filler than without, and whether the filled clause closes rather than strands a preposition. The second was added after we saw the first. Both hold in Gemma and OLMo matrix questions at middle layers; in embedded questions only marginally (OLMo layer 11), and not in Pythia. In every model and layer, the edit lowers the stranded preposition in the filled frame, so the coordinate does move filler-gap predictions toward the transitive. Whether it does so the way a real transitive does depends on the model and the layer.
+
+\paragraph{Novel verbs.} For a nonce verb with no lexical history, the coordinate is set by its context. When a nonce verb is first used transitively, a later passive of it moves along the direction (Pythia $+0.13$ / $+0.17$ in standardized units at layers 6 / 8); the effect appears at 0.21--0.31 of the network's depth, and in Pythia and OLMo it is driven by an adjacent noun phrase rather than by transitivity as such. Known verbs carry their position with them; novel verbs pick it up from local cues.
+
+\paragraph{Scale.} With the same recipe at the same relative depth, Pythia-6.9B and 12B show the same picture: passive \by{} moves by 0.85 and 0.96 natural gaps, above the shuffled-label direction; the closure readout rises in object relatives (0.78, 0.66) with the object within the natural difference, and in tough constructions (0.99, 0.89) with an object overshoot, as at 1.4B.
+
+%=====================================================================
+\section{How much behavior depends on it}
+\label{sec:dependence}
+%=====================================================================
+
+Transfer shows that the coordinate \emph{can} change behavior. It does not show how much of the model's own behavior runs through it. We measure this two ways.
+
+\paragraph{Mean ablation.} We set the coordinate at the verb to its average over transitive and intransitive sentences of that construction and measure the share of the natural gap that disappears, $S = 1 - G_{\text{ablated}}/G$. Each construction is read on its own readout. One coordinate removes 0.2--0.8 of the model's own contrast in every construction in all three models (Table~\ref{tab:ablation}); random directions remove nothing. The active object contrast is the most stable (0.65--0.66 in all three). The class-mean direction removes comparable shares on the licensing readouts (0.70--0.90 of the DAS share at the first fixed layer, as much or more at the second) but less of the object contrast (0.37--0.47 in actives), so what the DAS direction carries in addition is mostly about the object. In passives, most of the removed share comes from the intransitive side: after ablation, intransitive passives gain \by{} (Pythia: 0.32 of the 0.38). At 6.9B and 12B, mean ablation removes 0.23--0.49 of each construction's contrast.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+& Passive & Active & Obj.\ rel. & Tough \\
+& (\by{}) & (object) & (closure) & (closure) \\
+\midrule
+Pythia & 0.38 & 0.65 & 0.62 & 0.59 \\
+Gemma & 0.80 & 0.66 & 0.35 & 0.23 \\
+OLMo & 0.20 & 0.66 & 0.38 & 0.33 \\
+\midrule
+\multicolumn{5}{l}{\textit{class-mean direction}} \\
+Pythia & 0.31 & 0.37 & 0.47 & 0.43 \\
+Gemma & 0.23 & 0.47 & 0.32 & 0.37 \\
+OLMo & 0.15 & 0.38 & 0.26 & 0.23 \\
+\bottomrule
+\end{tabular}
+\caption{Share of the model's own transitive--intransitive contrast removed by setting one coordinate at the verb to its mean (first fixed layer). Random directions: 0.00 in every cell. All DAS cells have 95\% intervals above 0 and above every random direction; Gemma's passive gap is small and its class-mean value is not resolved (0.23 [$-0.07$, 0.79]).}
+\label{tab:ablation}
+\end{table}
+
+\paragraph{Erasure fit on other verbs.} Mean ablation removes one direction. To ask how much of the passive \by{} preference is linearly shared across verbs at all, we fit rank-1 LEACE erasers \citep{belrose2023leace} at the verb with cross-fitting over verbs (268 pairs, 5 folds), and apply each to verbs it was not fit on. The erasers remove 0.53 [0.44, 0.67] (Pythia), 0.83 [0.61, 1.22] (Gemma) and 0.57 [0.45, 0.74] (OLMo) of a new verb's \by{} gap. Erasers fit on the same verbs with 20 random relabelings remove at most 0.03, and the true-label interval lies below every permuted one. Erasers fit on actives remove 0.82--0.94 of what passive-fit erasers do. These are pooled reductions of a transitive--intransitive gap, not per-verb fractions: about half or more of the passive preference is carried by information shared across verbs, and the remainder survives erasure. The permutation control shows class information beyond an arbitrary split of the verbs; it does not show the eraser is selective for transitivity over properties correlated with it (\S\ref{sec:positions}).
+
+%=====================================================================
+\section{What the position encodes}
+\label{sec:positions}
+%=====================================================================
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/verb_positions_v2.pdf}
+\caption{Positions of 425 held-out verbs along the DAS direction (0 = mean of training intransitives, 1 = mean of training transitives) against corpus frequency. \todo{redraw with three models and the alternating verbs in grey.}}
+\label{fig:positions}
+\end{figure}
+
+If the coordinate were a class label, verbs would sit at two points. They do not (Figure~\ref{fig:positions}). The classes separate at every frequency, but positions vary within each class. Among intransitives, unaccusatives such as \textit{existed}, \textit{died} and \textit{vanished} sit lowest, and verbs that take a clause or prepositional complement (\textit{replied}, \textit{remarked}) sit highest. Among transitives, verbs with an object and a second complement (\textit{appointed}, \textit{awarded}) sit highest.
+
+We tested two corpus properties, estimated from Pile counts \citep{gao2020pile,liu2024infinigram}: \emph{passive share}, how often the participle follows a form of \textit{be}; and \emph{object bias}, how often the verb is followed by an object rather than by sentence end. Each is tested with the other and frequency partialled out, on 425 held-out verbs. Within both classes, position tracks passive share in all three models (partial $\rho$ 0.24--0.40) and object bias in Pythia and OLMo (0.19--0.26; Gemma 0.07--0.10, not reliable). The class-mean direction tracks passive share but not object bias, a second sign that DAS optimization adds object-related information.
+
+\paragraph{Alternating verbs.} Verbs with both uses (causative/inchoative \textit{broke}, \textit{opened}; unspecified-object \textit{ate}, \textit{read}; 173 verbs from curated lists, never used in any fit or evaluation) were excluded from all earlier analyses. They sit between the classes in all three models, about three quarters of the way toward the transitives (medians 0.61--0.75, vs.\ 0.12--0.16 for intransitives and 0.78--0.96 for transitives), and among them, position tracks object bias (partial $\rho$ 0.43--0.65, with passive share, frequency and alternation type partialled out). The two alternation types land in the same place.
+
+So the coordinate is graded: closer to ``how transitive and passivizable is this verb'' than to a binary class. Both corpus measures are approximations (object bias conditions on two continuations; passive share includes adjectival uses), so we state these as associations.
+
+%=====================================================================
+\section{How Pythia reads the coordinate}
+\label{sec:readers}
+%=====================================================================
+
+\begin{figure*}[t]
+\centering
+\figbox{Figure 3 (to be drawn). Pythia-1.4B, layer 8 edit. (a) Where the edit's effect on passive \by{} goes: residual stream alone vs.\ components, and the direct write's size in each construction. (b) The neuron set: share of the MLP 11+14 switch, share of the edit mediated, against activation- and effect-matched controls; class-mean bars beside. (c) Five core neurons with labels, edit share vs.\ natural share, and their activation difference in passives, filler questions and no-filler controls.}
+\caption{How Pythia-1.4B reads the coordinate.}
+\label{fig:readers}
+\end{figure*}
+
+We take Pythia-1.4B as a case study and follow the layer-8 edit forward.
+
+\paragraph{Where the effect goes.} With every attention and MLP output from layer 8 upward held at its unedited value, 0.58 [0.51, 0.66] of the edit's effect on passive \by{} remains: much of it reaches the output through the residual stream itself. That direct write is the same in every construction (+0.47 nats in passives, +0.43 to +0.60 elsewhere) and is a push away from the intransitive continuation rather than toward \by{}. The construction-specific part comes from the components: they add to the direct write in passives (+0.30) and partly cancel it in object relatives, tough constructions and actives ($-0.21$ to $-0.96$). In Gemma and OLMo the direct share is smaller (0.10, 0.23), and the components again carry the construction dependence. The same MLP layers read the coordinate in all four constructions: MLPs 14 and 11 are among the top four components in each, and a shared set of four components carries 0.21--0.62 of the edit's effect per construction (random sets of four carry about none).
+
+\paragraph{Neurons that read it.} Selecting on half of the held-out pairs and testing on the other half, we find 2{,}986 neurons in MLPs 11 and 14 whose response to the verb's class depends on voice. They carry 0.62 [0.58, 0.66] of those layers' edit-induced \by{} switch. Holding them at their intransitive values removes 0.19 [0.15, 0.23] of the edit's effect on \by{} (neurons matched on activation: 0.01; on direct effect: 0.03; random: 0.02), against 0.26 for all of MLPs 11 and 14. The class-mean edit is read by the same set to a similar degree (mediated share 0.15).
+
+Five neurons account for most of that: together 0.17 of the 0.19. We labelled them from their top-activating Pile contexts, blind to the analysis (two independent annotators, $\kappa = 0.91$; \todo{say who the annotators were}): one responds when an object is missing after a verb (all of its top contexts are object gaps or passives), three respond to passive participles (0.72--0.97 of top contexts), and one to prepositions with a missing object. Their responses differ across constructions. One passive-participle neuron responds to the verb's class in passives only; the missing-object neuron responds only when a filler is present (\textit{what}: 1.19; \textit{that}: 0.04), and its class response is stronger with a filler than without one (difference +1.15 [1.06, 1.23]).
+
+\paragraph{The model's own contrast.} These neurons read the edit. Do they also carry the model's own preference? Swapping only the coordinate between natural paired sentences removes 0.14 [0.09, 0.27] of the \by{} gap, and holding the neuron set fixed blocks about a quarter of that, beyond matched controls. But swapping the neurons' own values between natural sentences does not detectably move the gap (0.06 [$-0.02$, 0.13]; all of MLPs 11 and 14: 0.03). The neuron that mediates the most of the edit (0.09) has no detectable natural class response at all. The edit recruits a pathway the model's own contrast does not detectably use, and that contrast is carried more diffusely. We take this as the limit of reading a mechanism through an edit.
+
+%=====================================================================
+\section{Related work}
+%=====================================================================
+
+\paragraph{Causal analysis of linguistic structure.} Interchange interventions \citep{geiger2021causal} and DAS \citep{geiger2024das,wu2023boundless} locate representations that a model uses, not only ones a probe can read \citep{hewitt2019structural,elazar2021amnesic,lasri2022usage}. Causal mediation has been applied to agreement \citep{finlayson2021agreement} and benchmarked on linguistic tasks \citep{arora2024causalgym}. Subspace patching can produce illusory effects through dormant directions \citep{makelov2024illusion}, and \citet{kumon2026shared} find that DAS mechanisms can overfit narrow linguistic data. Our tests are built against these concerns: the direction is fit on one construction and tested on others, a direction with no optimization transfers too, and random, size-matched and shuffled-label directions are reported beside it.
+
+\paragraph{Shared structure across constructions.} \citet{boguraev2025fillergap} find shared causal structure across English filler-gap constructions and use transitive vs.\ intransitive prediction as a control task; here that distinction is the object of study. \citet{desai2026filling} describe filler-gap sharing as shared yet item-sensitive across training checkpoints, close to our shared-and-graded picture. Earlier work tested filler-gap knowledge behaviorally \citep{wilcox2018fillergap}.
+
+\paragraph{Verb argument structure.} Verb classes and alternations are well described in linguistics \citep{levin1993classes}. Sentence and word embeddings encode alternation classes \citep{kann2019alternations}, and BERT generalizes alternation behavior to novel verbs \citep{thrush2020novelverb}. We add a causal account of where one such property sits, how much behavior depends on it, and how it is read.
+
+\paragraph{Erasure and neurons.} Linear erasure \citep{ravfogel2020inlp,belrose2023leace} measures dependence on linearly available information. MLP neurons often act as detectors for specific input patterns \citep{geva2021ffn,gurnee2023haystack}; our readers are an instance.
+
+%=====================================================================
+\section{Discussion}
+%=====================================================================
+
+\paragraph{What the coordinate is.} It is graded, not a class bit. Its within-class order follows passivization and object-taking, alternating verbs sit between the classes, and novel verbs are placed by their local context. It is causally used: setting it to its mean removes a substantial share of the model's contrast in every construction. But it is not the whole story: about half of the passive preference survives rank-1 erasure, so the property is also stored in other forms.
+
+\paragraph{Suppression.} Across mean ablation, erasure and the natural coordinate swap, the passive \by{} gap closes mostly from the intransitive side: removing the class information makes intransitive passives \emph{gain} \by{}. Giving an intransitive passive the transitive's coordinate restores 0.46 of the gap, while the reverse removes only 0.14. Class information seems to act mainly by suppressing continuations an intransitive cannot license.
+
+\paragraph{DAS vs.\ class mean.} Both directions transfer and both carry dependence. What DAS adds is an object push: in actives, in object relatives, and in the within-class order. For analyses that read an object or similar ``what comes next'' signal from a DAS edit, a comparison direction fit without optimization is needed to separate the property from the training objective.
+
+\paragraph{Edits vs.\ the model's own computation.} The neurons that mediate the edit only partly overlap with what carries the model's own contrast. An intervention can reveal components that are able to read a property without showing that the model routinely reads it there. We report both and keep the claims apart.
+
+%=====================================================================
+\section*{Limitations}
+%=====================================================================
+
+A rank-1 coordinate that transfers is not the only form of the information: about half of the passive preference survives rank-1 erasure. The permutation control shows class information beyond an arbitrary split of the verbs, not selectivity for transitivity over correlated properties such as passive share. The DAS edit pushes the object past the natural difference in object relatives and tough constructions except at the first fixed layer of Pythia and OLMo in object relatives; the class-mean edit stays within it in object relatives but not in tough constructions. Filler-gap transfer is licensing-like only in Gemma and OLMo matrix questions at middle layers, and we did not measure dependence there. Gemma's natural passive \by{} gap is small, which widens its intervals; at its first fixed layer part of the edit's effect is a push-size effect. The links to the model's own behavior are small: the coordinate swap removes 0.14 of the gap, and the neurons are not detectably needed for it. The neuron analysis covers Pythia-1.4B only; the scale check covers one layer per model and not filler-gap or the readers. 59 of the 89 primary evaluation pairs were inspected in earlier rounds of this project (never used for fitting); the 23 pairs with entirely new lemmas give the same results (Appendix~\ref{app:tables}). Corpus measures are approximate. All experiments are in English, on three model families of 1--12B parameters.
+
+\bibliography{references}
+
+\appendix
+\section{Additional tables}
+\label{app:tables}
+\todo{Per-layer tables for all three models; the stage classification under the order fixed beforehand; prepositional pairs; new-lemma pairs; filler-gap cells; scale tables; erasure with permutations; the split edit; neuron controls and ranks.}
+
+\end{document}
