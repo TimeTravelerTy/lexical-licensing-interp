@@ -34,7 +34,13 @@ RD = ("by", "O", "LOR", "LTC")
 FCOLS = ["pair_id", "fold_split0", "fold_split1", "fold_split2"]
 
 
-def inst_dirs(m, site):
+SCALE = {"6.9b": ("EleutherAI/pythia-6.9b", 11), "12b": ("EleutherAI/pythia-12b", 12)}
+
+
+def inst_dirs(m, site, scale=""):
+    if scale:  # the stored SC fits (reports/scale_constructions_rules.md); files, not directories
+        b = f"results/pythia_{scale}/scale_umd/bases"
+        return {n: f"{b}/{n}.pt" for n in ("das", "umd", "shuffled")}
     return {"v2": f"results/{m}/das_v2/final_strict_site{site}", "umd": f"results/{m}/das_v2/umd_v2/umd_site{site}",
             "shuffled": f"results/{m}/das_v2/c1_controls/bases/shuffled_site{site}"}
 
@@ -45,6 +51,9 @@ def run(a):
     torch.backends.cuda.matmul.allow_tf32 = False
     cfg = CFG[a.model]
     a.model_name, a.model, a.dtype = a.model, cfg["hf"], "float32"
+    if a.scale:  # Pythia-1.4B's data and keys, the larger model's weights and SC site
+        assert a.model_name == "pythia" and not a.site, "--scale runs at SC's site on Pythia-1.4B's data"
+        a.model, a.site = SCALE[a.scale]
     t0 = time.time()
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -54,21 +63,26 @@ def run(a):
     L = ma.layer_modules(model)
     ids = runner.ids
     insts = a.instruments.split(",")
-    dirs = inst_dirs(a.model_name, site)
-    assert site != cfg["site"] or Path(dirs["v2"]) == Path(cfg["v2"]), (dirs["v2"], cfg["v2"])
+    dirs = inst_dirs(a.model_name, site, a.scale)
+    assert a.scale or site != cfg["site"] or Path(dirs["v2"]) == Path(cfg["v2"]), (dirs["v2"], cfg["v2"])
     checks, shas, B = {}, {}, {}
-    fold0 = pd.read_csv(Path(dirs["v2"]) / "pairs_folds.csv")[FCOLS].sort_values("pair_id").reset_index(drop=True)
+    fold0 = None if a.scale else \
+        pd.read_csv(Path(dirs["v2"]) / "pairs_folds.csv")[FCOLS].sort_values("pair_id").reset_index(drop=True)
     for n in [i for i in insts if i != "random"]:
         d = Path(dirs[n])
-        raw = torch.load(d / "bases.pt")
+        bf = d if a.scale else d / "bases.pt"
+        raw = torch.load(bf)
+        if a.scale:
+            checks[f"keys15_{n}"] = sorted(k for k in raw if k.startswith("r1_")) == sorted(
+                f"r1_s{k}_f{f}" for k in range(3) for f in range(5))
         B[n] = {int(k.split("_f")[1]): v.float().to(dev)[:, 0] for k, v in raw.items() if k.startswith("r1_s0_")}
         assert sorted(B[n]) == list(range(5)), (n, sorted(B[n]))
         checks[f"unit_norm_{n}"] = max(abs(float(v.norm()) - 1) for v in B[n].values()) <= 1e-4
-        shas[n] = hashlib.sha256((d / "bases.pt").read_bytes()).hexdigest()
-        if n != "v2":
+        shas[n] = hashlib.sha256(bf.read_bytes()).hexdigest()
+        if n != "v2" and not a.scale:
             fo = pd.read_csv(d / "pairs_folds.csv")[FCOLS].sort_values("pair_id").reset_index(drop=True)
             checks[f"folds_equal_v2_{n}"] = bool(fo.equals(fold0))
-    if "umd" in B:
+    if "umd" in B and not a.scale:
         fit = json.loads(Path(f"results/{a.model_name}/das_v2/umd_v2/fit_meta.json").read_text())
         checks["umd_sha_equals_fit_meta"] = shas["umd"] == fit[f"site{site}"]["bases_sha256"]
     bad = [k for k, v in checks.items() if v is False]
@@ -171,6 +185,8 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, default=256)
     ap.add_argument("--max-pairs", type=int, default=0)
     ap.add_argument("--site", type=int, default=0, help="0 = the model's first rule site (FG-MA)")
+    ap.add_argument("--scale", choices=list(SCALE), default="",
+                    help="Pythia-6.9B / 12B at SC's site with the stored SC fits (instruments das, umd, shuffled, random)")
     ap.add_argument("--instruments", default="v2,random", help="comma list of v2, umd, shuffled, random")
     ap.add_argument("--bos", action=argparse.BooleanOptionalAction, default=None)
     ap.add_argument("--fp32-unembed", action=argparse.BooleanOptionalAction, default=None)
