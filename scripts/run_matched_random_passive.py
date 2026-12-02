@@ -133,8 +133,12 @@ def analyze(a, items, prompts, plan, primary_items, donors, site, root, out):
     baseline = pd.read_csv(root / "c1_controls/c1_controls.csv").query(
         "site == @site and population == 'eval plain' and instrument == 'v2'"
     ).set_index("readout")
-    for j, metric in enumerate(by_and_object):
-        assert abs(reference[0, j] - baseline.loc[metric, "D_est"]) < 1e-5
+    # C1 covers the two rule sites only; deeper sites use the stored patches without this cross-check.
+    if len(baseline):
+        for j, metric in enumerate(by_and_object):
+            assert abs(reference[0, j] - baseline.loc[metric, "D_est"]) < 1e-5
+    else:
+        print(f"site {site}: no C1 row, reference D not cross-checked", flush=True)
     random = {str(k): contrast(out / f"draw_{k}.parquet") for k in range(3)}
     random["mean_of_three"] = np.mean(list(random.values()), axis=0)
     report = {"model": a.model, "site": site, "pairs": len(pix), "rows_per_draw": len(plan)}
@@ -152,8 +156,10 @@ def analyze(a, items, prompts, plan, primary_items, donors, site, root, out):
 def main(a):
     items, prompts, plan, primary_items, donors = inputs(a.model)
     root = Path(f"results/{a.model}/das_v2")
-    site = RULE_SITES[a.model][0]
+    site = RULE_SITES[a.model][0] if a.site is None else a.site
     out = root / "matched_random_passive"
+    if site != RULE_SITES[a.model][0]:
+        out = out / f"site{site}"
     if a.smoke:
         assert a.draw is not None
         out = out / "smoke"
@@ -171,4 +177,6 @@ if __name__ == "__main__":
     parser.add_argument("--draw", type=int, choices=range(3), help="Run one draw; omit to analyze all three.")
     parser.add_argument("--batch", type=int, default=1024)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--site", type=int, help="Site to run (default: first rule site). Needs random bases "
+                        "under c1_controls/bases/random_{draw}_site{site} (scripts/make_control_bases.py).")
     main(parser.parse_args())
