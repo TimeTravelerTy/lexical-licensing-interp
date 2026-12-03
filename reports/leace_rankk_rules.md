@@ -117,3 +117,35 @@ The probe and KL are descriptive. A falling share with a sharp rise in KL is rea
   - k range 1..8 (the plan's);
   - the construction of the extra directions (pair contrasts, forced by the iterated-LEACE degeneracy above);
   - the references, the 0.10 thresholds and the primary condition (the stored headline's).
+
+## Result (Dec 3; jobs at 1075dff, `reports/pythia/leace_rankk.md`, `results/leace_rankk/`)
+
+**All checks pass.**
+- class k = 1 reproduces the stored run: pooled share 0.4669 vs 0.4669 (scrub) and 0.5093 vs 0.5093 (single 8);
+  per-prompt max |Δ| 2e-4 / 3e-5.
+- Natural readouts equal the stored ones; every eraser has rank k; class cross-covariance residual ≤ 6e-14; the
+  trace constraint never fires.
+- Contrast counts: class 214–215, within-class 214 per fold.
+
+**Reading (scrub 0–12, pooled all): residue not in further shared directions**, through the second clause.
+
+| eraser | share remaining, scrub 0–12 | plain | mean KL | held-out probe (site 8) |
+|---|---|---|---:|---:|
+| class 1 (stored) | 0.47 [0.33, 0.56] | 0.48 | 0.043 | 0.744 |
+| class 4 | 0.41 [0.26, 0.50] | 0.43 | 0.077 | 0.755 |
+| class 8 | 0.39 [0.26, 0.48] | 0.48 | 0.121 | 0.750 |
+| within-class 8 | 0.34 [0.19, 0.44] | 0.36 | 0.135 | 0.742 |
+| random 8 | 0.37 [0.22, 0.52] | 0.35 | 0.614 | 0.615 |
+
+- **Seven more class directions from other verbs remove a little more** (Δ_8 +0.08 [+0.02, +0.15]; plain +0.00).
+  Erasing as many same-class verb-identity directions removes as much or more (C_8 −0.05 [−0.13, +0.03]; C_2 / C_4
+  +0.02, CIs over 0). So the small extra removal is lexical disruption, not further shared class information.
+- **A held-out probe reads class as well after rank 8 as after rank 1** (0.75 vs 0.74 at site 8). The extra
+  directions do not reach the class information left in new verbs.
+- **Random 8 matches the share only by damaging the distribution:** KL 0.61 vs 0.12, and the probe drops to 0.62.
+- **Single site 8 gives the same picture,** with smaller steps: 0.51 → 0.47 at k = 8; C_8 +0.01 [−0.03, +0.04].
+- **Wording (appendix):** "Erasing up to eight class directions fit on other verbs leaves 0.39 [0.26, 0.48] of a
+  new verb's *by* gap, against 0.47 at rank 1. Erasing the rank-1 direction plus as many same-class verb contrasts
+  removes as much (0.34), and a held-out probe still reads class at 0.75. The information rank-1 erasure leaves is
+  not class information shared across verbs in a few more directions." The main text's §4 LEACE sentence is
+  unchanged.
